@@ -226,7 +226,7 @@
         <div class="section-head">
           <div>
             <h2>Offline ဖတ်ဖို့ သိမ်းထားသော ဝတ္ထုများ</h2>
-            <p>Download လုပ်ထားပြီး — အင်တာနက် မရှိလည်း ဖွင့်ဖတ်နိုင်ပါပြီ</p>
+            <p id="savedSub">Download လုပ်ထားပြီး — အင်တာနက် မရှိလည်း ဖွင့်ဖတ်နိုင်ပါပြီ</p>
           </div>
         </div>
         <div class="grid" id="savedGrid"></div>
@@ -292,6 +292,43 @@
       var downloaded = {};        // storyId -> true, for this visit
       var coverCache = {};        // storyId -> data URI
       var currentStory = null, currentChap = 0, fontStep = 0;
+
+      /* ================= offline library (localStorage) =================
+         Download လုပ်ထားတဲ့ ဝတ္ထုတွေကို browser ထဲ သိမ်းထားတယ် —
+         reload လုပ်လည်း မပျောက်၊ အင်တာနက် မရှိလည်း ဖတ်လို့ရတယ်။
+         data URI cover အကြီးကြီးတွေ မသိမ်းဘူး — http(s) cover URL ပဲ သိမ်းတယ်၊
+         ကျန်တာတွေအတွက် gradient cover သုံးတယ်။ */
+      var OFFLINE_KEY = "mmstories_offline_v1";
+      var offlineMap = {};
+      try {
+        var rawOff = localStorage.getItem(OFFLINE_KEY);
+        if (rawOff){
+          var parsedOff = JSON.parse(rawOff);
+          if (parsedOff && typeof parsedOff === "object") offlineMap = parsedOff;
+        }
+      } catch (e) { offlineMap = {}; }
+      Object.keys(offlineMap).forEach(function(id){ downloaded[id] = true; });
+
+      function persistOffline(){
+        try { localStorage.setItem(OFFLINE_KEY, JSON.stringify(offlineMap)); return true; }
+        catch (e) { return false; }
+      }
+      function saveOffline(story){
+        var cover = (story.cover && /^https?:\/\//i.test(story.cover)) ? story.cover : "";
+        offlineMap[story.id] = {
+          id: story.id,
+          title: story.title,
+          author: story.author,
+          genre: story.genre,
+          desc: story.desc,
+          cover: cover,
+          status: story.status || "",
+          chapters: story.chapters.map(function(c){ return { title: c.title, paras: c.paras.slice() }; }),
+          savedAt: Date.now()
+        };
+        downloaded[story.id] = true;
+        return persistOffline();
+      }
 
       var ICON_DL = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>';
       var ICON_CHECK = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
@@ -387,10 +424,12 @@
           a.click();
           a.remove();
           setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
-          downloaded[story.id] = true;
+          var savedOk = saveOffline(story);
           renderAll();
           if (!$("#storyView").hidden && currentStory && currentStory.id === story.id) openStory(story.id);
-          toast("“" + story.title + "” ကို Download လုပ်ပြီးပါပြီ — Offline ဖတ်လို့ရပါပြီ");
+          toast(savedOk
+            ? "“" + story.title + "” ကို Download လုပ်ပြီးပါပြီ — Offline ဖတ်လို့ရပါပြီ"
+            : "ဖိုင် Download ရပါပြီ — ဒါပေမယ့် Offline သိမ်းဖို့ browser နေရာ မလုံလောက်ပါ");
         }).catch(function(){
           if (btn){ btn.disabled = false; btn.innerHTML = dlLabel(story); }
           toast("Download မအောင်မြင်ပါ — ထပ်စမ်းကြည့်ပါ");
@@ -621,7 +660,7 @@
         return "ရေးသူ — " + esc(s.author) + (s.status ? " · " + esc(s.status) : "");
       }
 
-      function byId(id){ return STORIES.filter(function(s){ return s.id === id; })[0]; }
+      function byId(id){ return STORIES.filter(function(s){ return s.id === id; })[0] || offlineMap[id]; }
       function dlLabel(s){ return downloaded[s.id] ? ICON_CHECK + " Offline ဖတ်လို့ရပြီ" : ICON_DL + " Download"; }
       function metaLine(s){
         var parts = [];
@@ -680,10 +719,27 @@
         $("#genreChips").innerHTML = chips;
       }
 
+      /* Offline section က card — နှိပ်လိုက်တာနဲ့ သိမ်းထားတဲ့ local data ကနေ
+         reader ကို တန်း ဖွင့်တယ် (detail စာမျက်နှာ မဖြတ်ဘူး) */
+      function savedCardHTML(s){
+        return '<article class="card">' +
+          '<a href="#" data-read="' + esc(s.id) + '" aria-label="' + esc(s.title) + ' တန်း ဖတ်ရန်"><span class="coverbox" style="background:' + gradFor(s) + '">' +
+          coverInner(s, s.title + " မျက်နှာဖုံး", true) + '<span class="saved-flag">' + ICON_CHECK + ' Offline ရပြီ</span></span>' +
+          '<h3>' + esc(s.title) + '</h3></a>' +
+          '<div class="cmeta">' + metaLine(s) + '</div>' +
+          '<button type="button" class="dl-mini done" data-read="' + esc(s.id) + '">' + ICON_BOOK + ' ဖတ်မယ်</button>' +
+          '</article>';
+      }
+
       function renderSaved(){
-        var list = STORIES.filter(function(s){ return downloaded[s.id]; });
+        var list = Object.keys(offlineMap).map(function(id){ return offlineMap[id]; })
+          .sort(function(a, b){ return (b.savedAt || 0) - (a.savedAt || 0); });
         $("#savedSection").hidden = list.length === 0;
-        $("#savedGrid").innerHTML = list.map(cardHTML).join("");
+        $("#savedGrid").innerHTML = list.map(savedCardHTML).join("");
+        var sub = $("#savedSub");
+        if (sub) sub.textContent = list.length
+          ? "ဝတ္ထု " + list.length + " ပုဒ် သိမ်းထားပြီး — နှိပ်လိုက်တာနဲ့ တန်း ဖတ်နိုင်ပါတယ်၊ အင်တာနက် မလိုပါ"
+          : "Download လုပ်ထားပြီး — အင်တာနက် မရှိလည်း ဖွင့်ဖတ်နိုင်ပါပြီ";
         var nav = $("#navSaved");
         nav.textContent = list.length ? "Offline ရပြီး (" + list.length + ")" : "Offline ရပြီး";
       }
@@ -728,6 +784,13 @@
         showView("story");
       }
 
+      /* Offline သိမ်းထားတဲ့ ဝတ္ထုကို local data ကနေ reader တန်း ဖွင့်တယ် */
+      function openSavedReader(id){
+        var s = offlineMap[id]; if (!s) return;
+        currentStory = s;
+        openChapter(0);
+      }
+
       function openChapter(idx){
         var s = currentStory; if (!s) return;
         if (idx < 0 || idx >= s.chapters.length) return;
@@ -766,6 +829,8 @@
 
       /* ================= events (delegated) ================= */
       document.addEventListener("click", function(e){
+        var rd = e.target.closest("[data-read]");
+        if (rd){ e.preventDefault(); openSavedReader(rd.getAttribute("data-read")); return; }
         var dl = e.target.closest("[data-dl]");
         if (dl){ e.preventDefault(); var st = byId(dl.getAttribute("data-dl")); if (st) downloadStory(st, dl); return; }
         var op = e.target.closest("[data-open]");
@@ -777,7 +842,7 @@
         if (e.target.closest("#storyBack")){ e.preventDefault(); showView("home"); return; }
         if (e.target.closest("#brandHome")){ e.preventDefault(); showView("home"); return; }
         if (e.target.closest("#navSaved")){
-          if (STORIES.some(function(s){ return downloaded[s.id]; })){
+          if (Object.keys(offlineMap).length > 0){
             e.preventDefault();
             showView("home");
             setTimeout(function(){ $("#savedSection").scrollIntoView({ behavior: "smooth" }); }, 60);
@@ -817,6 +882,7 @@
       rebuildGenres();
       showLoading();
       showView("home");
+      renderSaved();   /* Offline section ကို API မစောင့်ဘဲ local data ကနေ ချက်ချင်း ပြတယ် */
       loadStories();
 </script>
 </body>
