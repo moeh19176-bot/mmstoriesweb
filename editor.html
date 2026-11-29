@@ -970,6 +970,15 @@
       });
 
       /* ================= Published list ================= */
+      /* Drive "uc?export=view" cover links don't render as images in the
+         browser; the thumbnail endpoint does. Rewrite only that form —
+         empty covers and non-Drive links pass through unchanged. */
+      function fixCover(url) {
+        if (!url || typeof url !== "string") return url;
+        var m = url.match(/^https?:\/\/drive\.google\.com\/uc\?[^#]*[?&]id=([^&#]+)/i);
+        if (!m) return url;
+        return "https://drive.google.com/thumbnail?id=" + m[1] + "&sz=w1600";
+      }
       function chapterCount(s) {
         if (typeof s.chapters === "number") return s.chapters;
         if (Array.isArray(s.chapters)) return s.chapters.length;
@@ -992,7 +1001,7 @@
             var row = document.createElement("div");
             row.className = "story-row";
             var thumb = s.cover
-              ? '<img class="story-thumb" src="' + esc(s.cover) + '" alt="" loading="lazy" />'
+              ? '<img class="story-thumb" src="' + esc(fixCover(s.cover)) + '" alt="" loading="lazy" />'
               : '<div class="story-thumb story-thumb-empty">' + esc((s.title || "မ").charAt(0)) + "</div>";
             row.innerHTML = thumb +
               '<div class="story-info">' +
