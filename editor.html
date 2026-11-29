@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="my">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>MM Stories Editor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f6efe1;
+        --bg-grad: #efe3cb;
+        --surface: #fffaf0;
+        --surface-2: #fbf3e2;
+        --ink: #2e1418;
+        --muted: #7d6a58;
+        --maroon: #6d1420;
+        --maroon-deep: #470c15;
+        --maroon-soft: #f3e3dd;
+        --gold: #a87e1c;
+        --gold-bright: #c49a2e;
+        --gold-pale: #e9d193;
+        --line: #e2d2b4;
+        --danger: #b3261e;
+        --danger-bg: #fbeae8;
+        --ok: #1e7a3c;
+        --ok-bg: #e7f4ea;
+        --shadow: 0 10px 30px rgba(71, 12, 21, .12);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+          --bg: #190a0e;
+          --bg-grad: #241016;
+          --surface: #2b1219;
+          --surface-2: #33161f;
+          --ink: #f4e9d4;
+          --muted: #c2a586;
+          --maroon: #a52a3d;
+          --maroon-deep: #5c1220;
+          --maroon-soft: #3d1a22;
+          --gold: #d9b45b;
+          --gold-bright: #e8c877;
+          --gold-pale: #8a6d2f;
+          --line: #4c2c33;
+          --danger: #ff9d94;
+          --danger-bg: #40201f;
+          --ok: #8fd6a4;
+          --ok-bg: #1d3325;
+          --shadow: 0 10px 30px rgba(0, 0, 0, .45);
+        }
+      }
+      * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: "Padauk", "Noto Sans Myanmar", system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.65;
+        color: var(--ink);
+        background: linear-gradient(180deg, var(--bg-grad), var(--bg) 260px);
+        min-height: 100vh;
+      }
+      button, input, select, textarea { font: inherit; color: inherit; }
+      button { cursor: pointer; }
+      .wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 64px; }
+
+      /* ---------- headings ---------- */
+      .brand {
+        font-family: "Playfair Display", "Padauk", serif;
+        letter-spacing: .04em;
+      }
+      h1 { font-size: 1.45rem; margin: 0; line-height: 1.35; }
+      h2 { font-size: 1.12rem; margin: 0 0 4px; line-height: 1.4; }
+      .sub { color: var(--muted); font-size: .92rem; margin: 2px 0 0; }
+
+      /* ---------- gate ---------- */
+      .gate-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
+      .gate-card {
+        width: 100%; max-width: 400px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-top: 4px solid var(--gold);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        padding: 30px 24px 26px;
+        text-align: center;
+      }
+      .gate-seal {
+        width: 62px; height: 62px; margin: 0 auto 14px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 32% 30%, var(--maroon), var(--maroon-deep));
+        border: 2px solid var(--gold-bright);
+        display: flex; align-items: center; justify-content: center;
+        color: var(--gold-pale);
+      }
+      .gate-card h1 { color: var(--maroon); }
+      @media (prefers-color-scheme: dark) { .gate-card h1 { color: var(--gold-bright); } }
+      .gate-card .sub { margin-bottom: 20px; }
+      .gate-err {
+        display: none;
+        background: var(--danger-bg); color: var(--danger);
+        border-radius: 10px; padding: 9px 12px; font-size: .92rem; margin-top: 12px;
+      }
+      .gate-err.show { display: block; }
+
+      /* ---------- fields ---------- */
+      label.field { display: block; margin-bottom: 16px; }
+      label.field > span { display: block; font-weight: 700; font-size: .95rem; margin-bottom: 6px; }
+      label.field > span .req { color: var(--maroon); }
+      @media (prefers-color-scheme: dark) { label.field > span .req { color: var(--gold-bright); } }
+      input[type="text"], input[type="password"], select, textarea {
+        width: 100%;
+        background: var(--surface);
+        border: 1.5px solid var(--line);
+        border-radius: 10px;
+        padding: 11px 13px;
+        min-height: 48px;
+        outline: none;
+      }
+      textarea { min-height: 0; line-height: 1.8; resize: vertical; }
+      input:focus, select:focus, textarea:focus { border-color: var(--gold-bright); box-shadow: 0 0 0 3px rgba(196, 154, 46, .22); }
+      .hint { font-size: .85rem; color: var(--muted); margin-top: 5px; }
+
+      /* ---------- buttons ---------- */
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 48px; padding: 10px 20px;
+        border-radius: 11px; border: 1.5px solid transparent;
+        font-weight: 700; font-size: 1rem; line-height: 1.3;
+        transition: transform .08s ease, filter .15s ease;
+      }
+      .btn:active { transform: scale(.98); }
+      .btn-gold {
+        background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+        color: #fff8e6; text-shadow: 0 1px 2px rgba(60, 35, 0, .35);
+        box-shadow: 0 4px 14px rgba(168, 126, 28, .35);
+      }
+      .btn-maroon { background: var(--maroon); color: #fdf3e3; }
+      .btn-ghost { background: transparent; border-color: var(--line); color: var(--ink); }
+      .btn-danger-ghost { background: transparent; border-color: var(--danger); color: var(--danger); }
+      .btn-block { width: 100%; }
+      .btn[disabled] { opacity: .55; cursor: not-allowed; }
+      .btn-small { min-height: 40px; padding: 7px 14px; font-size: .92rem; border-radius: 9px; }
+
+      /* ---------- app layout ---------- */
+      .topbar {
+        display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+        padding: 6px 0 18px;
+      }
+      .topbar .brand-line { display: flex; align-items: center; gap: 10px; }
+      .mini-seal {
+        width: 40px; height: 40px; flex: none; border-radius: 50%;
+        background: radial-gradient(circle at 32% 30%, var(--maroon), var(--maroon-deep));
+        border: 2px solid var(--gold-bright);
+        display: flex; align-items: center; justify-content: center; color: var(--gold-pale);
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 20px 18px;
+        margin-bottom: 20px;
+      }
+      .card-head { border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 16px; }
+      .card-head h2 { color: var(--maroon); }
+      @media (prefers-color-scheme: dark) { .card-head h2 { color: var(--gold-bright); } }
+
+      /* ---------- cover picker ---------- */
+      .cover-picker {
+        border: 1.5px dashed var(--gold-pale);
+        border-radius: 12px;
+        background: var(--surface-2);
+        padding: 16px;
+        text-align: center;
+      }
+      .cover-picker img {
+        display: none; width: 100%; max-width: 300px; aspect-ratio: 2 / 3; object-fit: cover;
+        border-radius: 10px; margin: 0 auto 12px; border: 1px solid var(--line);
+        box-shadow: var(--shadow);
+      }
+      .cover-picker img.show { display: block; }
+      .cover-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+      .cover-name { font-size: .85rem; color: var(--muted); margin-top: 8px; word-break: break-all; }
+
+      /* ---------- chapters ---------- */
+      .chapter {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface-2);
+        padding: 14px;
+        margin-bottom: 14px;
+      }
+      .chapter-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+      .chapter-head .ch-label { font-weight: 700; color: var(--maroon); }
+      @media (prefers-color-scheme: dark) { .chapter-head .ch-label { color: var(--gold-bright); } }
+      .chapter textarea { background: var(--surface); }
+
+      /* ---------- progress / status ---------- */
+      .progress-box { display: none; margin-top: 16px; }
+      .progress-box.show { display: block; }
+      .progress-track { height: 10px; border-radius: 99px; background: var(--maroon-soft); overflow: hidden; }
+      .progress-fill {
+        height: 100%; width: 0%;
+        background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+        border-radius: 99px; transition: width .35s ease;
+      }
+      .progress-text { font-size: .92rem; color: var(--muted); margin-top: 8px; text-align: center; }
+      .banner { display: none; border-radius: 12px; padding: 14px 16px; margin-top: 16px; font-size: .97rem; }
+      .banner.show { display: block; }
+      .banner-ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok); }
+      .banner-err { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger); }
+      .banner a { color: inherit; font-weight: 700; }
+
+      /* ---------- story list ---------- */
+      .story-row {
+        display: flex; align-items: center; gap: 12px;
+        padding: 12px 2px; border-bottom: 1px solid var(--line);
+      }
+      .story-row:last-child { border-bottom: none; }
+      .story-thumb {
+        width: 44px; height: 62px; flex: none; border-radius: 6px; object-fit: cover;
+        border: 1px solid var(--line); background: var(--maroon-soft);
+      }
+      .story-thumb-empty {
+        display: flex; align-items: center; justify-content: center;
+        font-family: "Playfair Display", serif; font-weight: 700; color: var(--gold);
+        background: linear-gradient(160deg, var(--maroon), var(--maroon-deep));
+      }
+      .story-info { flex: 1; min-width: 0; }
+      .story-title { font-weight: 700; line-height: 1.4; word-break: break-word; }
+      .story-meta { font-size: .85rem; color: var(--muted); }
+      .genre-tag {
+        display: inline-block; font-size: .78rem; font-weight: 700;
+        color: var(--maroon); background: var(--maroon-soft);
+        border: 1px solid var(--gold-pale); border-radius: 99px; padding: 1px 9px; margin-right: 6px;
+      }
+      @media (prefers-color-scheme: dark) { .genre-tag { color: var(--gold-bright); } }
+      .empty-note { text-align: center; color: var(--muted); padding: 18px 6px; }
+      .list-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+      /* ---------- modal ---------- */
+      .modal-backdrop {
+        position: fixed; inset: 0; z-index: 50;
+        background: rgba(20, 4, 8, .55); backdrop-filter: blur(3px);
+        display: none; align-items: center; justify-content: center; padding: 20px;
+      }
+      .modal-backdrop.show { display: flex; }
+      .modal {
+        width: 100%; max-width: 380px; background: var(--surface);
+        border: 1px solid var(--line); border-top: 4px solid var(--danger);
+        border-radius: 16px; padding: 22px 20px; box-shadow: var(--shadow);
+      }
+      .modal h2 { margin-bottom: 8px; }
+      .modal p { margin: 0 0 18px; color: var(--muted); font-size: .95rem; }
+      .modal p b { color: var(--ink); }
+      .modal-actions { display: flex; gap: 10px; }
+      .modal-actions .btn { flex: 1; }
+
+      .spinner {
+        width: 18px; height: 18px; flex: none; border-radius: 50%;
+        border: 3px solid rgba(255, 248, 230, .35); border-top-color: #fff8e6;
+        animation: spin .7s linear infinite;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } .btn { transition: none; } }
+    </style>
+  </head>
+  <body>
+
+    <!-- ================= Password gate ================= -->
+    <div class="gate-wrap" id="gateView">
+      <div class="gate-card">
+        <div class="gate-seal" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.6" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <div class="brand" style="font-size:.8rem; letter-spacing:.22em; color:var(--gold);">MM STORIES</div>
+        <h1>Editor ဝင်ရန်</h1>
+        <p class="sub">ဝတ္ထုတင်ဖို့ Password ရိုက်ထည့်ပါ</p>
+        <form id="gateForm" autocomplete="off">
+          <label class="field" style="text-align:left; margin-bottom:12px;">
+            <span>Password</span>
+            <input type="password" id="gatePass" placeholder="Password ရိုက်ပါ" autocomplete="current-password" />
+          </label>
+          <button type="submit" class="btn btn-gold btn-block">ဝင်မယ်</button>
+          <div class="gate-err" id="gateErr">Password မှားနေတယ်</div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ================= Editor ================= -->
+    <div class="wrap" id="appView" hidden>
+      <div class="topbar">
+        <div class="brand-line">
+          <div class="mini-seal" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          </div>
+          <div>
+            <div class="brand" style="font-size:.72rem; letter-spacing:.22em; color:var(--gold);">MM STORIES</div>
+            <h1>ဝတ္ထု Editor</h1>
+          </div>
+        </div>
+        <button type="button" class="btn btn-ghost btn-small" id="logoutBtn">ထွက်မယ်</button>
+      </div>
+
+      <!-- New story form -->
+      <section class="card" aria-labelledby="newStoryHead">
+        <div class="card-head">
+          <h2 id="newStoryHead">ဝတ္ထုအသစ် တင်မယ်</h2>
+          <p class="sub">အချက်အလက်တွေ ဖြည့်ပြီး အောက်က "တင်မယ်" ကို နှိပ်ပါ — site ပေါ် ချက်ချင်း ပေါ်မယ်</p>
+        </div>
+
+        <label class="field">
+          <span>ဝတ္ထု ခေါင်းစဉ် <span class="req">*</span></span>
+          <input type="text" id="fTitle" placeholder="ဥပမာ — မိုးဦးရာသီရဲ့ အချစ်" />
+        </label>
+
+        <label class="field">
+          <span>စာရေးသူ</span>
+          <input type="text" id="fAuthor" placeholder="စာရေးသူအမည်" />
+        </label>
+
+        <label class="field">
+          <span>အမျိုးအစား <span class="req">*</span></span>
+          <select id="fGenre">
+            <option value="အချစ်ဝတ္ထု">အချစ်ဝတ္ထု</option>
+            <option value="ထိတ်လန့်သည်းဖို">ထိတ်လန့်သည်းဖို</option>
+            <option value="စုံထောက်">စုံထောက်</option>
+            <option value="သမိုင်းနောက်ခံ">သမိုင်းနောက်ခံ</option>
+            <option value="စိတ်ကူးယဉ်">စိတ်ကူးယဉ်</option>
+            <option value="ဘဝဒရမ်မာ">ဘဝဒရမ်မာ</option>
+            <option value="BL">BL</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>အကျဉ်းချုပ်</span>
+          <textarea id="fDesc" rows="2" placeholder="ဝတ္ထုအကြောင်း ၁–၂ ကြောင်း"></textarea>
+        </label>
+
+        <div class="field" style="margin-bottom:20px;">
+          <span style="display:block; font-weight:700; font-size:.95rem; margin-bottom:6px;">Cover ပုံ</span>
+          <div class="cover-picker">
+            <img id="coverPreview" alt="Cover ပုံ preview" />
+            <div class="cover-actions">
+              <button type="button" class="btn btn-maroon btn-small" id="coverPickBtn">ပုံ ရွေးမယ်</button>
+              <button type="button" class="btn btn-ghost btn-small" id="coverRemoveBtn" hidden>ပုံ ဖျက်မယ်</button>
+            </div>
+            <div class="cover-name" id="coverName">ပုံ မရွေးရသေးဘူး (မထည့်လည်း ရတယ်)</div>
+          </div>
+          <input type="file" id="coverFile" accept="image/*" hidden />
+        </div>
+
+        <div class="card-head" style="margin-top:4px;">
+          <h2>အခန်းများ</h2>
+          <p class="sub">အနည်းဆုံး အခန်း ၁ ခန်း ရှိမှ တင်လို့ရမယ်</p>
+        </div>
+        <div id="chapterList"></div>
+        <button type="button" class="btn btn-ghost btn-block" id="addChapterBtn">＋ အခန်း ထပ်ထည့်မယ်</button>
+
+        <div style="margin-top:22px;">
+          <button type="button" class="btn btn-gold btn-block" id="saveBtn" style="min-height:54px; font-size:1.08rem;">တင်မယ်</button>
+          <div class="progress-box" id="progressBox">
+            <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+            <div class="progress-text" id="progressText">တင်နေတယ်…</div>
+          </div>
+          <div class="banner banner-ok" id="okBanner"></div>
+          <div class="banner banner-err" id="errBanner"></div>
+        </div>
+      </section>
+
+      <!-- Published stories -->
+      <section class="card" aria-labelledby="listHead">
+        <div class="card-head list-head">
+          <div>
+            <h2 id="listHead">တင်ပြီးသား ဝတ္ထုများ</h2>
+            <p class="sub" id="listCount"></p>
+          </div>
+          <button type="button" class="btn btn-ghost btn-small" id="refreshBtn">ပြန်ဆွဲမယ်</button>
+        </div>
+        <div id="storyList"><div class="empty-note">စာရင်း ဆွဲနေတယ်…</div></div>
+      </section>
+    </div>
+
+    <!-- ================= Delete confirm modal ================= -->
+    <div class="modal-backdrop" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="delTitle">
+      <div class="modal">
+        <h2 id="delTitle">ဝတ္ထု ဖျက်မလား?</h2>
+        <p><b id="delName"></b> ကို ဖျက်လိုက်ရင် အခန်းတွေ အကုန် ပျက်သွားမယ်။ ပြန်ယူလို့ မရဘူး။</p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="delCancel">မဖျက်တော့ဘူး</button>
+          <button type="button" class="btn btn-maroon" id="delConfirm" style="background:var(--danger);">ဖျက်မယ်</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      "use strict";
+      var API = "https://script.google.com/macros/s/AKfycbxj189HgeL6lvZXzF2auuhZlWQRzIRfMAWK5qFyRN5vBKXB01jaK-9hQZLMiQOuPhx_/exec";
+      var SITE_URL = "https://mmstoriesweb.from-mm.dev/";
+
+      /* The API key is NEVER stored in this page's code. The owner types the
+         password at the gate; that typed value is used as the key for every
+         API call and is kept only in sessionStorage for this session. */
+      var editorKey = "";
+      try { editorKey = sessionStorage.getItem("mm_editor_key") || ""; } catch (e) { editorKey = ""; }
+
+      var $ = function (id) { return document.getElementById(id); };
+      var gateView = $("gateView"), appView = $("appView");
+
+      /* Myanmar digits for display */
+      var MY_DIGITS = ["၀","၁","၂","၃","၄","၅","၆","၇","၈","၉"];
+      function myNum(n) { return String(n).replace(/[0-9]/g, function (d) { return MY_DIGITS[+d]; }); }
+
+      function esc(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
+
+      /* ================= Password gate ================= */
+      function unlock() {
+        gateView.style.display = "none";
+        appView.hidden = false;
+        loadStories();
+      }
+      /* If a password was already typed this session, skip the gate. */
+      if (editorKey) unlock();
+
+      $("gateForm").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var pw = $("gatePass").value;
+        if (!pw) {
+          $("gateErr").textContent = "Password ရိုက်ထည့်ပါ";
+          $("gateErr").classList.add("show");
+          $("gatePass").focus();
+          return;
+        }
+        editorKey = pw;
+        try { sessionStorage.setItem("mm_editor_key", pw); } catch (e) {}
+        $("gateErr").classList.remove("show");
+        $("gatePass").value = "";
+        unlock();
+      });
+
+      $("logoutBtn").addEventListener("click", function () {
+        editorKey = "";
+        try { sessionStorage.removeItem("mm_editor_key"); } catch (e) {}
+        appView.hidden = true;
+        gateView.style.display = "";
+        $("gatePass").value = "";
+      });
+
+      /* ================= Cover picker ================= */
+      var coverFile = null; // the File chosen by the user
+      $("coverPickBtn").addEventListener("click", function () { $("coverFile").click(); });
+      $("coverFile").addEventListener("change", function () {
+        var f = this.files && this.files[0];
+        if (!f) return;
+        coverFile = f;
+        var url = URL.createObjectURL(f);
+        var img = $("coverPreview");
+        img.src = url;
+        img.classList.add("show");
+        $("coverName").textContent = f.name;
+        $("coverRemoveBtn").hidden = false;
+      });
+      $("coverRemoveBtn").addEventListener("click", function () {
+        coverFile = null;
+        $("coverFile").value = "";
+        var img = $("coverPreview");
+        img.removeAttribute("src");
+        img.classList.remove("show");
+        $("coverName").textContent = "ပုံ မရွေးရသေးဘူး (မထည့်လည်း ရတယ်)";
+        $("coverRemoveBtn").hidden = true;
+      });
+
+      /* Compress image: max width 1200px, JPEG quality 0.8 → {data(base64), name, mime} */
+      function compressImage(file) {
+        return new Promise(function (resolve, reject) {
+          var url = URL.createObjectURL(file);
+          var img = new Image();
+          img.onload = function () {
+            try {
+              var scale = Math.min(1, 1200 / img.naturalWidth);
+              var w = Math.max(1, Math.round(img.naturalWidth * scale));
+              var h = Math.max(1, Math.round(img.naturalHeight * scale));
+              var canvas = document.createElement("canvas");
+              canvas.width = w; canvas.height = h;
+              var ctx = canvas.getContext("2d");
+              ctx.fillStyle = "#ffffff";
+              ctx.fillRect(0, 0, w, h);
+              ctx.drawImage(img, 0, 0, w, h);
+              URL.revokeObjectURL(url);
+              canvas.toBlob(function (blob) {
+                if (!blob) { reject(new Error("image")); return; }
+                var reader = new FileReader();
+                reader.onload = function () {
+                  var result = String(reader.result || "");
+                  var comma = result.indexOf(",");
+                  resolve({
+                    data: comma >= 0 ? result.slice(comma + 1) : result,
+                    name: (file.name || "cover").replace(/\.[^.]+$/, "") + ".jpg",
+                    mime: "image/jpeg"
+                  });
+                };
+                reader.onerror = function () { reject(new Error("read")); };
+                reader.readAsDataURL(blob);
+              }, "image/jpeg", 0.8);
+            } catch (err) { reject(err); }
+          };
+          img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("image")); };
+          img.src = url;
+        });
+      }
+
+      /* ================= Chapters ================= */
+      var chapterList = $("chapterList");
+      function renumberChapters() {
+        var blocks = chapterList.querySelectorAll(".chapter");
+        for (var i = 0; i < blocks.length; i++) {
+          blocks[i].querySelector(".ch-label").textContent = "အခန်း " + myNum(i + 1);
+          var del = blocks[i].querySelector(".ch-del");
+          del.style.visibility = blocks.length > 1 ? "visible" : "hidden";
+        }
+      }
+      function addChapter(title, text) {
+        var block = document.createElement("div");
+        block.className = "chapter";
+        block.innerHTML =
+          '<div class="chapter-head">' +
+            '<span class="ch-label"></span>' +
+            '<button type="button" class="btn btn-danger-ghost btn-small ch-del">ဖျက်မယ်</button>' +
+          '</div>' +
+          '<label class="field"><span>အခန်း ခေါင်းစဉ်</span>' +
+            '<input type="text" class="ch-title" placeholder="ဥပမာ — အစပိုင်း" /></label>' +
+          '<label class="field" style="margin-bottom:0;"><span>စာသား <span class="req">*</span></span>' +
+            '<textarea class="ch-text" rows="9" placeholder="ဝတ္ထုစာသား ဒီမှာ ရေးပါ / ကူးထည့်ပါ…"></textarea></label>';
+        block.querySelector(".ch-title").value = title || "";
+        block.querySelector(".ch-text").value = text || "";
+        block.querySelector(".ch-del").addEventListener("click", function () {
+          block.remove();
+          renumberChapters();
+        });
+        chapterList.appendChild(block);
+        renumberChapters();
+      }
+      $("addChapterBtn").addEventListener("click", function () {
+        addChapter("", "");
+        var blocks = chapterList.querySelectorAll(".chapter");
+        var last = blocks[blocks.length - 1];
+        if (last) last.querySelector(".ch-title").focus();
+      });
+      addChapter("", "");
+
+      function collectChapters() {
+        var out = [];
+        var blocks = chapterList.querySelectorAll(".chapter");
+        for (var i = 0; i < blocks.length; i++) {
+          out.push({
+            title: blocks[i].querySelector(".ch-title").value.trim(),
+            text: blocks[i].querySelector(".ch-text").value.trim()
+          });
+        }
+        return out;
+      }
+
+      /* ================= API helpers ================= */
+      /* The API answers a wrong password with a "bad key" error. Detect it in
+         any response shape so the UI can say the password is wrong. */
+      function isBadKeyResponse(j) {
+        if (!j || typeof j !== "object") return false;
+        var msg = "";
+        if (j.error) msg += " " + j.error;
+        if (j.message) msg += " " + j.message;
+        if (j.msg) msg += " " + j.msg;
+        if (/bad\s*key/i.test(msg)) return true;
+        return j.ok === false && /key|password/i.test(msg);
+      }
+      function badKeyError() { var e = new Error("bad key"); e.badKey = true; return e; }
+      function checkKey(j) { if (isBadKeyResponse(j)) throw badKeyError(); return j; }
+
+      function apiGet(params) {
+        var qs = Object.keys(params).map(function (k) {
+          return encodeURIComponent(k) + "=" + encodeURIComponent(params[k]);
+        }).join("&");
+        return fetch(API + "?" + qs).then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        }).then(checkKey);
+      }
+
+      /* ================= Save flow ================= */
+      var saving = false;
+      function setProgress(pct, text) {
+        $("progressBox").classList.add("show");
+        $("progressFill").style.width = pct + "%";
+        $("progressText").textContent = text;
+      }
+      function hideProgress() { $("progressBox").classList.remove("show"); }
+      function showBanner(el, html) {
+        $("okBanner").classList.remove("show");
+        $("errBanner").classList.remove("show");
+        if (html) { el.innerHTML = html; el.classList.add("show"); }
+      }
+
+      $("saveBtn").addEventListener("click", function () {
+        if (saving) return;
+        if (!editorKey) {
+          showBanner($("errBanner"), "Password ပြန်ရိုက်ထည့်ဖို့ လိုတယ် — အရင် \"ထွက်မယ်\" နှိပ်ပြီး ပြန်ဝင်ပါ။");
+          return;
+        }
+        var title = $("fTitle").value.trim();
+        var author = $("fAuthor").value.trim();
+        var genre = $("fGenre").value;
+        var desc = $("fDesc").value.trim();
+        var chapters = collectChapters();
+
+        if (!title) {
+          showBanner($("errBanner"), "ဝတ္ထု ခေါင်းစဉ် ထည့်ပါ။");
+          $("fTitle").focus();
+          return;
+        }
+        var filled = chapters.filter(function (c) { return c.text.length > 0; });
+        if (filled.length < 1) {
+          showBanner($("errBanner"), "အနည်းဆုံး အခန်း ၁ ခန်း စာသား ရေးထည့်ပါ။");
+          return;
+        }
+        chapters = filled;
+
+        saving = true;
+        var saveBtn = $("saveBtn");
+        saveBtn.disabled = true;
+        saveBtn.innerHTML = '<span class="spinner"></span> တင်နေတယ်…';
+        showBanner($("errBanner"), "");
+        showBanner($("okBanner"), "");
+
+        var coverUrl = "";
+        var step = Promise.resolve();
+
+        if (coverFile) {
+          step = step.then(function () {
+            setProgress(8, "Cover ပုံ ချုံ့နေတယ်…");
+            return compressImage(coverFile);
+          }).then(function (img) {
+            setProgress(20, "Cover ပုံ တင်နေတယ်…");
+            return fetch(API, {
+              method: "POST",
+              headers: { "Content-Type": "text/plain" },
+              body: JSON.stringify({ key: editorKey, data: img.data, name: img.name, mime: img.mime })
+            }).then(function (r) {
+              if (!r.ok) throw new Error("HTTP " + r.status);
+              return r.json();
+            }).then(checkKey);
+          }).then(function (j) {
+            coverUrl = (j && (j.url || j.fileUrl || j.link)) || "";
+            if (!coverUrl) throw new Error("cover url");
+          });
+        }
+
+        var storyId = null;
+        step = step.then(function () {
+          setProgress(coverFile ? 45 : 25, "ဝတ္ထု ဖန်တီးနေတယ်…");
+          return apiGet({
+            action: "addStory", key: editorKey,
+            title: title, author: author, genre: genre,
+            cover: coverUrl, desc: desc
+          });
+        }).then(function (j) {
+          storyId = (j && (j.id || j.storyId || (j.story && j.story.id))) || null;
+          if (!storyId) {
+            /* Fallback: find the new story in the list by title */
+            return apiGet({}).then(function (list) {
+              var stories = (list && list.stories) || [];
+              for (var i = stories.length - 1; i >= 0; i--) {
+                if (stories[i].title === title) { storyId = stories[i].id; break; }
+              }
+              if (!storyId) throw new Error("story id");
+            });
+          }
+        }).then(function () {
+          var chain = Promise.resolve();
+          chapters.forEach(function (ch, idx) {
+            chain = chain.then(function () {
+              var pct = 50 + Math.round(((idx + 1) / chapters.length) * 45);
+              setProgress(pct, "အခန်း " + myNum(idx + 1) + " / " + myNum(chapters.length) + " တင်နေတယ်…");
+              return apiGet({
+                action: "addChapter", key: editorKey,
+                storyId: storyId, no: idx + 1,
+                title: ch.title || ("အခန်း " + (idx + 1)),
+                text: ch.text
+              });
+            });
+          });
+          return chain;
+        }).then(function () {
+          setProgress(100, "ပြီးသွားပြီ");
+          showBanner($("okBanner"),
+            'တင်ပြီးပြီ ✅<br />Website မှာ ကြည့်ရန် — <a href="' + SITE_URL + '" target="_blank" rel="noopener">mmstoriesweb.from-mm.dev</a>');
+          /* reset the form for the next story */
+          $("fTitle").value = ""; $("fAuthor").value = ""; $("fDesc").value = "";
+          $("fGenre").selectedIndex = 0;
+          $("coverRemoveBtn").click();
+          chapterList.innerHTML = "";
+          addChapter("", "");
+          loadStories();
+          setTimeout(hideProgress, 1200);
+        }).catch(function (err) {
+          hideProgress();
+          if (err && err.badKey) {
+            showBanner($("errBanner"), "Password မှားနေတယ် — \"ထွက်မယ်\" နှိပ်ပြီး password အမှန်နဲ့ ပြန်ဝင်ပါ။");
+          } else {
+            showBanner($("errBanner"), "တင်လို့ မရဘူး — internet ပြန်စစ်ပြီး နောက်တစ်ခါ စမ်းကြည့်ပါ။");
+          }
+        }).then(function () {
+          saving = false;
+          saveBtn.disabled = false;
+          saveBtn.textContent = "တင်မယ်";
+        });
+      });
+
+      /* ================= Published list ================= */
+      function chapterCount(s) {
+        if (typeof s.chapters === "number") return s.chapters;
+        if (Array.isArray(s.chapters)) return s.chapters.length;
+        if (s.chapterCount != null) return s.chapterCount;
+        if (s.count != null) return s.count;
+        return 0;
+      }
+      function loadStories() {
+        var box = $("storyList");
+        box.innerHTML = '<div class="empty-note">စာရင်း ဆွဲနေတယ်…</div>';
+        apiGet({}).then(function (j) {
+          var stories = (j && j.stories) || [];
+          $("listCount").textContent = stories.length ? ("စုစုပေါင်း " + myNum(stories.length) + " ပုဒ်") : "";
+          if (!stories.length) {
+            box.innerHTML = '<div class="empty-note">တင်ထားတဲ့ ဝတ္ထု မရှိသေးဘူး — အပေါ်က form ကနေ ပထမဆုံး ဝတ္ထု တင်လိုက်ပါ။</div>';
+            return;
+          }
+          box.innerHTML = "";
+          stories.forEach(function (s) {
+            var row = document.createElement("div");
+            row.className = "story-row";
+            var thumb = s.cover
+              ? '<img class="story-thumb" src="' + esc(s.cover) + '" alt="" loading="lazy" />'
+              : '<div class="story-thumb story-thumb-empty">' + esc((s.title || "မ").charAt(0)) + "</div>";
+            row.innerHTML = thumb +
+              '<div class="story-info">' +
+                '<div class="story-title">' + esc(s.title || "(ခေါင်းစဉ်မရှိ)") + "</div>" +
+                '<div class="story-meta"><span class="genre-tag">' + esc(s.genre || "") + "</span>အခန်း " + myNum(chapterCount(s)) + " ခန်း</div>" +
+              "</div>";
+            var del = document.createElement("button");
+            del.type = "button";
+            del.className = "btn btn-danger-ghost btn-small";
+            del.textContent = "ဖျက်မယ်";
+            del.addEventListener("click", function () { askDelete(s); });
+            row.appendChild(del);
+            box.appendChild(row);
+          });
+        }).catch(function () {
+          $("listCount").textContent = "";
+          box.innerHTML = '<div class="empty-note">စာရင်း ဆွဲလို့ မရဘူး — "ပြန်ဆွဲမယ်" ကို နှိပ်ပြီး ပြန်စမ်းပါ။</div>';
+        });
+      }
+      $("refreshBtn").addEventListener("click", loadStories);
+
+      /* ================= Delete ================= */
+      var pendingDelete = null;
+      function askDelete(story) {
+        pendingDelete = story;
+        $("delName").textContent = "“" + (story.title || "") + "”";
+        $("deleteModal").classList.add("show");
+      }
+      $("delCancel").addEventListener("click", function () {
+        pendingDelete = null;
+        $("deleteModal").classList.remove("show");
+      });
+      $("deleteModal").addEventListener("click", function (ev) {
+        if (ev.target === this) { pendingDelete = null; this.classList.remove("show"); }
+      });
+      $("delConfirm").addEventListener("click", function () {
+        if (!pendingDelete) return;
+        var btn = this;
+        btn.disabled = true;
+        btn.textContent = "ဖျက်နေတယ်…";
+        apiGet({ action: "deleteStory", key: editorKey, id: pendingDelete.id }).then(function () {
+          $("deleteModal").classList.remove("show");
+          pendingDelete = null;
+          loadStories();
+        }).catch(function (err) {
+          btn.textContent = (err && err.badKey) ? "Password မှားနေတယ်" : "မရဘူး — ပြန်စမ်းပါ";
+          setTimeout(function () { btn.disabled = false; btn.textContent = "ဖျက်မယ်"; }, 1500);
+          return;
+        }).then(function () {
+          btn.disabled = false;
+          btn.textContent = "ဖျက်မယ်";
+        });
+      });
+    </script>
+  </body>
+</html>
