@@ -338,6 +338,16 @@
       var ICON_BOOK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>';
 
       function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+      /* Google Drive ရဲ့ uc?export=view link တွေက <img> မှာ load မရတတ်လို့
+         thumbnail link အဖြစ် ပြောင်းတယ်။ Drive မဟုတ်တဲ့ URL နဲ့
+         thumbnail ဖြစ်ပြီးသား URL တွေကို မထိဘူး။ */
+      function fixCover(url){
+        if (!url) return url;
+        var m = String(url).match(/drive\.google\.com\/uc\?.*[?&]id=([\w-]+)/);
+        if (!m) return url;
+        return "https://drive.google.com/thumbnail?id=" + m[1] + "&sz=w1600";
+      }
       function toast(msg){
         var t = $("#toast");
         t.innerHTML = '<span class="ok">' + ICON_CHECK + '</span><span>' + esc(msg) + '</span>';
@@ -365,7 +375,11 @@
       function coverDataURI(story){
         if (!story.cover) return Promise.resolve("");
         if (coverCache[story.id]) return Promise.resolve(coverCache[story.id]);
-        return fetch(story.cover).then(function(r){
+        /* cover fetch ကြာနေရင် 10 စက္ကန့်မှာ ဖြတ်တယ် — ဖိုင် download ကို မပိတ်စေရ */
+        var ctrl = ("AbortController" in window) ? new AbortController() : null;
+        var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 10000) : null;
+        function done(uri){ if (timer) clearTimeout(timer); return uri; }
+        return fetch(fixCover(story.cover), ctrl ? { signal: ctrl.signal } : undefined).then(function(r){
           if(!r.ok) throw new Error("cover fetch failed");
           return r.blob();
         }).then(function(blob){
@@ -375,7 +389,7 @@
             fr.onerror = rej;
             fr.readAsDataURL(blob);
           });
-        }).catch(function(){ return ""; });
+        }).then(done).catch(function(){ return done(""); });
       }
 
       function offlineHTML(story, coverURI){
@@ -415,7 +429,16 @@
       }
 
       function downloadStory(story, btn){
-        if (btn){ btn.disabled = true; btn.innerHTML = '<span class="spin"></span> ပြင်ဆင်နေသည်…'; }
+        /* Offline library ထဲ အရင် သိမ်းပြီး UI ကို ချက်ချင်း update လုပ်တယ် —
+           cover ပုံ fetch ကို မစောင့်တဲ့အတွက် network နှေးနေရင်တောင်
+           ခလုတ်က "Downloaded" ချက်ချင်း ဖြစ်ပြီး Offline section ချက်ချင်း ပေါ်တယ်။
+           .html ဖိုင်ကတော့ cover ရတာနဲ့ နောက်ကွယ်မှာ ဆွဲပေးတယ် (ပထမအကြိမ် နှိပ်တုန်းပဲ)။ */
+        var savedOk = saveOffline(story);
+        renderAll();
+        if (!$("#storyView").hidden && currentStory && currentStory.id === story.id) openStory(story.id);
+        toast(savedOk
+          ? "“" + story.title + "” ကို Download လုပ်ပြီးပါပြီ — Offline ဖတ်လို့ရပါပြီ"
+          : "ဒီ session အတွက်တော့ ဖတ်လို့ရပါပြီ — ဒါပေမယ့် Offline သိမ်းဖို့ browser နေရာ မလုံလောက်ပါ");
         coverDataURI(story).then(function(uri){
           var html = offlineHTML(story, uri);
           var blob = new Blob([html], { type: "text/html;charset=utf-8" });
@@ -427,16 +450,7 @@
           a.click();
           a.remove();
           setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
-          var savedOk = saveOffline(story);
-          renderAll();
-          if (!$("#storyView").hidden && currentStory && currentStory.id === story.id) openStory(story.id);
-          toast(savedOk
-            ? "“" + story.title + "” ကို Download လုပ်ပြီးပါပြီ — Offline ဖတ်လို့ရပါပြီ"
-            : "ဖိုင် Download ရပါပြီ — ဒါပေမယ့် Offline သိမ်းဖို့ browser နေရာ မလုံလောက်ပါ");
-        }).catch(function(){
-          if (btn){ btn.disabled = false; btn.innerHTML = dlLabel(story); }
-          toast("Download မအောင်မြင်ပါ — ထပ်စမ်းကြည့်ပါ");
-        });
+        }).catch(function(){ /* ဖိုင် မဆွဲရလည်း Offline library ထဲ သိမ်းပြီးသား ဖြစ်တယ် */ });
       }
 
       /* ================= stories data =================
@@ -460,7 +474,7 @@
           title: raw.title || "အမည်မသိ ဝတ္ထု",
           author: raw.author || "",
           genre: raw.genre || "အခြား",
-          cover: raw.cover || "",
+          cover: fixCover(raw.cover || ""),
           desc: raw.desc || "",
           chapters: chapters
         };
@@ -507,7 +521,7 @@
       }
       function coverInner(s, alt, lazy){
         var inner = '<span class="cinit" aria-hidden="true">' + esc(s.title) + '</span>';
-        if (s.cover) inner += '<img data-cimg src="' + esc(s.cover) + '" alt="' + esc(alt) + '"' + (lazy ? ' loading="lazy"' : '') + ' />';
+        if (s.cover) inner += '<img data-cimg src="' + esc(fixCover(s.cover)) + '" alt="' + esc(alt) + '"' + (lazy ? ' loading="lazy"' : '') + ' />';
         return inner;
       }
       function bylineOf(s){
@@ -515,7 +529,7 @@
       }
 
       function byId(id){ return STORIES.filter(function(s){ return s.id === id; })[0] || offlineMap[id]; }
-      function dlLabel(s){ return downloaded[s.id] ? ICON_CHECK + " Offline ဖတ်လို့ရပြီ" : ICON_DL + " Download"; }
+      function dlLabel(s){ return downloaded[s.id] ? ICON_CHECK + " Downloaded" : ICON_DL + " Download"; }
       function metaLine(s){
         var parts = [];
         if (s.rating) parts.push('<span class="star">★ ' + esc(s.rating) + '</span>');
@@ -541,7 +555,7 @@
         $("#heroSlot").hidden = false;
         var badge = downloaded[s.id] ? '<span class="offline-badge">' + ICON_CHECK + ' Offline ဖတ်လို့ရပြီ</span>' : '';
         $("#heroSlot").innerHTML =
-          (s.cover ? '<img class="hero-bg" data-cimg src="' + esc(s.cover) + '" alt="" aria-hidden="true" />' : '') +
+          (s.cover ? '<img class="hero-bg" data-cimg src="' + esc(fixCover(s.cover)) + '" alt="" aria-hidden="true" />' : '') +
           '<div class="hero-shade"></div>' +
           '<div class="hero-in">' +
             '<div class="hero-cover" style="background:' + gradFor(s) + '">' + coverInner(s, s.title + " မျက်နှာဖုံး", false) + '</div>' +
@@ -698,7 +712,10 @@
         var rd = e.target.closest("[data-read]");
         if (rd){ e.preventDefault(); openSavedReader(rd.getAttribute("data-read")); return; }
         var dl = e.target.closest("[data-dl]");
-        if (dl){ e.preventDefault(); var st = byId(dl.getAttribute("data-dl")); if (st) downloadStory(st, dl); return; }
+        if (dl){ e.preventDefault(); var dlId = dl.getAttribute("data-dl");
+          /* Download ပြီးသားဆို .html ဖိုင် ထပ်မဆွဲဘူး — သိမ်းထားတဲ့ offline data ကနေ reader ကို တန်း ဖွင့်တယ် */
+          if (offlineMap[dlId]){ openSavedReader(dlId); return; }
+          var st = byId(dlId); if (st) downloadStory(st, dl); return; }
         var op = e.target.closest("[data-open]");
         if (op){ e.preventDefault(); openStory(op.getAttribute("data-open")); return; }
         var ch = e.target.closest("[data-chap]");
