@@ -110,6 +110,27 @@
       }
       .gate-err.show { display: block; }
 
+      /* ---------- fingerprint (WebAuthn) ---------- */
+      .gate-or {
+        display: flex; align-items: center; gap: 12px;
+        margin: 18px 0 14px; color: var(--muted); font-size: .85rem;
+      }
+      .gate-or::before, .gate-or::after {
+        content: ""; flex: 1; height: 1px; background: var(--line);
+      }
+      .fp-note { font-size: .85rem; color: var(--muted); margin-top: 12px; line-height: 1.6; }
+      .fp-unavailable {
+        background: var(--surface-2); border: 1px solid var(--line);
+        border-radius: 10px; padding: 9px 12px; font-size: .9rem; color: var(--muted);
+        margin-top: 14px;
+      }
+      .fp-status {
+        display: flex; align-items: flex-start; gap: 10px;
+        border-radius: 10px; padding: 10px 12px; font-size: .93rem; margin-top: 12px;
+      }
+      .fp-status-ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok); }
+      .fp-status-err { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger); }
+
       /* ---------- fields ---------- */
       label.field { display: block; margin-bottom: 16px; }
       label.field > span { display: block; font-weight: 700; font-size: .95rem; margin-bottom: 6px; }
@@ -292,6 +313,16 @@
           <button type="submit" class="btn btn-gold btn-block">ဝင်မယ်</button>
           <div class="gate-err" id="gateErr">Password မှားနေတယ်</div>
         </form>
+
+        <!-- Fingerprint login (WebAuthn) — shown only when this device has
+             a registered fingerprint AND the browser supports it -->
+        <div id="fpGate" hidden>
+          <div class="gate-or">သို့မဟုတ်</div>
+          <button type="button" class="btn btn-maroon btn-block" id="fpLoginBtn">👆 Fingerprint နဲ့ ဝင်မယ်</button>
+          <div class="gate-err" id="fpGateErr"></div>
+          <p class="fp-note">Fingerprint က ဒီ device / ဒီ browser မှာပဲ အလုပ်လုပ်တယ်။ Browser data ဖျက်ရင် ပြန်မှတ်ရမယ်။</p>
+        </div>
+        <div class="fp-unavailable" id="fpUnavailable" hidden>ဒီ browser မှာ Fingerprint မရဘူး — Password နဲ့ပဲ ဝင်ပါ။</div>
       </div>
     </div>
 
@@ -309,6 +340,21 @@
         </div>
         <button type="button" class="btn btn-ghost btn-small" id="logoutBtn">ထွက်မယ်</button>
       </div>
+
+      <!-- Fingerprint setup / management -->
+      <section class="card" aria-labelledby="fpHead">
+        <div class="card-head">
+          <h2 id="fpHead">Fingerprint ဝင်ခွင့်</h2>
+          <p class="sub">နောက်တစ်ခါ password မရိုက်ဘဲ လက်ဗွေနဲ့ တန်းဝင်လို့ရအောင် မှတ်ထားလို့ရတယ်။</p>
+        </div>
+        <div id="fpManage">
+          <button type="button" class="btn btn-maroon btn-block" id="fpRegisterBtn">🔒 Fingerprint မှတ်ထားမယ်</button>
+          <button type="button" class="btn btn-danger-ghost btn-block" id="fpRemoveBtn" hidden style="margin-top:10px;">Fingerprint ဖျက်မယ်</button>
+          <div class="fp-status" id="fpStatus" hidden></div>
+          <p class="fp-note">Fingerprint က ဒီ device / ဒီ browser မှာပဲ အလုပ်လုပ်တယ်။ Browser data ဖျက်လိုက်ရင် ပြန်မှတ်ရမယ်။</p>
+        </div>
+        <div class="fp-unavailable" id="fpUnavailableApp" hidden>ဒီ browser မှာ Fingerprint မရဘူး — Password နဲ့ပဲ ဝင်ပါ။</div>
+      </section>
 
       <!-- New story form -->
       <section class="card" aria-labelledby="newStoryHead">
@@ -426,9 +472,13 @@
       }
 
       /* ================= Password gate ================= */
+      /* The password typed at the most recent password login. Kept in memory
+         only, so "Fingerprint မှတ်ထားမယ်" can save it for fingerprint unlock. */
+      var lastTypedPassword = "";
       function unlock() {
         gateView.style.display = "none";
         appView.hidden = false;
+        refreshFpUI();
         loadStories();
       }
       /* If a password was already typed this session, skip the gate. */
@@ -444,6 +494,7 @@
           return;
         }
         editorKey = pw;
+        lastTypedPassword = pw;
         try { sessionStorage.setItem("mm_editor_key", pw); } catch (e) {}
         $("gateErr").classList.remove("show");
         $("gatePass").value = "";
@@ -452,11 +503,178 @@
 
       $("logoutBtn").addEventListener("click", function () {
         editorKey = "";
+        lastTypedPassword = "";
         try { sessionStorage.removeItem("mm_editor_key"); } catch (e) {}
         appView.hidden = true;
         gateView.style.display = "";
         $("gatePass").value = "";
+        refreshFpUI();
       });
+
+      /* ================= Fingerprint login (WebAuthn) =================
+         Convenience unlock for THIS device only. The owner explicitly asked
+         for this design: registering creates a platform WebAuthn credential
+         and stores the editor password in this device's localStorage
+         (mm_fp_pw) alongside the credential id (mm_fp_cred). A successful
+         fingerprint assertion releases that stored password into the normal
+         gate flow. The password never leaves the device from this feature,
+         and the password gate above keeps working unchanged. Clearing
+         browser data wipes both entries, so the owner registers again. */
+      var FP_CRED_KEY = "mm_fp_cred";
+      var FP_PW_KEY = "mm_fp_pw";
+
+      function fpStored(key) {
+        try { return localStorage.getItem(key) || ""; } catch (e) { return ""; }
+      }
+      function fpSave(key, val) {
+        try { localStorage.setItem(key, val); } catch (e) {}
+      }
+      function fpClear(key) {
+        try { localStorage.removeItem(key); } catch (e) {}
+      }
+      function fpHasRegistration() {
+        return !!(fpStored(FP_CRED_KEY) && fpStored(FP_PW_KEY));
+      }
+      function b64urlEncode(buf) {
+        var bytes = new Uint8Array(buf), s = "";
+        for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+        return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      }
+      function b64urlDecode(str) {
+        var s = String(str).replace(/-/g, "+").replace(/_/g, "/");
+        while (s.length % 4) s += "=";
+        var bin = atob(s), out = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+        return out.buffer;
+      }
+      function randomBytes(n) {
+        var a = new Uint8Array(n);
+        (window.crypto || window.msCrypto).getRandomValues(a);
+        return a;
+      }
+
+      var fpSupported = null; // null = still checking, true/false once known
+      function checkFpSupport() {
+        if (!window.PublicKeyCredential || !navigator.credentials ||
+            typeof navigator.credentials.create !== "function" ||
+            typeof navigator.credentials.get !== "function") {
+          fpSupported = false;
+          refreshFpUI();
+          return;
+        }
+        if (typeof PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable === "function") {
+          PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()
+            .then(function (ok) { fpSupported = !!ok; refreshFpUI(); })
+            .catch(function () { fpSupported = false; refreshFpUI(); });
+        } else {
+          fpSupported = true;
+          refreshFpUI();
+        }
+      }
+
+      function refreshFpUI() {
+        var registered = fpHasRegistration();
+        /* Gate: fingerprint button only when supported + registered here */
+        $("fpGate").hidden = !(fpSupported === true && registered);
+        $("fpUnavailable").hidden = !(fpSupported === false);
+        /* App: register/remove buttons */
+        $("fpManage").hidden = fpSupported === false;
+        $("fpUnavailableApp").hidden = fpSupported !== false;
+        $("fpRegisterBtn").hidden = registered;
+        $("fpRemoveBtn").hidden = !registered;
+        if (registered) setFpStatus("ok", "ဒီ device မှာ Fingerprint မှတ်ထားပြီးပြီ — နောက်တစ်ခါ gate မှာ လက်ဗွေနဲ့ တန်းဝင်လို့ရတယ်။");
+      }
+      function setFpStatus(kind, text) {
+        var el = $("fpStatus");
+        if (!text) { el.hidden = true; el.textContent = ""; return; }
+        el.hidden = false;
+        el.className = "fp-status " + (kind === "ok" ? "fp-status-ok" : "fp-status-err");
+        el.textContent = text;
+      }
+
+      /* Register: create a platform credential, then store the password */
+      $("fpRegisterBtn").addEventListener("click", function () {
+        if (!lastTypedPassword) {
+          setFpStatus("err", "အရင် ထွက်ပြီး Password နဲ့ ပြန်ဝင်ပြီးမှ Fingerprint မှတ်လို့ရမယ်။");
+          return;
+        }
+        var btn = this;
+        btn.disabled = true;
+        setFpStatus("", "");
+        navigator.credentials.create({
+          publicKey: {
+            challenge: randomBytes(32),
+            rp: { id: location.hostname, name: "MM Stories Editor" },
+            user: {
+              id: new TextEncoder().encode("mm-stories-owner"),
+              name: "owner",
+              displayName: "MM Stories Owner"
+            },
+            pubKeyCredParams: [
+              { type: "public-key", alg: -7 },
+              { type: "public-key", alg: -257 }
+            ],
+            authenticatorSelection: {
+              authenticatorAttachment: "platform",
+              userVerification: "required",
+              residentKey: "preferred"
+            },
+            timeout: 60000
+          }
+        }).then(function (cred) {
+          if (!cred || !cred.rawId) throw new Error("no credential");
+          fpSave(FP_CRED_KEY, b64urlEncode(cred.rawId));
+          fpSave(FP_PW_KEY, lastTypedPassword);
+          refreshFpUI();
+          setFpStatus("ok", "မှတ်ထားပြီးပြီ ✅ နောက်တစ်ခါ ဒီ device မှာ Fingerprint နဲ့ တန်းဝင်လို့ရပြီ။");
+        }).catch(function () {
+          setFpStatus("err", "Fingerprint မှတ်လို့ မရဘူး — ပယ်လိုက်တာ / မအောင်မြင်တာ ဖြစ်နိုင်တယ်။ ပြန်စမ်းကြည့်ပါ။");
+        }).then(function () { btn.disabled = false; });
+      });
+
+      /* Remove: delete the stored credential id + password from this device */
+      $("fpRemoveBtn").addEventListener("click", function () {
+        fpClear(FP_CRED_KEY);
+        fpClear(FP_PW_KEY);
+        refreshFpUI();
+        setFpStatus("ok", "Fingerprint ဖျက်ပြီးပြီ — ဒီ device မှာ Password နဲ့ပဲ ဝင်ရတော့မယ်။");
+      });
+
+      /* Login: fingerprint prompt → release the stored password */
+      $("fpLoginBtn").addEventListener("click", function () {
+        var errEl = $("fpGateErr");
+        errEl.classList.remove("show");
+        var credId = fpStored(FP_CRED_KEY);
+        var savedPw = fpStored(FP_PW_KEY);
+        if (!credId || !savedPw) {
+          errEl.textContent = "ဒီ device မှာ Fingerprint မှတ်ထားတာ မရှိဘူး — Password နဲ့ ဝင်ပါ။";
+          errEl.classList.add("show");
+          refreshFpUI();
+          return;
+        }
+        var btn = this;
+        btn.disabled = true;
+        navigator.credentials.get({
+          publicKey: {
+            challenge: randomBytes(32),
+            rpId: location.hostname,
+            allowCredentials: [{ type: "public-key", id: b64urlDecode(credId) }],
+            userVerification: "required",
+            timeout: 60000
+          }
+        }).then(function () {
+          /* Fingerprint verified on this device → unlock with stored password */
+          editorKey = savedPw;
+          lastTypedPassword = savedPw;
+          try { sessionStorage.setItem("mm_editor_key", savedPw); } catch (e) {}
+          unlock();
+        }).catch(function () {
+          errEl.textContent = "Fingerprint မအောင်မြင်ဘူး — ပြန်စမ်းပါ၊ မရရင် Password နဲ့ ဝင်ပါ။";
+          errEl.classList.add("show");
+        }).then(function () { btn.disabled = false; });
+      });
+
+      checkFpSupport();
 
       /* ================= Cover picker ================= */
       var coverFile = null; // the File chosen by the user
