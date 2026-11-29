@@ -449,7 +449,7 @@
 
     <script>
       "use strict";
-      var API = "https://script.google.com/macros/s/AKfycbxj189HgeL6lvZXzF2auuhZlWQRzIRfMAWK5qFyRN5vBKXB01jaK-9hQZLMiQOuPhx_/exec";
+      var API = "https://mmstories-proxy.vercel.app";
       var SITE_URL = "https://mmstoriesweb.from-mm.dev/";
 
       /* The API key is NEVER stored in this page's code. The owner types the
@@ -553,33 +553,26 @@
         return a;
       }
 
-      var fpSupported = null; // null = still checking, true/false once known
-      function checkFpSupport() {
-        if (!window.PublicKeyCredential || !navigator.credentials ||
-            typeof navigator.credentials.create !== "function" ||
-            typeof navigator.credentials.get !== "function") {
-          fpSupported = false;
-          refreshFpUI();
-          return;
-        }
-        if (typeof PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable === "function") {
-          PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()
-            .then(function (ok) { fpSupported = !!ok; refreshFpUI(); })
-            .catch(function () { fpSupported = false; refreshFpUI(); });
-        } else {
-          fpSupported = true;
-          refreshFpUI();
-        }
-      }
+      /* fpApi: the WebAuthn API exists at all in this browser. The register /
+         login buttons are shown whenever the API exists — visibility is NOT
+         gated on the async isUserVerifyingPlatformAuthenticatorAvailable()
+         probe, because on some Android Chrome setups that probe reports
+         false (or never answers) even though fingerprint sign-in works, which
+         made the "Fingerprint မှတ်ထားမယ်" button vanish entirely. The real
+         credentials.create() / get() call decides success or failure. */
+      var fpApi = !!(window.PublicKeyCredential && navigator.credentials &&
+        typeof navigator.credentials.create === "function" &&
+        typeof navigator.credentials.get === "function");
+      function checkFpSupport() { refreshFpUI(); }
 
       function refreshFpUI() {
         var registered = fpHasRegistration();
-        /* Gate: fingerprint button only when supported + registered here */
-        $("fpGate").hidden = !(fpSupported === true && registered);
-        $("fpUnavailable").hidden = !(fpSupported === false);
+        /* Gate: fingerprint button when the API exists + registered here */
+        $("fpGate").hidden = !(fpApi && registered);
+        $("fpUnavailable").hidden = fpApi;
         /* App: register/remove buttons */
-        $("fpManage").hidden = fpSupported === false;
-        $("fpUnavailableApp").hidden = fpSupported !== false;
+        $("fpManage").hidden = !fpApi;
+        $("fpUnavailableApp").hidden = fpApi;
         $("fpRegisterBtn").hidden = registered;
         $("fpRemoveBtn").hidden = !registered;
         if (registered) setFpStatus("ok", "ဒီ device မှာ Fingerprint မှတ်ထားပြီးပြီ — နောက်တစ်ခါ gate မှာ လက်ဗွေနဲ့ တန်းဝင်လို့ရတယ်။");
@@ -594,8 +587,16 @@
 
       /* Register: create a platform credential, then store the password */
       $("fpRegisterBtn").addEventListener("click", function () {
-        if (!lastTypedPassword) {
+        /* editorKey IS the password (typed at the gate, or restored from this
+           session) — use it when lastTypedPassword is empty, e.g. after a
+           page reload restored the session, instead of forcing a re-login. */
+        var pwToSave = lastTypedPassword || editorKey;
+        if (!pwToSave) {
           setFpStatus("err", "အရင် ထွက်ပြီး Password နဲ့ ပြန်ဝင်ပြီးမှ Fingerprint မှတ်လို့ရမယ်။");
+          return;
+        }
+        if (!fpApi) {
+          setFpStatus("err", "ဒီ browser မှာ Fingerprint မရဘူး — Password နဲ့ပဲ ဝင်ပါ။");
           return;
         }
         var btn = this;
@@ -624,7 +625,7 @@
         }).then(function (cred) {
           if (!cred || !cred.rawId) throw new Error("no credential");
           fpSave(FP_CRED_KEY, b64urlEncode(cred.rawId));
-          fpSave(FP_PW_KEY, lastTypedPassword);
+          fpSave(FP_PW_KEY, pwToSave);
           refreshFpUI();
           setFpStatus("ok", "မှတ်ထားပြီးပြီ ✅ နောက်တစ်ခါ ဒီ device မှာ Fingerprint နဲ့ တန်းဝင်လို့ရပြီ။");
         }).catch(function () {
@@ -644,6 +645,11 @@
       $("fpLoginBtn").addEventListener("click", function () {
         var errEl = $("fpGateErr");
         errEl.classList.remove("show");
+        if (!fpApi) {
+          errEl.textContent = "ဒီ browser မှာ Fingerprint မရဘူး — Password နဲ့ ဝင်ပါ။";
+          errEl.classList.add("show");
+          return;
+        }
         var credId = fpStored(FP_CRED_KEY);
         var savedPw = fpStored(FP_PW_KEY);
         if (!credId || !savedPw) {
