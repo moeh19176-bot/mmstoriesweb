@@ -821,6 +821,27 @@
         }).then(checkKey);
       }
 
+      /* POST JSON for write actions. Long chapter text must NOT go in a GET
+         query string: Google rejects URLs over ~8KB, and Burmese text
+         URL-encodes ~3x longer, so long chapters silently failed. The body
+         carries {action, key, ...params}; the response shape is the same as
+         GET ({ok:false, error:"bad key"} on a wrong password), so checkKey
+         keeps the "Password မှားနေတယ်" handling working. */
+      function apiPost(action, params) {
+        var body = { action: action, key: editorKey };
+        if (params) {
+          Object.keys(params).forEach(function (k) { body[k] = params[k]; });
+        }
+        return fetch(API, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body)
+        }).then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        }).then(checkKey);
+      }
+
       /* ================= Save flow ================= */
       var saving = false;
       function setProgress(pct, text) {
@@ -892,8 +913,7 @@
         var storyId = null;
         step = step.then(function () {
           setProgress(coverFile ? 45 : 25, "ဝတ္ထု ဖန်တီးနေတယ်…");
-          return apiGet({
-            action: "addStory", key: editorKey,
+          return apiPost("addStory", {
             title: title, author: author, genre: genre,
             cover: coverUrl, desc: desc
           });
@@ -915,8 +935,7 @@
             chain = chain.then(function () {
               var pct = 50 + Math.round(((idx + 1) / chapters.length) * 45);
               setProgress(pct, "အခန်း " + myNum(idx + 1) + " / " + myNum(chapters.length) + " တင်နေတယ်…");
-              return apiGet({
-                action: "addChapter", key: editorKey,
+              return apiPost("addChapter", {
                 storyId: storyId, no: idx + 1,
                 title: ch.title || ("အခန်း " + (idx + 1)),
                 text: ch.text
