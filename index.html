@@ -981,7 +981,7 @@
       function redeemCode(raw){
         var code = String(raw || "").trim().toUpperCase();
         if (!code){ toast(t("codeEnter")); return; }
-        var amount = MCOIN_CODES[code];
+        var amount = codeAmount(code);
         if (!amount){ toast(t("codeWrong")); return; }
         var used = redeemedCodes();
         if (used[code]){ toast(t("codeUsed")); return; }
@@ -990,6 +990,22 @@
         setMcoin(mcoin() + amount);
         toast(t("codeOk", {amount: amount}));
         renderPremium(); renderProfile();
+      }
+
+      /* Editor ကနေ ထည့်တဲ့ MCoin code တွေ — site ဖွင့်တိုင်း server
+         (Codes tab) ကနေ ဆွဲတယ်။ server က ရရင် အဲဒီ code တွေကို သုံးတယ်
+         (အရင် site code ထဲက code တွေထက် ဦးစားပေးတယ်)၊ ဆွဲမရရင်
+         site ထဲက code တွေပဲ သုံးတယ်။ */
+      var serverCodes = null;
+      function codeAmount(code){
+        if (serverCodes && Object.prototype.hasOwnProperty.call(serverCodes, code)) return serverCodes[code];
+        return MCOIN_CODES[code];
+      }
+      function loadServerCodes(){
+        fetch(API_URL + "?action=listCodes")
+          .then(function(r){ return r.json(); })
+          .then(function(j){ if (j && j.ok && j.codes) serverCodes = j.codes; })
+          .catch(function(){ /* မရရင် site ထဲက code တွေပဲ သုံးတယ် */ });
       }
 
       /* ================= Backup Code =================
@@ -1683,6 +1699,8 @@
       renderSaved();   /* Offline section ကို API မစောင့်ဘဲ local data ကနေ ချက်ချင်း ပြတယ် */
       renderPremium(); renderProfile(); updateCoinBadge();
       loadStories();
+      loadStories();
+      loadServerCodes();
 </script>
 </body>
 </html>

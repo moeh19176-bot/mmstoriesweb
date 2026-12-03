@@ -440,6 +440,29 @@
       </section>
     </div>
 
+    <!-- ================= Delete confirm modal ================= -->      </section>
+
+      <!-- MCoin redeem codes -->
+      <section class="card" aria-labelledby="codesHead">
+        <div class="card-head">
+          <div>
+            <h2 id="codesHead">🎁 MCoin Redeem Codes</h2>
+            <p class="sub">Code နဲ့ MCoin ပမာဏ (1000–10000) ထည့်ပါ — စာဖတ်သူက Profile ထဲက "🎁 MCoin ဖြည့်မယ်" မှာ code ရိုက်ပြီး MCoin ဖြည့်လို့ရပါတယ်</p>
+          </div>
+        </div>
+        <label class="field">
+          <span>Code</span>
+          <input type="text" id="codeInput" placeholder="ဥပမာ — MOE5000" autocapitalize="characters" />
+        </label>
+        <label class="field">
+          <span>MCoin ပမာဏ (1000–10000)</span>
+          <input type="number" id="codeAmount" min="1000" max="10000" step="100" placeholder="ဥပမာ — 5000" />
+        </label>
+        <button type="button" class="btn btn-gold btn-block" id="addCodeBtn">Code ထည့်မယ်</button>
+        <div id="codeList" style="margin-top:.9rem;"><div class="empty-note">Code စာရင်း ဆွဲနေတယ်…</div></div>
+      </section>
+    </div>
+
     <!-- ================= Delete confirm modal ================= -->
     <div class="modal-backdrop" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="delTitle">
       <div class="modal">
@@ -485,6 +508,12 @@
         appView.hidden = false;
         refreshFpUI();
         loadStories();
+      }      function unlock() {
+        gateView.style.display = "none";
+        appView.hidden = false;
+        refreshFpUI();
+        loadStories();
+        loadCodes();
       }
       /* If a password was already typed this session, skip the gate. */
       if (editorKey) unlock();
@@ -1029,6 +1058,74 @@
         });
       }
       $("refreshBtn").addEventListener("click", loadStories);
+      $("refreshBtn").addEventListener("click", loadStories);
+
+      /* ================= MCoin redeem codes =================
+         Code တွေကို Codes tab ထဲ သိမ်းတယ် (addCode/deleteCode/listCodes)။
+         listCodes က public — code တွေက စာဖတ်သူကို ပေးဖို့ဟာမို့
+         သိတဲ့သူတိုင်း သုံးလို့ရတယ် (အရင် site code ထဲက starter code
+         တွေနဲ့ အတူတူပဲ)။ ဖုန်းတစ်လုံးမှာ တစ်ခါပဲ သုံးလို့ရတဲ့ စည်းကမ်းက
+         site ဘက်က mmstories_redeemed_v1 နဲ့ ဆက်ထိန်းတယ်။
+         ပမာဏ 1000–10000 အတွင်းပဲ (အသုံးပြုသူ သတ်မှတ်ချက်) — server
+         ဘက်ကလည်း စစ်တယ်။ */
+      function loadCodes() {
+        var box = $("codeList");
+        if (!box) return;
+        box.innerHTML = '<div class="empty-note">Code စာရင်း ဆွဲနေတယ်…</div>';
+        apiGet({ action: "listCodes" }).then(function (j) {
+          var codes = (j && j.codes) || {};
+          var keys = Object.keys(codes).sort();
+          if (!keys.length) {
+            box.innerHTML = '<div class="empty-note">Code မရှိသေးဘူး — အပေါ်က form ကနေ ပထမဆုံး code ထည့်လိုက်ပါ။</div>';
+            return;
+          }
+          box.innerHTML = "";
+          keys.forEach(function (code) {
+            var row = document.createElement("div");
+            row.className = "story-row";
+            row.innerHTML =
+              '<div class="story-info">' +
+                '<div class="story-title">' + esc(code) + "</div>" +
+                '<div class="story-meta">' + myNum(codes[code]) + " MCoin</div>" +
+              "</div>";
+            var del = document.createElement("button");
+            del.type = "button";
+            del.className = "btn btn-danger-ghost btn-small";
+            del.textContent = "ဖျက်မယ်";
+            del.addEventListener("click", function () { deleteCode(code, del); });
+            row.appendChild(del);
+            box.appendChild(row);
+          });
+        }).catch(function () {
+          box.innerHTML = '<div class="empty-note">Code စာရင်း ဆွဲလို့ မရဘူး — ပြန်စမ်းပါ။</div>';
+        });
+      }
+      function addCode() {
+        var code = $("codeInput").value.trim().toUpperCase();
+        var amount = Math.round(Number($("codeAmount").value || 0));
+        if (!code) { showBanner($("errBanner"), "Code ရိုက်ထည့်ပါ"); return; }
+        if (!(amount >= 1000 && amount <= 10000)) { showBanner($("errBanner"), "MCoin ပမာဏ 1000–10000 အတွင်း ထည့်ပါ"); return; }
+        var btn = $("addCodeBtn");
+        btn.disabled = true; btn.textContent = "ထည့်နေတယ်…";
+        apiPost("addCode", { code: code, amount: amount }).then(function () {
+          $("codeInput").value = ""; $("codeAmount").value = "";
+          showBanner($("okBanner"), "✅ Code <b>" + esc(code) + "</b> (" + myNum(amount) + " MCoin) ထည့်ပြီးပြီ");
+          loadCodes();
+        }).catch(function (err) {
+          showBanner($("errBanner"), (err && err.badKey) ? "Password မှားနေတယ်" : "မရဘူး — ပြန်စမ်းပါ");
+        }).then(function () { btn.disabled = false; btn.textContent = "Code ထည့်မယ်"; });
+      }
+      function deleteCode(code, btn) {
+        btn.disabled = true; btn.textContent = "ဖျက်နေတယ်…";
+        apiPost("deleteCode", { code: code }).then(function () {
+          showBanner($("okBanner"), "Code <b>" + esc(code) + "</b> ဖျက်ပြီးပြီ");
+          loadCodes();
+        }).catch(function (err) {
+          showBanner($("errBanner"), (err && err.badKey) ? "Password မှားနေတယ်" : "မရဘူး — ပြန်စမ်းပါ");
+          btn.disabled = false; btn.textContent = "ဖျက်မယ်";
+        });
+      }
+      $("addCodeBtn").addEventListener("click", addCode);
 
       /* ================= Delete ================= */
       var pendingDelete = null;
