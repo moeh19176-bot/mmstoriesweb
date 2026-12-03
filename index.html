@@ -472,6 +472,17 @@
       </div>
     </div>
 
+    <div class="modal-backdrop" id="confirmBuy" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirmBuyTitle">
+        <h3 id="confirmBuyTitle" data-i18n="buyTitle">Premium ဝယ်မလား?</h3>
+        <p id="confirmBuyText"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="confirmBuyCancel" data-i18n="buyCancel">မဝယ်သေးဘူး</button>
+          <button type="button" class="btn btn-gold" id="confirmBuyOk" data-i18n="buyOk">ဟုတ်ကဲ့၊ ဝယ်မယ်</button>
+        </div>
+      </div>
+    </div>
+
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script>
@@ -560,6 +571,10 @@
           saveNote: "200 သက်သာ",
           buyBtn: "ဝယ်မယ်",
           extendBtn: "တိုးမယ်",
+          buyTitle: "Premium ဝယ်မလား?",
+          buyConfirm: "{months} Premium — {price} MCoin။ လက်ကျန် {bal} MCoin ထဲက နှုတ်မယ်၊ ဝယ်ပြီးရင် {after} MCoin ကျန်မယ်။",
+          buyCancel: "မဝယ်သေးဘူး",
+          buyOk: "ဟုတ်ကဲ့၊ ဝယ်မယ်",
           months: "{n} လ",
           walletBal: "လက်ရှိ လက်ကျန်",
           checkinBtn: "📅 Check In (+10 MCoin)",
@@ -681,6 +696,10 @@
           saveNote: "Save 200",
           buyBtn: "Buy",
           extendBtn: "Extend",
+          buyTitle: "Buy Premium?",
+          buyConfirm: "{months} Premium — {price} MCoin. {bal} MCoin in your wallet; {after} MCoin will remain after purchase.",
+          buyCancel: "Not yet",
+          buyOk: "Yes, buy it",
           months: "{n} mo",
           walletBal: "Current balance",
           checkinBtn: "📅 Check In (+10 MCoin)",
@@ -796,6 +815,18 @@
       /* Offline သိမ်းထားတာကိုပဲ ဖျက်တယ် — site ပေါ်က ဝတ္ထု နဲ့ API data ကို မထိဘူး။
          ဖျက်ပြီးရင် card က "Download" ပြန်ဖြစ်ပြီး Offline section + counter update ဖြစ်တယ်။ */
       var pendingDeleteId = null;
+      var pendingBuyPlan = null;
+      /* ဝယ်မယ် နှိပ်တာနဲ့ ချက်ချင်း ဝယ်မသွားဘူး — Yes/No မေးပြီးမှ ဝယ်တယ် */
+      function askBuyPremium(i){
+        var p = PLANS[i]; if (!p) return;
+        if (mcoin() < p.price){
+          toast(t("notEnough", {price: p.price}));
+          return;
+        }
+        pendingBuyPlan = i;
+        $("#confirmBuyText").textContent = t("buyConfirm", {months: t("months", {n: p.months}), price: p.price, bal: mcoin(), after: mcoin() - p.price});
+        $("#confirmBuy").hidden = false;
+      }
       function askRemoveOffline(id){
         var s = offlineMap[id]; if (!s) return;
         pendingDeleteId = id;
@@ -1488,7 +1519,7 @@
         var tb = e.target.closest("[data-tab]");
         if (tb){ e.preventDefault(); goTab(tb.getAttribute("data-tab")); return; }
         var pl = e.target.closest("[data-plan]");
-        if (pl){ e.preventDefault(); buyPremium(parseInt(pl.getAttribute("data-plan"), 10)); return; }
+        if (pl){ e.preventDefault(); askBuyPremium(parseInt(pl.getAttribute("data-plan"), 10)); return; }
         var ci = e.target.closest("[data-checkin]");
         if (ci){ e.preventDefault(); doCheckIn(); return; }
         var rc = e.target.closest("[data-redeem]");
@@ -1533,6 +1564,13 @@
         pendingDeleteId = null;
         $("#confirmDel").hidden = true;
         if (id) removeOffline(id);
+      });
+      $("#confirmBuyCancel").addEventListener("click", function(){ pendingBuyPlan = null; $("#confirmBuy").hidden = true; });
+      $("#confirmBuyOk").addEventListener("click", function(){
+        var i = pendingBuyPlan;
+        pendingBuyPlan = null;
+        $("#confirmBuy").hidden = true;
+        if (i !== null && i !== undefined) buyPremium(i);
       });
       $("#searchInput").addEventListener("input", renderGrid);
       /* Redeem input မှာ Enter နှိပ်ရင်လည်း ဖြည့်တယ် */
