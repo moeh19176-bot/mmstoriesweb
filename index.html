@@ -243,6 +243,9 @@
         box-shadow:var(--shadow-sm);padding:1.4rem;text-align:center;margin-bottom:1.4rem}
       .wallet .coin-big{font-family:"Noto Serif Myanmar",serif;font-size:2rem;font-weight:800;color:var(--gold)}
       .wallet .coin-sub{color:var(--ink3);font-size:.88rem;margin-top:.1rem}
+      /* MCoin logo: နာမည်အတိုင်း "M" ပါတဲ့ ရွှေရောင် ဒင်္ဂါး (🪙 emoji အစား) —
+         em အခြေခံမို့ စာလုံးအရွယ်အလိုက် အလိုအလျောက် ကြီး/သေးတယ် */
+      .mcoin-logo{display:inline-flex;align-items:center;justify-content:center;width:1.15em;height:1.15em;border-radius:50%;background:linear-gradient(135deg,#f7d774,#d9a521);color:#5c4a00;font-weight:800;font-size:.78em;line-height:1;vertical-align:-.18em;box-shadow:inset 0 0 0 .07em rgba(255,255,255,.65),0 .06em .18em rgba(0,0,0,.18)}
       .plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin:1rem 0}
       /* ဖုန်းမှာလည်း 3 ကွက် ဘယ်ညာ တစ်တန်းတည်း ပြတယ် (စတုရန်းအကွက် ပုံစံ) */
       @media (max-width:560px){
@@ -268,6 +271,35 @@
       .avatar{width:84px;height:84px;border-radius:50%;background:var(--goldsoft);color:var(--gold);
         display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto .8rem;
         border:1px solid var(--goldsoft)}
+      /* Profile: ကတ်တစ်ခုတည်းမှာ အကုန်မြင်ရတဲ့ ကျစ်လစ်တဲ့ ပုံစံ */
+      .profile-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm);overflow:hidden}
+      .prow{padding:.85rem 1rem;border-bottom:1px solid var(--line)}
+      .prow:last-child{border-bottom:0}
+      .prow-id{display:flex;align-items:center;gap:.8rem}
+      .avatar-sm{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#f7d774,#d9a521);color:#5c4a00;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:800;flex:none;font-family:"Noto Serif Myanmar",serif}
+      .prow-id-tx{min-width:0;flex:1}
+      .prow-id-top{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+      .prow-id-top b{font-size:1.08rem}
+      .prow-id-sub{font-size:.82rem;color:var(--ink3);margin-top:.3rem;line-height:1.45}
+      .prow-wallet{display:flex;align-items:center;justify-content:space-between;gap:.8rem}
+      .prow-coin{font-family:"Noto Serif Myanmar",serif;font-size:1.35rem;font-weight:800;color:var(--gold);white-space:nowrap}
+      .prow-coin-sub{font-size:.8rem;color:var(--ink3);margin-top:.1rem}
+      .prow-wallet .btn{flex:none;max-width:55%;min-height:2.6rem;padding:.5rem .8rem;font-size:.85rem;line-height:1.3}
+      .prow-title{font-weight:700;font-size:.95rem;margin-bottom:.5rem}
+      .prow-redeem{display:flex;gap:.5rem}
+      .prow-redeem input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:.55rem .8rem;font-size:1rem;font-family:inherit;min-height:2.8rem}
+      .prow-redeem .btn{flex:none}
+      .prow-hint{font-size:.78rem;color:var(--ink3);margin-top:.45rem;line-height:1.45}
+      .prow-status{display:flex;align-items:center;gap:.6rem;font-size:.9rem;line-height:1.45}
+      .prow-status .crown{font-size:1.25rem;flex:none}
+      .prow-stats{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+      .prow-stats .stat{padding:.5rem .4rem}
+      .prow-stats .stat b{font-size:1.05rem}
+      .prow-lang{display:flex;align-items:center;justify-content:space-between;gap:.8rem}
+      .prow-lang .prow-title{margin-bottom:0}
+      .lang-seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
+      .lang-seg button{border:0;background:transparent;color:var(--ink2);font:inherit;font-size:.88rem;font-weight:700;padding:.45rem .95rem;cursor:pointer}
+      .lang-seg button.on{background:var(--gold);color:#FFF8E8}
       .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin:1.2rem 0}
       .stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:.9rem .5rem;text-align:center}
       .stat b{display:block;font-size:1.15rem}
@@ -284,9 +316,9 @@
   <body>
     <header class="topbar">
       <div class="topbar-in">
-        <a class="brand" href="#" id="brandHome"><span class="mark">MM <em>Stories</em></span><span class="tag">မြန်မာဝတ္ထုများ</span></a>
+        <a class="brand" href="#" id="brandHome"><span class="mark">MM <em>Stories</em></span><span class="tag" data-i18n="appTag">မြန်မာဝတ္ထုများ</span></a>
         <nav class="topnav">
-          <a href="#library">စာကြည့်တိုက်</a>
+          <a href="#library" data-i18n="navLibrary">စာကြည့်တိုက်</a>
           <a href="#library" id="navSaved">Offline ရပြီး</a>
         </nav>
       </div>
@@ -299,7 +331,7 @@
       <section class="section" id="savedSection" hidden>
         <div class="section-head">
           <div>
-            <h2>Offline ဖတ်ဖို့ သိမ်းထားသော ဝတ္ထုများ</h2>
+            <h2 data-i18n="savedTitle">Offline ဖတ်ဖို့ သိမ်းထားသော ဝတ္ထုများ</h2>
             <p id="savedSub">Download လုပ်ထားပြီး — အင်တာနက် မရှိလည်း ဖွင့်ဖတ်နိုင်ပါပြီ</p>
           </div>
         </div>
@@ -309,16 +341,16 @@
       <section class="section" id="library">
         <div class="section-head">
           <div>
-            <h2>စာကြည့်တိုက်</h2>
-            <p>အမျိုးအစားအလိုက် ရွေးဖတ်နိုင်ပါတယ် — Download လုပ်ပြီး offline လည်း ဖတ်နိုင်ပါတယ်</p>
+            <h2 data-i18n="libTitle">စာကြည့်တိုက်</h2>
+            <p data-i18n="libSub">အမျိုးအစားအလိုက် ရွေးဖတ်နိုင်ပါတယ် — Download လုပ်ပြီး offline လည်း ဖတ်နိုင်ပါတယ်</p>
           </div>
         </div>
         <div class="searchbar">
-          <input id="searchInput" type="search" placeholder="ဝတ္ထု အမည် ရှာရန်…" aria-label="ဝတ္ထု ရှာရန်" />
+          <input id="searchInput" type="search" data-i18n-ph="searchPh" placeholder="ဝတ္ထု အမည် ရှာရန်…" data-i18n-aria="searchLabel" aria-label="ဝတ္ထု ရှာရန်" />
         </div>
         <div class="chips" id="genreChips"></div>
         <div class="grid" id="storyGrid"></div>
-        <div class="empty" id="emptyState" hidden>ရှာတွေ့တာ မရှိပါ — အခြား အမည် သို့မဟုတ် အမျိုးအစား စမ်းကြည့်ပါ။</div>
+        <div class="empty" id="emptyState" data-i18n="emptySearch" hidden>ရှာတွေ့တာ မရှိပါ — အခြား အမည် သို့မဟုတ် အမျိုးအစား စမ်းကြည့်ပါ။</div>
       </section>
     </main>
 
@@ -327,16 +359,16 @@
       <section class="section">
         <div class="section-head">
           <div>
-            <h2>Download လုပ်ထားသော ဝတ္ထုများ</h2>
-            <p>Offline ဖတ်လို့ရပြီ — အင်တာနက် မလိုပါ</p>
+            <h2 data-i18n="dlTitle">Download လုပ်ထားသော ဝတ္ထုများ</h2>
+            <p data-i18n="dlSub">Offline ဖတ်လို့ရပြီ — အင်တာနက် မလိုပါ</p>
           </div>
         </div>
         <div class="grid" id="downloadGrid"></div>
         <div class="empty" id="downloadEmpty" hidden>
           <span class="empty-ic"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg></span>
-          <h3 class="serif">Download လုပ်ထားတာ မရှိသေးပါ</h3>
-          <p>Library ကနေ ဝတ္ထုတစ်ခုကို Download လုပ်လိုက်ရင် ဒီမှာ ပေါ်လာပါမယ်။</p>
-          <p style="margin-top:1rem"><button type="button" class="btn btn-gold" data-tab="library">စာကြည့်တိုက်သို့ သွားမယ်</button></p>
+          <h3 class="serif" data-i18n="dlEmptyTitle">Download လုပ်ထားတာ မရှိသေးပါ</h3>
+          <p data-i18n="dlEmptyText">Library ကနေ ဝတ္ထုတစ်ခုကို Download လုပ်လိုက်ရင် ဒီမှာ ပေါ်လာပါမယ်။</p>
+          <p style="margin-top:1rem"><button type="button" class="btn btn-gold" data-tab="library" data-i18n="dlEmptyBtn">စာကြည့်တိုက်သို့ သွားမယ်</button></p>
         </div>
       </section>
     </main>
@@ -347,7 +379,7 @@
         <div class="section-head">
           <div>
             <h2>👑 Premium</h2>
-            <p>MCoin နဲ့ Premium ဝယ်ပြီး Premium ဝတ္ထုတွေ ဖတ်ပါ</p>
+            <p data-i18n="premSub">MCoin နဲ့ Premium ဝယ်ပြီး Premium ဝတ္ထုတွေ ဖတ်ပါ</p>
           </div>
         </div>
         <div id="premiumBody"></div>
@@ -360,7 +392,7 @@
         <div class="section-head">
           <div>
             <h2>Profile</h2>
-            <p>ကိုယ့်ရဲ့ MCoin နဲ့ Premium အခြေအနေ</p>
+            <p data-i18n="profSub">ကိုယ့်ရဲ့ MCoin နဲ့ Premium အခြေအနေ</p>
           </div>
         </div>
         <div id="profileBody"></div>
@@ -374,11 +406,11 @@
     <div id="readerView" hidden>
       <div class="readerbar">
         <div class="readerbar-in">
-          <button class="iconbtn" id="readerBack" aria-label="နောက်သို့">←</button>
+          <button class="iconbtn" id="readerBack" data-i18n-aria="backAria" aria-label="နောက်သို့">←</button>
           <span class="rtitle" id="readerTitle"></span>
           <span class="sp"></span>
-          <button class="iconbtn" id="fontDown" aria-label="စာလုံး သေးရန်">A−</button>
-          <button class="iconbtn" id="fontUp" aria-label="စာလုံး ကြီးရန်">A+</button>
+          <button class="iconbtn" id="fontDown" data-i18n-aria="fontDownAria" aria-label="စာလုံး သေးရန်">A−</button>
+          <button class="iconbtn" id="fontUp" data-i18n-aria="fontUpAria" aria-label="စာလုံး ကြီးရန်">A+</button>
         </div>
         <div class="progress"><i id="readProgress"></i></div>
       </div>
@@ -387,9 +419,9 @@
         <h1 id="chapTitle"></h1>
         <div class="body" id="chapBody"></div>
         <div class="chapnav">
-          <button class="btn btn-ghost" id="prevChap">← အခန်း အရင်</button>
-          <button class="btn btn-ghost" id="chapListBtn">အခန်းစာရင်း</button>
-          <button class="btn btn-primary" id="nextChap">နောက် အခန်း →</button>
+          <button class="btn btn-ghost" id="prevChap" data-i18n="prevChap">← အခန်း အရင်</button>
+          <button class="btn btn-ghost" id="chapListBtn" data-i18n="chapList">အခန်းစာရင်း</button>
+          <button class="btn btn-primary" id="nextChap" data-i18n="nextChap">နောက် အခန်း →</button>
         </div>
         <p class="endnote" id="endNote"></p>
       </article>
@@ -397,12 +429,12 @@
 
     <footer id="siteFooter">
       <div class="foot-in">
-        <span><b>MM Stories</b> — မြန်မာ ဝတ္ထုကောင်းများ စုစည်းရာ</span>
+        <span><b>MM Stories</b> — <span data-i18n="footTag">မြန်မာ ဝတ္ထုကောင်းများ စုစည်းရာ</span></span>
         <span>mmstoriesweb.from-mm.dev</span>
       </div>
     </footer>
 
-    <nav class="bottombar" id="bottomBar" aria-label="အောက်ဘား">
+    <nav class="bottombar" id="bottomBar" data-i18n-aria="bbAria" aria-label="အောက်ဘား">
       <div class="bottombar-in">
         <button type="button" class="bb-item on" data-tab="library" aria-label="Library">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
@@ -425,11 +457,11 @@
 
     <div class="modal-backdrop" id="confirmDel" hidden>
       <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirmDelTitle">
-        <h3 id="confirmDelTitle">Offline ကနေ ဖျက်မလား?</h3>
+        <h3 id="confirmDelTitle" data-i18n="delTitle">Offline ကနေ ဖျက်မလား?</h3>
         <p id="confirmDelText"></p>
         <div class="modal-actions">
-          <button type="button" class="btn btn-ghost" id="confirmDelCancel">မဖျက်တော့ဘူး</button>
-          <button type="button" class="btn btn-danger" id="confirmDelOk">✕ ဖျက်မယ်</button>
+          <button type="button" class="btn btn-ghost" id="confirmDelCancel" data-i18n="delCancel">မဖျက်တော့ဘူး</button>
+          <button type="button" class="btn btn-danger" id="confirmDelOk" data-i18n="delOk">✕ ဖျက်မယ်</button>
         </div>
       </div>
     </div>
@@ -440,6 +472,277 @@
       "use strict";
       /* ================= helpers ================= */
       var $ = function (s, el) { return (el || document).querySelector(s); };
+
+      /* ================= Language (Myanmar / English) =================
+         UI စာသားတွေ (ဝတ္ထု အကြောင်းအရာ မဟုတ်ပါ) ကို မြန်မာ/အင်္ဂလိပ်
+         ပြောင်းလို့ရတယ်။ ရွေးချယ်မှုကို localStorage ထဲ သိမ်းတယ်။
+         Profile ထဲက Language Settings ကနေ ပြောင်းတယ်။ */
+      var LANG_KEY = "mmstories_lang_v1";
+      var I18N = {
+        my: {
+          docTitle: "MM Stories — မြန်မာဝတ္ထုများ",
+          appTag: "မြန်မာဝတ္ထုများ",
+          navLibrary: "စာကြည့်တိုက်",
+          savedTitle: "Offline ဖတ်ဖို့ သိမ်းထားသော ဝတ္ထုများ",
+          savedSubDefault: "Download လုပ်ထားပြီး — အင်တာနက် မရှိလည်း ဖွင့်ဖတ်နိုင်ပါပြီ",
+          savedSubCount: "ဝတ္ထု {n} ပုဒ် သိမ်းထားပြီး — နှိပ်လိုက်တာနဲ့ တန်း ဖတ်နိုင်ပါတယ်၊ အင်တာနက် မလိုပါ",
+          libTitle: "စာကြည့်တိုက်",
+          libSub: "အမျိုးအစားအလိုက် ရွေးဖတ်နိုင်ပါတယ် — Download လုပ်ပြီး offline လည်း ဖတ်နိုင်ပါတယ်",
+          searchPh: "ဝတ္ထု အမည် ရှာရန်…",
+          searchLabel: "ဝတ္ထု ရှာရန်",
+          emptySearch: "ရှာတွေ့တာ မရှိပါ — အခြား အမည် သို့မဟုတ် အမျိုးအစား စမ်းကြည့်ပါ။",
+          dlTitle: "Download လုပ်ထားသော ဝတ္ထုများ",
+          dlSub: "Offline ဖတ်လို့ရပြီ — အင်တာနက် မလိုပါ",
+          dlEmptyTitle: "Download လုပ်ထားတာ မရှိသေးပါ",
+          dlEmptyText: "Library ကနေ ဝတ္ထုတစ်ခုကို Download လုပ်လိုက်ရင် ဒီမှာ ပေါ်လာပါမယ်။",
+          dlEmptyBtn: "စာကြည့်တိုက်သို့ သွားမယ်",
+          premSub: "MCoin နဲ့ Premium ဝယ်ပြီး Premium ဝတ္ထုတွေ ဖတ်ပါ",
+          profSub: "ကိုယ့်ရဲ့ MCoin နဲ့ Premium အခြေအနေ",
+          backAria: "နောက်သို့",
+          fontDownAria: "စာလုံး သေးရန်",
+          fontUpAria: "စာလုံး ကြီးရန်",
+          prevChap: "← အခန်း အရင်",
+          chapList: "အခန်းစာရင်း",
+          nextChap: "နောက် အခန်း →",
+          nextChapDone: "ပြီး — အဆုံးသို့",
+          footTag: "မြန်မာ ဝတ္ထုကောင်းများ စုစည်းရာ",
+          bbAria: "အောက်ဘား",
+          delTitle: "Offline ကနေ ဖျက်မလား?",
+          delCancel: "မဖျက်တော့ဘူး",
+          delOk: "✕ ဖျက်မယ်",
+          delConfirm: "“{title}” ကို Offline သိမ်းထားတာထဲကနေ ဖျက်ပါမယ်။ Site ပေါ်က ဝတ္ထု မပျောက်ပါ — နောက်မှ ပြန် Download လုပ်လို့ ရပါတယ်။",
+          delDone: "“{title}” ကို Offline ကနေ ဖျက်လိုက်ပါပြီ",
+          freeBookToast: "“{title}” က သင့်ရဲ့ Free တအုပ်ပါ 📖",
+          checkinDone: "ဒီနေ့ Check In လုပ်ပြီးပါပြီ — မနက်ဖြန် ပြန်လာပါ 🙏",
+          checkinOk: "Check In အောင်မြင်ပါပြီ — +10 MCoin ရပြီ 🎉",
+          notEnough: "MCoin မလုံလောက်ပါ — Check In လုပ်ပြီး စုပါ 🙏 (လိုအပ်တာ {price} MCoin)",
+          premBought: "👑 Premium ရပြီ! {until} အထိ သုံးလို့ရပါတယ်",
+          codeEnter: "Code ရိုက်ထည့်ပါ 🙏",
+          codeWrong: "Code မှားနေတယ် 😅 — ပြန်စစ်ကြည့်ပါ",
+          codeUsed: "ဒီ Code ကို ဒီဖုန်းမှာ သုံးပြီးပါပြီ 🙏",
+          codeOk: "🎉 {amount} MCoin ရပြီ!",
+          liteDlBlocked: "Lite အဖွဲ့ဝင်က Free တအုပ်ပဲ Download လုပ်လို့ရပါတယ် — တခြား ဝတ္ထုတွေ ဖတ်ချင်ရင် Premium ဝယ်ပါ 👑",
+          dlFreeBook: "“{title}” က သင့်ရဲ့ Free တအုပ်ပါ 📖 — Download လုပ်ပြီးပါပြီ",
+          dlDone: "“{title}” ကို Download လုပ်ပြီးပါပြီ — Offline ဖတ်လို့ရပါပြီ",
+          dlNoSpace: "ဒီ session အတွက်တော့ ဖတ်လို့ရပါပြီ — ဒါပေမယ့် Offline သိမ်းဖို့ browser နေရာ မလုံလောက်ပါ",
+          genreAll: "အားလုံး",
+          untitled: "အမည်မသိ ဝတ္ထု",
+          genreOther: "အခြား",
+          chapters: "{n} ခန်း",
+          chapName: "အခန်း {n}",
+          reads: "{n} ဖတ်ပြီး",
+          lockPremStory: "Premium ဝတ္ထု",
+          lockNeedPrem: "Premium လိုပါတယ်",
+          lockBuyBtn: "👑 Premium ဝယ်ပြီး ဖတ်ပါ",
+          offlineReady: "Offline ရပြီ",
+          offlineBadge: "Offline ဖတ်လို့ရပြီ",
+          delBtn: "✕ ဖျက်မယ်",
+          openAria: "{title} ဖွင့်ရန်",
+          readAria: "{title} တန်း ဖတ်ရန်",
+          delAria: "{title} ကို Offline ကနေ ဖျက်ရန်",
+          coverAlt: "{title} မျက်နှာဖုံး",
+          heroKicker: "အထူး ဝတ္ထု",
+          heroRead: "ဖတ်မယ်",
+          libEmptyTitle: "ဝတ္ထုများ မရှိသေးပါ",
+          libEmptyText: "ဝတ္ထုသစ်များ မကြာမီ တင်ပေးပါမည်။ ခဏလောက် စောင့်ပြီး ပြန်လာကြည့်ပေးပါ။",
+          navSaved: "Offline ရပြီး",
+          navSavedCount: "Offline ရပြီး ({n})",
+          premActive: "Premium အဖွဲ့ဝင်ဖြစ်နေပါပြီ",
+          premActiveSub: "{until} အထိ သုံးလို့ရပါတယ်",
+          premNone: "Premium မရှိသေးပါ",
+          premNoneSub: "MCoin နဲ့ ဝယ်ပြီး Premium ဝတ္ထုတွေ ဖတ်လို့ရပါတယ်",
+          saveNote: "200 သက်သာ",
+          buyBtn: "ဝယ်မယ်",
+          extendBtn: "တိုးမယ်",
+          months: "{n} လ",
+          walletBal: "လက်ရှိ လက်ကျန်",
+          checkinBtn: "📅 Check In (+10 MCoin)",
+          checkinDoneBtn: "✓ ဒီနေ့ Check In လုပ်ပြီးပါပြီ",
+          checkinNote: "နေ့တိုင်း Check In လုပ်ရင် 10 MCoin ရပါတယ်",
+          redeemNote: "🎁 Redeem Code ရှိရင် Profile tab မှာ ဖြည့်လို့ရပါတယ်",
+          choosePlan: "Premium ရွေးပါ",
+          premBenefitsTitle: "Premium ရရင် ဘာရမလဲ?",
+          benefit1: "ဝတ္ထုအကုန် ဖတ်လို့ရမယ် — Download လုပ်ပြီး Premium ကာလအတွင်း အကြိုက်ဖတ်လို့ရမယ်",
+          benefit2: "👑 Premium အမှတ်အသား Profile မှာ ပေါ်မယ်",
+          readerName: "စာဖတ်သူ",
+          liteMember: "Lite အဖွဲ့ဝင် — Free တအုပ်ပဲ ဖတ်လို့ရတယ်",
+          premMember: "Premium အဖွဲ့ဝင်",
+          freeBookLine: "Free တအုပ်: “{title}”",
+          freeBookNone: "Free တအုပ် မရွေးရသေးပါ",
+          redeemTitle: "🎁 MCoin ဖြည့်မယ်",
+          redeemDesc: "Code တစ်ခုကို ဖုန်းတစ်လုံးမှာ တစ်ခါပဲ သုံးလို့ရပါတယ်",
+          redeemPh: "Code ရိုက်ထည့်ပါ…",
+          redeemBtn: "ဖြည့်မယ်",
+          premStatusActive: "Premium — {until} အထိ",
+          premStatusNone: "Premium မရှိသေးပါ",
+          premStatusActiveSub: "သက်တမ်းကုန်ခါနီးရင် Premium tab ကနေ တိုးလို့ရပါတယ်",
+          premStatusNoneSub: "Lite အဖွဲ့ဝင်ပါ — Free တအုပ်ပဲ ဖတ်လို့ရပါတယ်",
+          statStories: "ဝတ္ထု စုစုပေါင်း",
+          statDownloads: "Download လုပ်ထားတာ",
+          lockHeadPrem: "ဒီဝတ္ထုက Premium ဖြစ်ပါတယ်",
+          lockHeadLite: "Lite အဖွဲ့ဝင်က Free တအုပ်ပဲ ဖတ်လို့ရပါတယ်",
+          lockBodyPrem: "Premium ဝယ်ပြီးမှ ဖတ်လို့ရပါမယ် — MCoin {bal} ရှိနေပါတယ်",
+          lockBodyFree: "သင့်ရဲ့ Free တအုပ်က “{title}” ပါ — ဒီဝတ္ထု ဖတ်ချင်ရင် Premium ဝယ်ပါ",
+          lockBodyNone: "Premium ဝယ်ပြီးမှ တခြား ဝတ္ထုတွေ ဖတ်လို့ရပါမယ်",
+          lockBuyBtn2: "👑 Premium ဝယ်မယ်",
+          backLibrary: "← စာကြည့်တိုက်သို့",
+          offlineBadgeLong: "Offline ဖတ်လို့ရပြီ — ဒီ ဝတ္ထုကို Download လုပ်ထားပြီး ဖြစ်ပါတယ်",
+          readBtn: "ဖတ်ရန် →",
+          startRead: "စဖတ်မယ်",
+          chaptersTitle: "အခန်းများ ({n} ခန်း)",
+          endFinished: "ဤဝတ္ထု ပြီးဆုံးပါပြီ — ဖတ်ပေးတာ ကျေးဇူးတင်ပါတယ်။",
+          endOngoing: "နောက်ထပ် အခန်းသစ်များ မကြာမီ တင်ပေးပါမည်။",
+          endThanks: "ဖတ်ပေးတာ ကျေးဇူးတင်ပါတယ်။",
+          authorBy: "ရေးသူ — {author}",
+          loading: "ဝတ္ထုများ ဆွဲနေသည်…",
+          fileNote: "ဤဖိုင်ကို MM Stories မှ Download လုပ်ထားခြင်း ဖြစ်ပြီး အင်တာနက် မလိုဘဲ offline ဖတ်နိုင်ပါသည်။",
+          tocTitle: "အခန်းများ",
+          fileEnd: "— ပြီးပါပြီ · MM Stories (mmstoriesweb.from-mm.dev) —",
+          langTitle: "🌐 ဘာသာစကား"
+        },
+        en: {
+          docTitle: "MM Stories — Myanmar Novels",
+          appTag: "Myanmar Novels",
+          navLibrary: "Library",
+          savedTitle: "Novels saved for offline reading",
+          savedSubDefault: "Downloaded — read anytime, no internet needed",
+          savedSubCount: "{n} novels saved — tap to read right away, no internet needed",
+          libTitle: "Library",
+          libSub: "Pick by genre — download and read offline too",
+          searchPh: "Search novels…",
+          searchLabel: "Search novels",
+          emptySearch: "Nothing found — try another title or genre.",
+          dlTitle: "Downloaded novels",
+          dlSub: "Ready offline — no internet needed",
+          dlEmptyTitle: "Nothing downloaded yet",
+          dlEmptyText: "Download a novel from the Library and it will show up here.",
+          dlEmptyBtn: "Go to Library",
+          premSub: "Buy Premium with MCoin and read Premium novels",
+          profSub: "Your MCoin and Premium status",
+          backAria: "Back",
+          fontDownAria: "Smaller text",
+          fontUpAria: "Larger text",
+          prevChap: "← Previous chapter",
+          chapList: "Chapters",
+          nextChap: "Next chapter →",
+          nextChapDone: "Done — the end",
+          footTag: "A home for great Myanmar novels",
+          bbAria: "Bottom bar",
+          delTitle: "Remove from Offline?",
+          delCancel: "Keep it",
+          delOk: "✕ Remove",
+          delConfirm: "Remove “{title}” from Offline. The novel stays on the site — you can download it again later.",
+          delDone: "Removed “{title}” from Offline",
+          freeBookToast: "“{title}” is your free book 📖",
+          checkinDone: "Already checked in today — come back tomorrow 🙏",
+          checkinOk: "Check-in done — +10 MCoin 🎉",
+          notEnough: "Not enough MCoin — check in and save up 🙏 (need {price} MCoin)",
+          premBought: "👑 Premium unlocked! Valid until {until}",
+          codeEnter: "Please enter a code 🙏",
+          codeWrong: "Wrong code 😅 — please check again",
+          codeUsed: "This code was already used on this phone 🙏",
+          codeOk: "🎉 You got {amount} MCoin!",
+          liteDlBlocked: "Lite members can only download their free book — buy Premium to read the rest 👑",
+          dlFreeBook: "“{title}” is your free book 📖 — downloaded",
+          dlDone: "“{title}” downloaded — ready offline",
+          dlNoSpace: "You can read it this session — but there's not enough browser space to save it offline",
+          genreAll: "All",
+          untitled: "Untitled novel",
+          genreOther: "Other",
+          chapters: "{n} chapters",
+          chapName: "Chapter {n}",
+          reads: "{n} reads",
+          lockPremStory: "Premium novel",
+          lockNeedPrem: "Premium required",
+          lockBuyBtn: "👑 Buy Premium to read",
+          offlineReady: "Offline ready",
+          offlineBadge: "Ready offline",
+          delBtn: "✕ Remove",
+          openAria: "Open {title}",
+          readAria: "Read {title} now",
+          delAria: "Remove {title} from Offline",
+          coverAlt: "{title} cover",
+          heroKicker: "Featured novel",
+          heroRead: "Read",
+          libEmptyTitle: "No novels yet",
+          libEmptyText: "New novels are coming soon. Please check back in a bit.",
+          navSaved: "Offline ready",
+          navSavedCount: "Offline ready ({n})",
+          premActive: "You're a Premium member",
+          premActiveSub: "Valid until {until}",
+          premNone: "No Premium yet",
+          premNoneSub: "Buy with MCoin and read Premium novels",
+          saveNote: "Save 200",
+          buyBtn: "Buy",
+          extendBtn: "Extend",
+          months: "{n} mo",
+          walletBal: "Current balance",
+          checkinBtn: "📅 Check In (+10 MCoin)",
+          checkinDoneBtn: "✓ Checked in today",
+          checkinNote: "Check in every day to get 10 MCoin",
+          redeemNote: "🎁 Got a Redeem Code? Enter it in the Profile tab",
+          choosePlan: "Choose Premium",
+          premBenefitsTitle: "What do you get with Premium?",
+          benefit1: "Read every novel — download and read as much as you like during Premium",
+          benefit2: "👑 A Premium badge on your Profile",
+          readerName: "Reader",
+          liteMember: "Lite member — you can read 1 free book",
+          premMember: "Premium member",
+          freeBookLine: "Free book: “{title}”",
+          freeBookNone: "No free book picked yet",
+          redeemTitle: "🎁 Top up MCoin",
+          redeemDesc: "Each code works once per phone",
+          redeemPh: "Enter code…",
+          redeemBtn: "Top up",
+          premStatusActive: "Premium — until {until}",
+          premStatusNone: "No Premium yet",
+          premStatusActiveSub: "Extend it from the Premium tab before it expires",
+          premStatusNoneSub: "You're on Lite — 1 free book only",
+          statStories: "Novels",
+          statDownloads: "Downloaded",
+          lockHeadPrem: "This is a Premium novel",
+          lockHeadLite: "Lite members can read 1 free book only",
+          lockBodyPrem: "Buy Premium to read it — you have {bal} MCoin",
+          lockBodyFree: "Your free book is “{title}” — buy Premium to read this one",
+          lockBodyNone: "Buy Premium to read other novels",
+          lockBuyBtn2: "👑 Buy Premium",
+          backLibrary: "← Back to Library",
+          offlineBadgeLong: "Ready offline — you already downloaded this novel",
+          readBtn: "Read →",
+          startRead: "Start reading",
+          chaptersTitle: "Chapters ({n})",
+          endFinished: "This novel is complete — thank you for reading.",
+          endOngoing: "New chapters are coming soon.",
+          endThanks: "Thank you for reading.",
+          authorBy: "By {author}",
+          loading: "Loading novels…",
+          fileNote: "Downloaded from MM Stories — read offline, no internet needed.",
+          tocTitle: "Chapters",
+          fileEnd: "— The end · MM Stories (mmstoriesweb.from-mm.dev) —",
+          langTitle: "🌐 Language"
+        }
+      };
+      function lang(){ try { var v = localStorage.getItem(LANG_KEY); return v === "en" ? "en" : "my"; } catch (e) { return "my"; } }
+      function t(k, vars){
+        var d = I18N[lang()] || I18N.my;
+        var s = (d[k] !== undefined) ? d[k] : (I18N.my[k] !== undefined ? I18N.my[k] : k);
+        if (vars) Object.keys(vars).forEach(function(key){ s = s.split("{" + key + "}").join(String(vars[key])); });
+        return s;
+      }
+      function applyStaticI18n(){
+        document.title = t("docTitle");
+        document.querySelectorAll("[data-i18n]").forEach(function(el){ el.textContent = t(el.getAttribute("data-i18n")); });
+        document.querySelectorAll("[data-i18n-ph]").forEach(function(el){ el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph"))); });
+        document.querySelectorAll("[data-i18n-aria]").forEach(function(el){ el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria"))); });
+      }
+      function setLang(l){
+        try { localStorage.setItem(LANG_KEY, l === "en" ? "en" : "my"); } catch (e) {}
+        applyStaticI18n();
+        renderAll();
+      }
+
+      /* MCoin logo (M စာလုံး ဒင်္ဂါး) — wallet / plan စျေးနှုန်းတွေမှာ သုံးတယ် */
+      var MCOIN_LOGO = '<span class="mcoin-logo" aria-hidden="true">M</span>';
       var downloaded = {};        // storyId -> true, for this visit
       var coverCache = {};        // storyId -> data URI
       var currentStory = null, currentChap = 0, fontStep = 0;
@@ -488,7 +791,7 @@
       function askRemoveOffline(id){
         var s = offlineMap[id]; if (!s) return;
         pendingDeleteId = id;
-        $("#confirmDelText").textContent = "“" + s.title + "” ကို Offline သိမ်းထားတာထဲကနေ ဖျက်ပါမယ်။ Site ပေါ်က ဝတ္ထု မပျောက်ပါ — နောက်မှ ပြန် Download လုပ်လို့ ရပါတယ်။";
+        $("#confirmDelText").textContent = t("delConfirm", {title: s.title});
         $("#confirmDel").hidden = false;
       }
       function removeOffline(id){
@@ -497,7 +800,7 @@
         delete downloaded[id];
         persistOffline();
         renderAll();
-        toast("“" + s.title + "” ကို Offline ကနေ ဖျက်လိုက်ပါပြီ");
+        toast(t("delDone", {title: s.title}));
       }
 
       /* ================= MCoin + Premium (localStorage) =================
@@ -553,7 +856,7 @@
       }
       function claimFreeBookToast(s){
         if (claimFreeBook(s)){
-          toast("“" + s.title + "” က သင့်ရဲ့ Free တအုပ်ပါ 📖");
+          toast(t("freeBookToast", {title: s.title}));
           renderAll();
           return true;
         }
@@ -570,23 +873,23 @@
       function doCheckIn(){
         var done = false;
         try { done = localStorage.getItem(CHECKIN_KEY) === todayStr(); } catch (e) {}
-        if (done){ toast("ဒီနေ့ Check In လုပ်ပြီးပါပြီ — မနက်ဖြန် ပြန်လာပါ 🙏"); return; }
+        if (done){ toast(t("checkinDone")); return; }
         try { localStorage.setItem(CHECKIN_KEY, todayStr()); } catch (e) {}
         setMcoin(mcoin() + 10);
-        toast("Check In အောင်မြင်ပါပြီ — +10 MCoin ရပြီ 🎉");
+        toast(t("checkinOk"));
         renderPremium(); renderProfile();
       }
       function buyPremium(i){
         var p = PLANS[i]; if (!p) return;
         if (mcoin() < p.price){
-          toast("MCoin မလုံလောက်ပါ — Check In လုပ်ပြီး စုပါ 🙏 (လိုအပ်တာ " + p.price + " MCoin)");
+          toast(t("notEnough", {price: p.price}));
           return;
         }
         setMcoin(mcoin() - p.price);
         var base = Math.max(Date.now(), premiumUntilMs());
         var until = base + p.months * 30 * 24 * 3600 * 1000;
         try { localStorage.setItem(PREMIUM_KEY, String(until)); } catch (e) {}
-        toast("👑 Premium ရပြီ! " + fmtDate(until) + " အထိ သုံးလို့ရပါတယ်");
+        toast(t("premBought", {until: fmtDate(until)}));
         renderPremium(); renderProfile(); updateCoinBadge(); renderAll();
       }
       function updateCoinBadge(){
@@ -614,15 +917,15 @@
       }
       function redeemCode(raw){
         var code = String(raw || "").trim().toUpperCase();
-        if (!code){ toast("Code ရိုက်ထည့်ပါ 🙏"); return; }
+        if (!code){ toast(t("codeEnter")); return; }
         var amount = MCOIN_CODES[code];
-        if (!amount){ toast("Code မှားနေတယ် 😅 — ပြန်စစ်ကြည့်ပါ"); return; }
+        if (!amount){ toast(t("codeWrong")); return; }
         var used = redeemedCodes();
-        if (used[code]){ toast("ဒီ Code ကို ဒီဖုန်းမှာ သုံးပြီးပါပြီ 🙏"); return; }
+        if (used[code]){ toast(t("codeUsed")); return; }
         used[code] = Date.now();
         try { localStorage.setItem(REDEEMED_KEY, JSON.stringify(used)); } catch (e) {}
         setMcoin(mcoin() + amount);
-        toast("🎉 " + amount + " MCoin ရပြီ!");
+        toast(t("codeOk", {amount: amount}));
         renderPremium(); renderProfile();
       }
 
@@ -712,20 +1015,20 @@
           "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n" +
           "<title>" + esc(story.title) + " — MM Stories</title>\n<style>\n" + css + "\n</style>\n</head>\n<body>\n" +
           "<main class=\"wrap\">\n" +
-          (coverURI ? "<img class=\"cover\" src=\"" + coverURI + "\" alt=\"" + esc(story.title) + " မျက်နှာဖုံး\" />\n" : "") +
+          (coverURI ? "<img class=\"cover\" src=\"" + coverURI + "\" alt=\"" + esc(t("coverAlt", {title: story.title})) + "\" />\n" : "") +
           "<h1>" + esc(story.title) + "</h1>\n" +
-          "<p class=\"meta\">" + esc(story.author) + " · " + esc(story.genre) + " · အခန်း " + story.chapters.length + " ခန်း</p>\n" +
+          "<p class=\"meta\">" + esc(story.author) + " · " + esc(story.genre) + " · " + esc(t("chapters", {n: story.chapters.length})) + "</p>\n" +
           "<p class=\"desc\">" + esc(story.desc) + "</p>\n" +
-          "<p class=\"note\">ဤဖိုင်ကို MM Stories မှ Download လုပ်ထားခြင်း ဖြစ်ပြီး အင်တာနက် မလိုဘဲ offline ဖတ်နိုင်ပါသည်။</p>\n" +
-          "<nav class=\"toc\"><h3>အခန်းများ</h3><ol>" + toc + "</ol></nav>\n" +
-          body + "\n<p class=\"end\">— ပြီးပါပြီ · MM Stories (mmstoriesweb.from-mm.dev) —</p>\n</main>\n</body>\n</html>";
+          "<p class=\"note\">" + esc(t("fileNote")) + "</p>\n" +
+          "<nav class=\"toc\"><h3>" + esc(t("tocTitle")) + "</h3><ol>" + toc + "</ol></nav>\n" +
+          body + "\n<p class=\"end\">" + esc(t("fileEnd")) + "</p>\n</main>\n</body>\n</html>";
       }
 
       function downloadStory(story, btn){
         /* Lite အဖွဲ့ဝင်က Free တအုပ်ပဲ Download လုပ်လို့ရတယ် —
            .html ဖိုင်ထဲမှာ စာသား အကုန် ပါလို့ lock ကို ကျော်သွားမှာမို့ */
         if (!canRead(story)){
-          toast("Lite အဖွဲ့ဝင်က Free တအုပ်ပဲ Download လုပ်လို့ရပါတယ် — တခြား ဝတ္ထုတွေ ဖတ်ချင်ရင် Premium ဝယ်ပါ 👑");
+          toast(t("liteDlBlocked"));
           goTab("premium");
           return;
         }
@@ -738,10 +1041,10 @@
         renderAll();
         if (!$("#storyView").hidden && currentStory && currentStory.id === story.id) openStory(story.id);
         toast(claimed
-          ? "“" + story.title + "” က သင့်ရဲ့ Free တအုပ်ပါ 📖 — Download လုပ်ပြီးပါပြီ"
+          ? t("dlFreeBook", {title: story.title})
           : (savedOk
-            ? "“" + story.title + "” ကို Download လုပ်ပြီးပါပြီ — Offline ဖတ်လို့ရပါပြီ"
-            : "ဒီ session အတွက်တော့ ဖတ်လို့ရပါပြီ — ဒါပေမယ့် Offline သိမ်းဖို့ browser နေရာ မလုံလောက်ပါ"));
+            ? t("dlDone", {title: story.title})
+            : t("dlNoSpace")));
         coverDataURI(story).then(function(uri){
           var html = offlineHTML(story, uri);
           var blob = new Blob([html], { type: "text/html;charset=utf-8" });
@@ -770,13 +1073,13 @@
       }
       function normalizeStory(raw, idx){
         var chapters = (raw.chapters || []).map(function(c, i){
-          return { title: c.title || ("အခန်း " + (c.no || (i + 1))), paras: splitParas(c.text) };
+          return { title: c.title || t("chapName", {n: (c.no || (i + 1))}), paras: splitParas(c.text) };
         });
         return {
           id: String(raw.id || ("api-" + idx)),
-          title: raw.title || "အမည်မသိ ဝတ္ထု",
+          title: raw.title || t("untitled"),
           author: raw.author || "",
-          genre: raw.genre || "အခြား",
+          genre: raw.genre || t("genreOther"),
           cover: fixCover(raw.cover || ""),
           desc: raw.desc || "",
           premium: raw.premium === true || raw.premium === "true" || raw.premium === 1,
@@ -829,7 +1132,7 @@
         return inner;
       }
       function bylineOf(s){
-        return "ရေးသူ — " + esc(s.author) + (s.status ? " · " + esc(s.status) : "");
+        return t("authorBy", {author: esc(s.author)}) + (s.status ? " · " + esc(s.status) : "");
       }
 
       function byId(id){ return STORIES.filter(function(s){ return s.id === id; })[0] || offlineMap[id]; }
@@ -837,8 +1140,8 @@
       function metaLine(s){
         var parts = [];
         if (s.rating) parts.push('<span class="star">★ ' + esc(s.rating) + '</span>');
-        if (s.reads) parts.push('<span>👁 ' + esc(s.reads) + ' ဖတ်ပြီး</span>');
-        parts.push('<span>' + s.chapters.length + ' ခန်း</span>');
+        if (s.reads) parts.push('<span>👁 ' + esc(t("reads", {n: s.reads})) + '</span>');
+        parts.push('<span>' + esc(t("chapters", {n: s.chapters.length})) + '</span>');
         return parts.join("");
       }
 
@@ -847,17 +1150,17 @@
            Free တအုပ်မဟုတ်တဲ့ ဝတ္ထုတိုင်း lock ပြတယ် */
         var locked = !canRead(s);
         var flag = s.premium ? '<span class="prem-tag">👑 Premium</span>'
-          : (downloaded[s.id] ? '<span class="saved-flag">' + ICON_CHECK + ' Offline ရပြီ</span>' : '');
-        var lockOver = locked ? '<span class="prem-lock"><span class="lk">🔒</span>' + (s.premium ? 'Premium ဝတ္ထု' : 'Premium လိုပါတယ်') + '</span>' : '';
+          : (downloaded[s.id] ? '<span class="saved-flag">' + ICON_CHECK + ' ' + t("offlineReady") + '</span>' : '');
+        var lockOver = locked ? '<span class="prem-lock"><span class="lk">🔒</span>' + (s.premium ? t("lockPremStory") : t("lockNeedPrem")) + '</span>' : '';
         var btns = locked
-          ? '<button type="button" class="dl-mini" data-tab="premium">👑 Premium ဝယ်ပြီး ဖတ်ပါ</button>'
+          ? '<button type="button" class="dl-mini" data-tab="premium">' + t("lockBuyBtn") + '</button>'
           : (downloaded[s.id]
           ? '<div class="card-btns"><button type="button" class="dl-mini done" data-dl="' + s.id + '">' + dlLabel(s) + '</button>' +
-            '<button type="button" class="del-mini" data-del="' + esc(s.id) + '" aria-label="' + esc(s.title) + ' ကို Offline ကနေ ဖျက်ရန်">✕ ဖျက်မယ်</button></div>'
+            '<button type="button" class="del-mini" data-del="' + esc(s.id) + '" aria-label="' + esc(t("delAria", {title: s.title})) + '">' + t("delBtn") + '</button></div>'
           : '<button type="button" class="dl-mini" data-dl="' + s.id + '">' + dlLabel(s) + '</button>');
         return '<article class="card">' +
-          '<a href="#" data-open="' + esc(s.id) + '" aria-label="' + esc(s.title) + ' ဖွင့်ရန်"><span class="coverbox" style="background:' + gradFor(s) + '">' +
-          coverInner(s, s.title + " မျက်နှာဖုံး", true) + flag + lockOver + '</span>' +
+          '<a href="#" data-open="' + esc(s.id) + '" aria-label="' + esc(t("openAria", {title: s.title})) + '"><span class="coverbox" style="background:' + gradFor(s) + '">' +
+          coverInner(s, t("coverAlt", {title: s.title}), true) + flag + lockOver + '</span>' +
           '<h3>' + esc(s.title) + '</h3></a>' +
           '<div class="cmeta">' + metaLine(s) + '</div>' +
           btns +
@@ -868,20 +1171,20 @@
         var s = getFeatured();
         if (!s){ $("#heroSlot").innerHTML = ""; $("#heroSlot").hidden = true; return; }
         $("#heroSlot").hidden = false;
-        var badge = downloaded[s.id] ? '<span class="offline-badge">' + ICON_CHECK + ' Offline ဖတ်လို့ရပြီ</span>' : '';
+        var badge = downloaded[s.id] ? '<span class="offline-badge">' + ICON_CHECK + ' ' + t("offlineBadge") + '</span>' : '';
         $("#heroSlot").innerHTML =
           (s.cover ? '<img class="hero-bg" data-cimg src="' + esc(fixCover(s.cover)) + '" alt="" aria-hidden="true" />' : '') +
           '<div class="hero-shade"></div>' +
           '<div class="hero-in">' +
-            '<div class="hero-cover" style="background:' + gradFor(s) + '">' + coverInner(s, s.title + " မျက်နှာဖုံး", false) + '</div>' +
+            '<div class="hero-cover" style="background:' + gradFor(s) + '">' + coverInner(s, t("coverAlt", {title: s.title}), false) + '</div>' +
             '<div>' +
-              '<span class="kicker">အထူး ဝတ္ထု</span>' +
+              '<span class="kicker">' + t("heroKicker") + '</span>' +
               '<h1>' + esc(s.title) + '</h1>' +
               '<p class="byline">' + bylineOf(s) + '</p>' +
               '<p class="desc">' + esc(s.desc) + '</p>' +
               '<div class="meta-row"><span class="pill genre">' + esc(s.genre) + '</span>' + metaLine(s) + badge + '</div>' +
               '<div class="actions">' +
-                '<button type="button" class="btn btn-primary" data-open="' + s.id + '">' + ICON_BOOK + ' ဖတ်မယ်</button>' +
+                '<button type="button" class="btn btn-primary" data-open="' + s.id + '">' + ICON_BOOK + ' ' + t("heroRead") + '</button>' +
                 '<button type="button" class="btn ' + (downloaded[s.id] ? 'btn-ghost' : 'btn-gold') + '" data-dl="' + s.id + '">' + dlLabel(s) + '</button>' +
               '</div>' +
             '</div>' +
@@ -901,15 +1204,15 @@
           /* API မှာ ဝတ္ထု တစ်ခုမှ မရှိသေးရင် ပြတဲ့ empty state */
           es.innerHTML =
             '<span class="empty-ic"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>' +
-            '<h3 class="serif">ဝတ္ထုများ မရှိသေးပါ</h3>' +
-            '<p>ဝတ္ထုသစ်များ မကြာမီ တင်ပေးပါမည်။ ခဏလောက် စောင့်ပြီး ပြန်လာကြည့်ပေးပါ။</p>';
+            '<h3 class="serif">' + t("libEmptyTitle") + '</h3>' +
+            '<p>' + t("libEmptyText") + '</p>';
           es.hidden = false;
         } else {
-          es.textContent = "ရှာတွေ့တာ မရှိပါ — အခြား အမည် သို့မဟုတ် အမျိုးအစား စမ်းကြည့်ပါ။";
+          es.textContent = t("emptySearch");
           es.hidden = list.length > 0;
         }
         var chips = GENRES.map(function(g){
-          return '<button type="button" class="chip' + (g === activeGenre ? ' on' : '') + '" data-genre="' + esc(g) + '">' + esc(g) + '</button>';
+          return '<button type="button" class="chip' + (g === activeGenre ? ' on' : '') + '" data-genre="' + esc(g) + '">' + esc(g === "အားလုံး" ? t("genreAll") : g) + '</button>';
         }).join("");
         $("#genreChips").innerHTML = chips;
       }
@@ -920,17 +1223,17 @@
         /* Download လုပ်ထားတဲ့ ဝတ္ထုကို Premium ကာလကုန်ရင် (Free တအုပ်ကလွဲပြီး)
            ပြန် lock တယ် — နှိပ်ရင် lock စာမျက်နှာ ပြတယ် */
         var locked = !canRead(s);
-        var lockOver = locked ? '<span class="prem-lock"><span class="lk">🔒</span>' + (s.premium ? 'Premium ဝတ္ထု' : 'Premium လိုပါတယ်') + '</span>' : '';
+        var lockOver = locked ? '<span class="prem-lock"><span class="lk">🔒</span>' + (s.premium ? t("lockPremStory") : t("lockNeedPrem")) + '</span>' : '';
         var readBtn = locked
-          ? '<button type="button" class="dl-mini" data-tab="premium">👑 Premium ဝယ်ပြီး ဖတ်ပါ</button>'
-          : '<button type="button" class="dl-mini done" data-read="' + esc(s.id) + '">' + ICON_BOOK + ' ဖတ်မယ်</button>';
+          ? '<button type="button" class="dl-mini" data-tab="premium">' + t("lockBuyBtn") + '</button>'
+          : '<button type="button" class="dl-mini done" data-read="' + esc(s.id) + '">' + ICON_BOOK + ' ' + t("heroRead") + '</button>';
         return '<article class="card">' +
-          '<a href="#" data-read="' + esc(s.id) + '" aria-label="' + esc(s.title) + ' တန်း ဖတ်ရန်"><span class="coverbox" style="background:' + gradFor(s) + '">' +
-          coverInner(s, s.title + " မျက်နှာဖုံး", true) + '<span class="saved-flag">' + ICON_CHECK + ' Offline ရပြီ</span>' + lockOver + '</span>' +
+          '<a href="#" data-read="' + esc(s.id) + '" aria-label="' + esc(t("readAria", {title: s.title})) + '"><span class="coverbox" style="background:' + gradFor(s) + '">' +
+          coverInner(s, t("coverAlt", {title: s.title}), true) + '<span class="saved-flag">' + ICON_CHECK + ' ' + t("offlineReady") + '</span>' + lockOver + '</span>' +
           '<h3>' + esc(s.title) + '</h3></a>' +
           '<div class="cmeta">' + metaLine(s) + '</div>' +
           '<div class="card-btns">' + readBtn +
-          '<button type="button" class="del-mini" data-del="' + esc(s.id) + '" aria-label="' + esc(s.title) + ' ကို Offline ကနေ ဖျက်ရန်">✕ ဖျက်မယ်</button></div>' +
+          '<button type="button" class="del-mini" data-del="' + esc(s.id) + '" aria-label="' + esc(t("delAria", {title: s.title})) + '">' + t("delBtn") + '</button></div>' +
           '</article>';
       }
 
@@ -946,10 +1249,10 @@
         if (de) de.hidden = list.length > 0;
         var sub = $("#savedSub");
         if (sub) sub.textContent = list.length
-          ? "ဝတ္ထု " + list.length + " ပုဒ် သိမ်းထားပြီး — နှိပ်လိုက်တာနဲ့ တန်း ဖတ်နိုင်ပါတယ်၊ အင်တာနက် မလိုပါ"
-          : "Download လုပ်ထားပြီး — အင်တာနက် မရှိလည်း ဖွင့်ဖတ်နိုင်ပါပြီ";
+          ? t("savedSubCount", {n: list.length})
+          : t("savedSubDefault");
         var nav = $("#navSaved");
-        nav.textContent = list.length ? "Offline ရပြီး (" + list.length + ")" : "Offline ရပြီး";
+        nav.textContent = list.length ? t("navSavedCount", {n: list.length}) : t("navSaved");
       }
 
       function renderAll(){ renderHero(); renderGrid(); renderSaved(); renderPremium(); renderProfile(); updateCoinBadge(); }
@@ -960,27 +1263,29 @@
         var bal = mcoin();
         var prem = isPremium();
         var status = prem
-          ? '<div class="prem-status"><span class="crown">👑</span><div><b>Premium အဖွဲ့ဝင်ဖြစ်နေပါပြီ</b><br /><span style="color:var(--ink2);font-size:.88rem">' + fmtDate(premiumUntilMs()) + ' အထိ သုံးလို့ရပါတယ်</span></div></div>'
-          : '<div class="prem-status"><span class="crown">👑</span><div><b>Premium မရှိသေးပါ</b><br /><span style="color:var(--ink2);font-size:.88rem">MCoin နဲ့ ဝယ်ပြီး Premium ဝတ္ထုတွေ ဖတ်လို့ရပါတယ်</span></div></div>';
+          ? '<div class="prem-status"><span class="crown">👑</span><div><b>' + t("premActive") + '</b><br /><span style="color:var(--ink2);font-size:.88rem">' + t("premActiveSub", {until: fmtDate(premiumUntilMs())}) + '</span></div></div>'
+          : '<div class="prem-status"><span class="crown">👑</span><div><b>' + t("premNone") + '</b><br /><span style="color:var(--ink2);font-size:.88rem">' + t("premNoneSub") + '</span></div></div>';
         var plans = PLANS.map(function(p, i){
-          var save = p.months === 1 ? "" : "200 သက်သာ";
+          var save = p.months === 1 ? "" : t("saveNote");
           return '<div class="plan' + (p.months === 2 ? ' hot' : '') + '">' +
-            '<div class="months">' + p.months + ' လ</div>' +
-            '<div class="price">🪙 ' + p.price + ' MCoin</div>' +
+            '<div class="months">' + t("months", {n: p.months}) + '</div>' +
+            '<div class="price">' + MCOIN_LOGO + ' ' + p.price + ' MCoin</div>' +
             '<div class="save">' + save + '</div>' +
-            '<button type="button" class="btn ' + (p.months === 2 ? 'btn-gold' : 'btn-primary') + '" data-plan="' + i + '">' + (prem ? 'တိုးမယ်' : 'ဝယ်မယ်') + '</button></div>';
+            '<button type="button" class="btn ' + (p.months === 2 ? 'btn-gold' : 'btn-primary') + '" data-plan="' + i + '">' + (prem ? t("extendBtn") : t("buyBtn")) + '</button></div>';
         }).join("");
         body.innerHTML = status +
-          '<div class="wallet"><div class="coin-big">🪙 ' + bal + ' MCoin</div><div class="coin-sub">လက်ရှိ လက်ကျန်</div>' +
-          '<div style="margin-top:1rem"><button type="button" class="btn btn-gold" data-checkin>📅 Check In (+10 MCoin)</button></div>' +
-          '<p style="color:var(--ink3);font-size:.85rem;margin:.7rem 0 0">နေ့တိုင်း Check In လုပ်ရင် 10 MCoin ရပါတယ်</p>' +
-          '<p style="color:var(--ink3);font-size:.85rem;margin:.3rem 0 0">🎁 Redeem Code ရှိရင် Profile tab မှာ ဖြည့်လို့ရပါတယ်</p></div>' +
-          '<h3 class="serif" style="font-size:1.05rem;margin:0 0 .2rem">Premium ရွေးပါ</h3>' +
+          '<div class="wallet"><div class="coin-big">' + MCOIN_LOGO + ' ' + bal + ' MCoin</div><div class="coin-sub">' + t("walletBal") + '</div>' +
+          '<div style="margin-top:1rem"><button type="button" class="btn btn-gold" data-checkin>' + t("checkinBtn") + '</button></div>' +
+          '<p style="color:var(--ink3);font-size:.85rem;margin:.7rem 0 0">' + t("checkinNote") + '</p>' +
+          '<p style="color:var(--ink3);font-size:.85rem;margin:.3rem 0 0">' + t("redeemNote") + '</p></div>' +
+          '<h3 class="serif" style="font-size:1.05rem;margin:0 0 .2rem">' + t("choosePlan") + '</h3>' +
           '<div class="plan-grid">' + plans + '</div>' +
-          '<h3 class="serif" style="font-size:1.05rem;margin:0 0 .4rem">Premium ရရင် ဘာရမလဲ?</h3>' +
-          '<ul class="benefits"><li>ဝတ္ထုအကုန် ဖတ်လို့ရမယ် — Download လုပ်ပြီး Premium ကာလအတွင်း အကြိုက်ဖတ်လို့ရမယ်</li><li>👑 Premium အမှတ်အသား Profile မှာ ပေါ်မယ်</li></ul>';
+          '<h3 class="serif" style="font-size:1.05rem;margin:0 0 .4rem">' + t("premBenefitsTitle") + '</h3>' +
+          '<ul class="benefits"><li>' + t("benefit1") + '</li><li>' + t("benefit2") + '</li></ul>';
       }
 
+      /* Profile: အကုန်လုံးကို ကတ်တစ်ခုတည်းမှာ တစုတစည်းတည်း ပြတယ် —
+         ဝင်တာနဲ့ တစ်မျက်နှာတည်း အကုန် မြင်ရတယ် (scroll မလိုဘူး) */
       function renderProfile(){
         var body = $("#profileBody"); if (!body) return;
         var bal = mcoin();
@@ -989,27 +1294,41 @@
         try { checkedToday = localStorage.getItem(CHECKIN_KEY) === todayStr(); } catch (e) {}
         var dlCount = Object.keys(offlineMap).length;
         var fbTitle = freeBookTitle();
+        var L = lang();
         body.innerHTML =
-          '<div style="text-align:center;margin-bottom:1.2rem"><div class="avatar">👤</div>' +
-          '<h3 class="serif" style="margin:0;font-size:1.15rem">စာဖတ်သူ</h3>' +
-          '<p style="margin:.5rem 0 0">' + (prem ? '<span class="pill genre">👑 Premium</span>' : '<span class="pill">Lite</span>') + '</p>' +
-          '<p style="color:var(--ink3);margin:.5rem 0 0;font-size:.9rem">' + (prem ? 'Premium အဖွဲ့ဝင်' : 'Lite အဖွဲ့ဝင် — Free တအုပ်ပဲ ဖတ်လို့ရတယ်') + '</p>' +
-          (!prem ? (fbTitle
-            ? '<p style="color:var(--ink2);margin:.3rem 0 0;font-size:.9rem">Free တအုပ်: “' + esc(fbTitle) + '”</p>'
-            : '<p style="color:var(--ink3);margin:.3rem 0 0;font-size:.9rem">Free တအုပ် မရွေးရသေးပါ — စာအုပ်တစ်အုပ် ဖွင့်ဖတ်လိုက်ရင် Free တအုပ် ဖြစ်သွားပါမယ်</p>') : '') +
+          '<div class="profile-card">' +
+          '<div class="prow prow-id">' +
+            '<div class="avatar-sm" aria-hidden="true">စ</div>' +
+            '<div class="prow-id-tx">' +
+              '<div class="prow-id-top"><b class="serif">' + t("readerName") + '</b>' + (prem ? '<span class="pill genre">👑 Premium</span>' : '<span class="pill">Lite</span>') + '</div>' +
+              '<div class="prow-id-sub">' + (prem ? t("premMember") : t("liteMember")) + '</div>' +
+              (!prem ? (fbTitle
+                ? '<div class="prow-id-sub">' + t("freeBookLine", {title: esc(fbTitle)}) + '</div>'
+                : '<div class="prow-id-sub">' + t("freeBookNone") + '</div>') : '') +
+            '</div>' +
           '</div>' +
-          '<div class="wallet"><div class="coin-big">🪙 ' + bal + ' MCoin</div><div class="coin-sub">လက်ရှိ လက်ကျန်</div>' +
-          '<div style="margin-top:1rem"><button type="button" class="btn ' + (checkedToday ? 'btn-ghost' : 'btn-gold') + '" data-checkin' + (checkedToday ? ' disabled' : '') + '>' + (checkedToday ? '✓ ဒီနေ့ Check In လုပ်ပြီးပါပြီ' : '📅 Check In (+10 MCoin)') + '</button></div></div>' +
-          '<div style="background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.2rem;margin-bottom:1.2rem">' +
-          '<h3 class="serif" style="font-size:1.05rem;margin:0 0 .3rem">🎁 MCoin ဖြည့်မယ်</h3>' +
-          '<p style="color:var(--ink3);font-size:.88rem;margin:0 0 .8rem">Redeem Code ရိုက်ထည့်ပြီး MCoin ဖြည့်လို့ရပါတယ် — Code တစ်ခုကို ဖုန်းတစ်လုံးမှာ တစ်ခါပဲ သုံးလို့ရပါတယ်</p>' +
-          '<div style="display:flex;gap:.6rem"><input id="redeemInput" type="text" placeholder="Code ရိုက်ထည့်ပါ…" autocomplete="off" autocapitalize="characters" style="flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:.6rem 1rem;font-size:1rem;font-family:inherit;min-height:3rem" />' +
-          '<button type="button" class="btn btn-gold" data-redeem>ဖြည့်မယ်</button></div></div>' +
-          '<div class="prem-status"><span class="crown">👑</span><div><b>' + (prem ? 'Premium — ' + fmtDate(premiumUntilMs()) + ' အထိ' : 'Premium မရှိသေးပါ') + '</b><br /><span style="color:var(--ink2);font-size:.88rem">' + (prem ? 'သက်တမ်းကုန်ခါနီးရင် Premium tab ကနေ တိုးလို့ရပါတယ်' : 'Lite အဖွဲ့ဝင်ပါ — Free တအုပ်ပဲ ဖတ်လို့ရပါတယ်။ Premium tab ကနေ MCoin နဲ့ ဝယ်လို့ရပါတယ်') + '</span></div></div>' +
-          '<div class="stat-grid">' +
-            '<div class="stat"><b>' + STORIES.length + '</b><span>ဝတ္ထု စုစုပေါင်း</span></div>' +
-            '<div class="stat"><b>' + dlCount + '</b><span>Download လုပ်ထားတာ</span></div>' +
-            '<div class="stat"><b>' + bal + '</b><span>MCoin</span></div>' +
+          '<div class="prow prow-wallet">' +
+            '<div><span class="prow-coin">' + MCOIN_LOGO + ' ' + bal + ' MCoin</span><div class="prow-coin-sub">' + t("walletBal") + '</div></div>' +
+            '<button type="button" class="btn ' + (checkedToday ? 'btn-ghost' : 'btn-gold') + '" data-checkin' + (checkedToday ? ' disabled' : '') + '>' + (checkedToday ? t("checkinDoneBtn") : t("checkinBtn")) + '</button>' +
+          '</div>' +
+          '<div class="prow">' +
+            '<div class="prow-title">' + t("redeemTitle") + '</div>' +
+            '<div class="prow-redeem"><input id="redeemInput" type="text" placeholder="' + esc(t("redeemPh")) + '" autocomplete="off" autocapitalize="characters" />' +
+            '<button type="button" class="btn btn-gold" data-redeem>' + t("redeemBtn") + '</button></div>' +
+            '<div class="prow-hint">' + t("redeemDesc") + '</div>' +
+          '</div>' +
+          '<div class="prow prow-status"><span class="crown">👑</span><div><b>' + (prem ? t("premStatusActive", {until: fmtDate(premiumUntilMs())}) : t("premStatusNone")) + '</b><br /><span style="color:var(--ink2);font-size:.85rem">' + (prem ? t("premStatusActiveSub") : t("premStatusNoneSub")) + '</span></div></div>' +
+          '<div class="prow prow-stats">' +
+            '<div class="stat"><b>' + STORIES.length + '</b><span>' + t("statStories") + '</span></div>' +
+            '<div class="stat"><b>' + dlCount + '</b><span>' + t("statDownloads") + '</span></div>' +
+          '</div>' +
+          '<div class="prow prow-lang">' +
+            '<span class="prow-title">' + t("langTitle") + '</span>' +
+            '<span class="lang-seg">' +
+              '<button type="button" data-lang="my"' + (L === "my" ? ' class="on"' : '') + '>မြန်မာ</button>' +
+              '<button type="button" data-lang="en"' + (L === "en" ? ' class="on"' : '') + '>English</button>' +
+            '</span>' +
+          '</div>' +
           '</div>';
       }
 
@@ -1031,7 +1350,7 @@
         $("#profileView").hidden = name !== "profile";
         $("#storyView").hidden = name !== "story";
         $("#readerView").hidden = name !== "reader";
-        $("#siteFooter").hidden = name === "reader";
+        $("#siteFooter").hidden = name === "reader" || name === "profile";
         var bar = $("#bottomBar"); if (bar) bar.hidden = name === "reader";
         var tab = name === "home" ? "library" : name;
         document.querySelectorAll(".bb-item").forEach(function(b){
@@ -1048,17 +1367,17 @@
            lock စာမျက်နှာပဲ ပြပြီး Premium tab ကို ပို့တယ် */
         if (!canRead(s)){
           var fbTitle = freeBookTitle();
-          var lockHead = s.premium ? "ဒီဝတ္ထုက Premium ဖြစ်ပါတယ်"
-            : "Lite အဖွဲ့ဝင်က Free တအုပ်ပဲ ဖတ်လို့ရပါတယ်";
+          var lockHead = s.premium ? t("lockHeadPrem")
+            : t("lockHeadLite");
           var lockSub = s.premium
-            ? "Premium ဝယ်ပြီးမှ ဖတ်လို့ရပါမယ် — MCoin " + mcoin() + " ရှိနေပါတယ်"
+            ? t("lockBodyPrem", {bal: mcoin()})
             : (fbTitle
-              ? "သင့်ရဲ့ Free တအုပ်က “" + esc(fbTitle) + "” ပါ — ဒီဝတ္ထု ဖတ်ချင်ရင် Premium ဝယ်ပါ"
-              : "Premium ဝယ်ပြီးမှ တခြား ဝတ္ထုတွေ ဖတ်လို့ရပါမယ်");
+              ? t("lockBodyFree", {title: esc(fbTitle)})
+              : t("lockBodyNone"));
           $("#storyView").innerHTML =
-            '<a class="backlink" href="#" id="storyBack">← စာကြည့်တိုက်သို့</a>' +
+            '<a class="backlink" href="#" id="storyBack">' + t("backLibrary") + '</a>' +
             '<div class="story-head">' +
-              '<div class="big-cover" style="background:' + gradFor(s) + '">' + coverInner(s, s.title + " မျက်နှာဖုံး", false) + '<span class="prem-lock"><span class="lk">🔒</span>' + (s.premium ? 'Premium ဝတ္ထု' : 'Premium လိုပါတယ်') + '</span></div>' +
+              '<div class="big-cover" style="background:' + gradFor(s) + '">' + coverInner(s, t("coverAlt", {title: s.title}), false) + '<span class="prem-lock"><span class="lk">🔒</span>' + (s.premium ? t("lockPremStory") : t("lockNeedPrem")) + '</span></div>' +
               '<div>' +
                 '<span class="pill genre">' + (s.premium ? '👑 Premium · ' : '') + esc(s.genre) + '</span>' +
                 '<h1>' + esc(s.title) + '</h1>' +
@@ -1066,20 +1385,20 @@
                 '<div class="meta-row">' + metaLine(s) + '</div>' +
                 '<p class="desc">' + esc(s.desc) + '</p>' +
                 '<div class="prem-status"><span class="crown">👑</span><div><b>' + lockHead + '</b><br /><span style="color:var(--ink2);font-size:.88rem">' + lockSub + '</span></div></div>' +
-                '<div class="actions"><button type="button" class="btn btn-gold" data-tab="premium">👑 Premium ဝယ်မယ်</button></div>' +
+                '<div class="actions"><button type="button" class="btn btn-gold" data-tab="premium">' + t("lockBuyBtn2") + '</button></div>' +
               '</div>' +
             '</div>';
           showView("story");
           return;
         }
-        var badge = downloaded[s.id] ? '<span class="offline-badge">' + ICON_CHECK + ' Offline ဖတ်လို့ရပြီ — ဒီ ဝတ္ထုကို Download လုပ်ထားပြီး ဖြစ်ပါတယ်</span>' : '';
+        var badge = downloaded[s.id] ? '<span class="offline-badge">' + ICON_CHECK + ' ' + t("offlineBadgeLong") + '</span>' : '';
         var chaps = s.chapters.map(function(c, i){
-          return '<a href="#" data-chap="' + i + '"><span class="no">' + (i + 1) + '</span><span class="ct">' + esc(c.title) + '</span><span class="cgo">ဖတ်ရန် →</span></a>';
+          return '<a href="#" data-chap="' + i + '"><span class="no">' + (i + 1) + '</span><span class="ct">' + esc(c.title) + '</span><span class="cgo">' + t("readBtn") + '</span></a>';
         }).join("");
         $("#storyView").innerHTML =
-          '<a class="backlink" href="#" id="storyBack">← စာကြည့်တိုက်သို့</a>' +
+          '<a class="backlink" href="#" id="storyBack">' + t("backLibrary") + '</a>' +
           '<div class="story-head">' +
-            '<div class="big-cover" style="background:' + gradFor(s) + '">' + coverInner(s, s.title + " မျက်နှာဖုံး", false) + '</div>' +
+            '<div class="big-cover" style="background:' + gradFor(s) + '">' + coverInner(s, t("coverAlt", {title: s.title}), false) + '</div>' +
             '<div>' +
               '<span class="pill genre">' + esc(s.genre) + '</span>' +
               '<h1>' + esc(s.title) + '</h1>' +
@@ -1087,13 +1406,13 @@
               '<div class="meta-row">' + metaLine(s) + '</div>' +
               '<p class="desc">' + esc(s.desc) + '</p>' +
               '<div class="actions">' +
-                '<button type="button" class="btn btn-primary" data-chap="0">' + ICON_BOOK + ' စဖတ်မယ်</button>' +
+                '<button type="button" class="btn btn-primary" data-chap="0">' + ICON_BOOK + ' ' + t("startRead") + '</button>' +
                 '<button type="button" class="btn ' + (downloaded[s.id] ? 'btn-ghost' : 'btn-gold') + '" data-dl="' + s.id + '">' + dlLabel(s) + '</button>' +
               '</div>' +
               (badge ? '<p style="margin-top:1rem">' + badge + '</p>' : '') +
             '</div>' +
           '</div>' +
-          '<h2 class="serif" style="margin:2rem 0 .8rem;font-size:1.12rem">အခန်းများ (' + s.chapters.length + ' ခန်း)</h2>' +
+          '<h2 class="serif" style="margin:2rem 0 .8rem;font-size:1.12rem">' + t("chaptersTitle", {n: s.chapters.length}) + '</h2>' +
           '<div class="chaplist">' + chaps + '</div>';
         showView("story");
       }
@@ -1124,11 +1443,11 @@
         $("#prevChap").disabled = idx === 0;
         $("#prevChap").style.opacity = idx === 0 ? ".45" : "1";
         var last = idx === s.chapters.length - 1;
-        $("#nextChap").textContent = last ? "ပြီး — အဆုံးသို့" : "နောက် အခန်း →";
+        $("#nextChap").textContent = last ? t("nextChapDone") : t("nextChap");
         $("#endNote").textContent = last
-          ? (s.status === "ပြီးဆုံး" ? "ဤဝတ္ထု ပြီးဆုံးပါပြီ — ဖတ်ပေးတာ ကျေးဇူးတင်ပါတယ်။"
-            : s.status === "ဆက်ရေးနေဆဲ" ? "နောက်ထပ် အခန်းသစ်များ မကြာမီ တင်ပေးပါမည်။"
-            : "ဖတ်ပေးတာ ကျေးဇူးတင်ပါတယ်။")
+          ? (s.status === "ပြီးဆုံး" ? t("endFinished")
+            : s.status === "ဆက်ရေးနေဆဲ" ? t("endOngoing")
+            : t("endThanks"))
           : "";
         $("#readProgress").style.width = "0%";
         showView("reader");
@@ -1158,6 +1477,8 @@
         if (ci){ e.preventDefault(); doCheckIn(); return; }
         var rc = e.target.closest("[data-redeem]");
         if (rc){ e.preventDefault(); var inp = $("#redeemInput"); redeemCode(inp ? inp.value : ""); if (inp) inp.value = ""; return; }
+        var lg = e.target.closest("[data-lang]");
+        if (lg){ e.preventDefault(); setLang(lg.getAttribute("data-lang")); return; }
         var del = e.target.closest("[data-del]");
         if (del){ e.preventDefault(); askRemoveOffline(del.getAttribute("data-del")); return; }
         var rd = e.target.closest("[data-read]");
@@ -1168,7 +1489,7 @@
           if (offlineMap[dlId]){ openSavedReader(dlId); return; }
           var st = byId(dlId);
           if (st && !canRead(st)){
-            toast("Lite အဖွဲ့ဝင်က Free တအုပ်ပဲ Download လုပ်လို့ရပါတယ် — တခြား ဝတ္ထုတွေ ဖတ်ချင်ရင် Premium ဝယ်ပါ 👑");
+            toast(t("liteDlBlocked"));
             goTab("premium");
             return;
           }
@@ -1223,17 +1544,18 @@
       }, true);
 
       function showLoading(){
-        var spin = '<div class="loadingbox"><span class="loadspin"></span><span>ဝတ္ထုများ ဆွဲနေသည်…</span></div>';
+        var spin = '<div class="loadingbox"><span class="loadspin"></span><span>' + t("loading") + '</span></div>';
         $("#heroSlot").innerHTML = spin;
         $("#storyGrid").innerHTML = spin;
         $("#emptyState").hidden = true;
         $("#genreChips").innerHTML = GENRES.map(function(g){
-          return '<button type="button" class="chip' + (g === activeGenre ? ' on' : '') + '" data-genre="' + esc(g) + '">' + esc(g) + '</button>';
+          return '<button type="button" class="chip' + (g === activeGenre ? ' on' : '') + '" data-genre="' + esc(g) + '">' + esc(g === "အားလုံး" ? t("genreAll") : g) + '</button>';
         }).join("");
       }
 
       /* ================= init ================= */
       applyFont();
+      applyStaticI18n();
       rebuildGenres();
       showLoading();
       showView("home");
