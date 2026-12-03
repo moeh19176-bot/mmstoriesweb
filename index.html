@@ -235,9 +235,6 @@
         min-height:3.9rem;position:relative}
       .bb-item svg{width:22px;height:22px}
       .bb-item.on{color:var(--gold)}
-      .bb-item .bb-badge{position:absolute;top:.25rem;right:calc(50% - 1.9rem);
-        background:var(--gold);color:#FFF8E8;font-size:.6rem;font-weight:800;
-        border-radius:999px;padding:.12rem .42rem;line-height:1.35;white-space:nowrap}
       .bb-item .bb-dot{position:absolute;top:.5rem;right:calc(50% - 1.4rem);
         width:.55rem;height:.55rem;border-radius:50%;background:var(--gold2)}
 
@@ -413,7 +410,7 @@
         </button>
         <button type="button" class="bb-item" data-tab="profile" aria-label="Profile">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>
-          <span>Profile</span><span class="bb-badge" id="coinBadge" hidden></span>
+          <span>Profile</span>
         </button>
       </div>
     </nav>
@@ -585,11 +582,40 @@
         renderPremium(); renderProfile(); updateCoinBadge(); renderAll();
       }
       function updateCoinBadge(){
-        var b = $("#coinBadge"); if (!b) return;
-        var n = mcoin();
-        b.hidden = n <= 0;
-        b.textContent = "🪙 " + n;
+        /* Profile icon ပေါ်မှာ Coin မပြတော့ဘူး (အသုံးပြုသူ မကြိုက်လို့) —
+           MCoin လက်ကျန်ကို Profile / Premium tab ထဲ နှိပ်မှ ပြတယ် */
         var d = $("#premDot"); if (d) d.hidden = !isPremium();
+      }
+
+      /* ================= MCoin redeem codes =================
+         Code တစ်ခုကို ဖုန်းတစ်လုံးမှာ တစ်ခါပဲ သုံးလို့ရတယ်
+         (localStorage mmstories_redeemed_v1 ထဲ မှတ်ထားတယ်)။
+         Code တွေက site code ထဲမှာ ရှိတယ် — သိတဲ့သူတိုင်း သုံးလို့ရတယ်။
+         Code အသစ် ထည့်ချင်ရင် ဒီ MCOIN_CODES ထဲ ထည့်ရမယ်။ */
+      var MCOIN_CODES = {
+        /* Code ပမာဏ 1000–10000 အတွင်း (အသုံးပြုသူ သတ်မှတ်ချက်) —
+           Code တွေ Editor မှာ သတ်မှတ်တာက နောက်မှ လုပ်မယ် */
+        "WELCOME1000": 1000,
+        "MMSTORIES2000": 2000,
+        "READER5000": 5000
+      };
+      var REDEEMED_KEY = "mmstories_redeemed_v1";
+      function redeemedCodes(){
+        try { var v = JSON.parse(localStorage.getItem(REDEEMED_KEY) || "{}"); return (v && typeof v === "object") ? v : {}; }
+        catch (e) { return {}; }
+      }
+      function redeemCode(raw){
+        var code = String(raw || "").trim().toUpperCase();
+        if (!code){ toast("Code ရိုက်ထည့်ပါ 🙏"); return; }
+        var amount = MCOIN_CODES[code];
+        if (!amount){ toast("Code မှားနေတယ် 😅 — ပြန်စစ်ကြည့်ပါ"); return; }
+        var used = redeemedCodes();
+        if (used[code]){ toast("ဒီ Code ကို ဒီဖုန်းမှာ သုံးပြီးပါပြီ 🙏"); return; }
+        used[code] = Date.now();
+        try { localStorage.setItem(REDEEMED_KEY, JSON.stringify(used)); } catch (e) {}
+        setMcoin(mcoin() + amount);
+        toast("🎉 " + amount + " MCoin ရပြီ!");
+        renderPremium(); renderProfile();
       }
 
       var ICON_DL = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>';
@@ -939,7 +965,8 @@
         body.innerHTML = status +
           '<div class="wallet"><div class="coin-big">🪙 ' + bal + ' MCoin</div><div class="coin-sub">လက်ရှိ လက်ကျန်</div>' +
           '<div style="margin-top:1rem"><button type="button" class="btn btn-gold" data-checkin>📅 Check In (+10 MCoin)</button></div>' +
-          '<p style="color:var(--ink3);font-size:.85rem;margin:.7rem 0 0">နေ့တိုင်း Check In လုပ်ရင် 10 MCoin ရပါတယ်</p></div>' +
+          '<p style="color:var(--ink3);font-size:.85rem;margin:.7rem 0 0">နေ့တိုင်း Check In လုပ်ရင် 10 MCoin ရပါတယ်</p>' +
+          '<p style="color:var(--ink3);font-size:.85rem;margin:.3rem 0 0">🎁 Redeem Code ရှိရင် Profile tab မှာ ဖြည့်လို့ရပါတယ်</p></div>' +
           '<h3 class="serif" style="font-size:1.05rem;margin:0 0 .2rem">Premium ရွေးပါ</h3>' +
           '<div class="plan-grid">' + plans + '</div>' +
           '<h3 class="serif" style="font-size:1.05rem;margin:0 0 .4rem">Premium ရရင် ဘာရမလဲ?</h3>' +
@@ -965,6 +992,11 @@
           '</div>' +
           '<div class="wallet"><div class="coin-big">🪙 ' + bal + ' MCoin</div><div class="coin-sub">လက်ရှိ လက်ကျန်</div>' +
           '<div style="margin-top:1rem"><button type="button" class="btn ' + (checkedToday ? 'btn-ghost' : 'btn-gold') + '" data-checkin' + (checkedToday ? ' disabled' : '') + '>' + (checkedToday ? '✓ ဒီနေ့ Check In လုပ်ပြီးပါပြီ' : '📅 Check In (+10 MCoin)') + '</button></div></div>' +
+          '<div style="background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.2rem;margin-bottom:1.2rem">' +
+          '<h3 class="serif" style="font-size:1.05rem;margin:0 0 .3rem">🎁 MCoin ဖြည့်မယ်</h3>' +
+          '<p style="color:var(--ink3);font-size:.88rem;margin:0 0 .8rem">Redeem Code ရိုက်ထည့်ပြီး MCoin ဖြည့်လို့ရပါတယ် — Code တစ်ခုကို ဖုန်းတစ်လုံးမှာ တစ်ခါပဲ သုံးလို့ရပါတယ်</p>' +
+          '<div style="display:flex;gap:.6rem"><input id="redeemInput" type="text" placeholder="Code ရိုက်ထည့်ပါ…" autocomplete="off" autocapitalize="characters" style="flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:.6rem 1rem;font-size:1rem;font-family:inherit;min-height:3rem" />' +
+          '<button type="button" class="btn btn-gold" data-redeem>ဖြည့်မယ်</button></div></div>' +
           '<div class="prem-status"><span class="crown">👑</span><div><b>' + (prem ? 'Premium — ' + fmtDate(premiumUntilMs()) + ' အထိ' : 'Premium မရှိသေးပါ') + '</b><br /><span style="color:var(--ink2);font-size:.88rem">' + (prem ? 'သက်တမ်းကုန်ခါနီးရင် Premium tab ကနေ တိုးလို့ရပါတယ်' : 'Lite အဖွဲ့ဝင်ပါ — Free တအုပ်ပဲ ဖတ်လို့ရပါတယ်။ Premium tab ကနေ MCoin နဲ့ ဝယ်လို့ရပါတယ်') + '</span></div></div>' +
           '<div class="stat-grid">' +
             '<div class="stat"><b>' + STORIES.length + '</b><span>ဝတ္ထု စုစုပေါင်း</span></div>' +
@@ -1116,6 +1148,8 @@
         if (pl){ e.preventDefault(); buyPremium(parseInt(pl.getAttribute("data-plan"), 10)); return; }
         var ci = e.target.closest("[data-checkin]");
         if (ci){ e.preventDefault(); doCheckIn(); return; }
+        var rc = e.target.closest("[data-redeem]");
+        if (rc){ e.preventDefault(); var inp = $("#redeemInput"); redeemCode(inp ? inp.value : ""); if (inp) inp.value = ""; return; }
         var del = e.target.closest("[data-del]");
         if (del){ e.preventDefault(); askRemoveOffline(del.getAttribute("data-del")); return; }
         var rd = e.target.closest("[data-read]");
@@ -1156,6 +1190,14 @@
         if (id) removeOffline(id);
       });
       $("#searchInput").addEventListener("input", renderGrid);
+      /* Redeem input မှာ Enter နှိပ်ရင်လည်း ဖြည့်တယ် */
+      document.addEventListener("keydown", function(e){
+        if (e.key === "Enter" && e.target && e.target.id === "redeemInput"){
+          e.preventDefault();
+          redeemCode(e.target.value);
+          e.target.value = "";
+        }
+      });
       $("#readerBack").addEventListener("click", function(){ if (currentStory) openStory(currentStory.id); });
       $("#chapListBtn").addEventListener("click", function(){ if (currentStory) openStory(currentStory.id); });
       $("#prevChap").addEventListener("click", function(){ openChapter(currentChap - 1); });
