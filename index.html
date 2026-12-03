@@ -278,6 +278,7 @@
       .prow:last-child{border-bottom:0}
       .prow-id{display:flex;align-items:center;gap:.8rem}
       .avatar-sm{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#f7d774,#d9a521);color:#5c4a00;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:800;flex:none;font-family:"Noto Serif Myanmar",serif}
+      .avatar-sm svg{width:100%;height:100%;display:block}
       .prow-id-tx{min-width:0;flex:1}
       .prow-id-top{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
       .prow-id-top b{font-size:1.08rem}
@@ -1305,7 +1306,7 @@
         body.innerHTML =
           '<div class="profile-card">' +
           '<div class="prow prow-id">' +
-            '<div class="avatar-sm" aria-hidden="true">စ</div>' +
+            '<div class="avatar-sm" aria-hidden="true"><svg viewBox="0 0 52 52"><text x="26" y="26" dy=".35em" text-anchor="middle" font-size="32" font-weight="800" fill="#5c4a00" font-family="Noto Serif Myanmar,serif">စ</text></svg></div>' +
             '<div class="prow-id-tx">' +
               '<div class="prow-id-top"><b class="serif">' + t("readerName") + '</b>' + (prem ? '<span class="pill genre">👑 Premium</span>' : '<span class="pill">Lite</span>') + '</div>' +
               '<div class="prow-id-sub">' + (prem ? t("premMember") : t("liteMember")) + '</div>' +
