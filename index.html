@@ -248,12 +248,25 @@
       .mcoin-logo{width:1.1em;height:1.1em;vertical-align:-.15em}
       .plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin:1rem 0}
       .plan{background:var(--surface);border:1px solid var(--line);border-radius:16px;
-        padding:1.2rem 1rem;text-align:center;box-shadow:var(--shadow-sm)}
-      .plan.hot{border-color:var(--gold2);box-shadow:0 0 0 1px var(--gold2),var(--shadow-sm)}
-      .plan .months{font-family:"Noto Serif Myanmar",serif;font-weight:800;font-size:1.05rem}
-      .plan .price{font-size:1.25rem;font-weight:800;color:var(--gold);margin:.3rem 0}
+        padding:1.2rem 1rem;text-align:center;box-shadow:var(--shadow-sm);
+        position:relative;cursor:pointer;transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}
+      /* Plan ၃ ခု အရောင် ၃ မျိုး — ၁ လ အပြာ၊ ၂ လ ရွှေ၊ ၃ လ ခရမ်း */
+      .plan.p1{--pc:#3b82c4;--pct:#fff}
+      .plan.p2{--pc:var(--gold2);--pct:#2A1F05}
+      .plan.p3{--pc:#8b5cf6;--pct:#fff}
+      .plan .months{font-family:"Noto Serif Myanmar",serif;font-weight:800;font-size:1.05rem;color:var(--pc)}
+      .plan .price{font-size:1.25rem;font-weight:800;color:var(--pc);margin:.3rem 0}
       .plan .save{font-size:.8rem;color:var(--green);font-weight:700;min-height:1.2rem}
-      .plan .btn{width:100%;margin-top:.7rem}
+      .plan .btn{width:100%;margin-top:.7rem;background:var(--pc);border-color:var(--pc);color:var(--pct)}
+      .plan .btn:hover{filter:brightness(1.08)}
+      /* ရွေးထားတဲ့ plan ကို ကွက် (✓ အမှတ် + အရောင်ဘောင်) က လိုက်ပြောင်းပြတယ် */
+      .plan.selected{border-color:var(--pc);box-shadow:0 0 0 2px var(--pc),var(--shadow-sm);
+        background:color-mix(in srgb,var(--pc) 7%,var(--surface))}
+      .plan-check{position:absolute;top:-.55rem;right:-.35rem;width:1.5rem;height:1.5rem;border-radius:50%;
+        background:var(--pc);color:var(--pct);display:flex;align-items:center;justify-content:center;
+        font-size:.85rem;font-weight:800;opacity:0;transform:scale(.5);
+        transition:opacity .2s ease,transform .2s ease;box-shadow:var(--shadow-sm);pointer-events:none}
+      .plan.selected .plan-check{opacity:1;transform:scale(1)}
       /* ဖုန်းမှာလည်း 3 ကွက် ဘယ်ညာ တစ်တန်းတည်း ပြတယ် (စတုရန်းအကွက် ပုံစံ) —
          base rule တွေရဲ့ အောက်မှာ ထားရတယ် (မဟုတ်ရင် base က phone rule ကို လွှမ်းသွားမယ်) */
       @media (max-width:560px){
@@ -840,6 +853,15 @@
          ဖျက်ပြီးရင် card က "Download" ပြန်ဖြစ်ပြီး Offline section + counter update ဖြစ်တယ်။ */
       var pendingDeleteId = null;
       var pendingBuyPlan = null;
+      /* ရွေးထားတဲ့ plan — အစက ၂ လ plan (လူကြိုက်အများဆုံး) မှာ ကွက် ရှိနေတယ် */
+      var selectedPlan = 1;
+      function selectPlan(i){
+        selectedPlan = i;
+        var cards = document.querySelectorAll(".plan");
+        for (var k = 0; k < cards.length; k++){
+          cards[k].classList.toggle("selected", parseInt(cards[k].getAttribute("data-plan-i"), 10) === i);
+        }
+      }
       /* ဝယ်မယ် နှိပ်တာနဲ့ ချက်ချင်း ဝယ်မသွားဘူး — Yes/No မေးပြီးမှ ဝယ်တယ် */
       function askBuyPremium(i){
         var p = PLANS[i]; if (!p) return;
@@ -1368,11 +1390,12 @@
           : '<div class="prem-status"><span class="crown">👑</span><div><b>' + t("premNone") + '</b><br /><span style="color:var(--ink2);font-size:.88rem">' + t("premNoneSub") + '</span></div></div>';
         var plans = PLANS.map(function(p, i){
           var save = p.months === 1 ? "" : t("saveNote");
-          return '<div class="plan' + (p.months === 2 ? ' hot' : '') + '">' +
+          return '<div class="plan p' + (i + 1) + (i === selectedPlan ? ' selected' : '') + '" data-plan-i="' + i + '">' +
+            '<span class="plan-check">✓</span>' +
             '<div class="months">' + t("months", {n: p.months}) + '</div>' +
             '<div class="price">' + MCOIN_LOGO + ' ' + p.price + ' MCoin</div>' +
             '<div class="save">' + save + '</div>' +
-            '<button type="button" class="btn ' + (p.months === 2 ? 'btn-gold' : 'btn-primary') + '" data-plan="' + i + '">' + (prem ? t("extendBtn") : t("buyBtn")) + '</button></div>';
+            '<button type="button" class="btn" data-plan="' + i + '">' + (prem ? t("extendBtn") : t("buyBtn")) + '</button></div>';
         }).join("");
         body.innerHTML = status +
           '<div class="wallet"><div class="coin-big">' + MCOIN_LOGO + ' ' + bal + ' MCoin</div><div class="coin-sub">' + t("walletBal") + '</div>' +
@@ -1589,7 +1612,9 @@
         var tb = e.target.closest("[data-tab]");
         if (tb){ e.preventDefault(); goTab(tb.getAttribute("data-tab")); return; }
         var pl = e.target.closest("[data-plan]");
-        if (pl){ e.preventDefault(); askBuyPremium(parseInt(pl.getAttribute("data-plan"), 10)); return; }
+        if (pl){ e.preventDefault(); var pi = parseInt(pl.getAttribute("data-plan"), 10); selectPlan(pi); askBuyPremium(pi); return; }
+        var pc = e.target.closest(".plan");
+        if (pc){ e.preventDefault(); selectPlan(parseInt(pc.getAttribute("data-plan-i"), 10)); return; }
         var ci = e.target.closest("[data-checkin]");
         if (ci){ e.preventDefault(); doCheckIn(); return; }
         var rc = e.target.closest("[data-redeem]");
