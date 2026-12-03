@@ -245,9 +245,17 @@
       .wallet .coin-sub{color:var(--ink3);font-size:.88rem;margin-top:.1rem}
       /* MCoin logo: နာမည်အတိုင်း "M" ပါတဲ့ ရွှေရောင် ဒင်္ဂါး (🪙 emoji အစား) —
          em အခြေခံမို့ စာလုံးအရွယ်အလိုက် အလိုအလျောက် ကြီး/သေးတယ် */
-      .mcoin-logo{display:inline-flex;align-items:center;justify-content:center;width:1.15em;height:1.15em;border-radius:50%;background:linear-gradient(135deg,#f7d774,#d9a521);color:#5c4a00;font-weight:800;font-size:.78em;line-height:1;vertical-align:-.18em;box-shadow:inset 0 0 0 .07em rgba(255,255,255,.65),0 .06em .18em rgba(0,0,0,.18)}
+      .mcoin-logo{width:1.1em;height:1.1em;vertical-align:-.15em}
       .plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin:1rem 0}
-      /* ဖုန်းမှာလည်း 3 ကွက် ဘယ်ညာ တစ်တန်းတည်း ပြတယ် (စတုရန်းအကွက် ပုံစံ) */
+      .plan{background:var(--surface);border:1px solid var(--line);border-radius:16px;
+        padding:1.2rem 1rem;text-align:center;box-shadow:var(--shadow-sm)}
+      .plan.hot{border-color:var(--gold2);box-shadow:0 0 0 1px var(--gold2),var(--shadow-sm)}
+      .plan .months{font-family:"Noto Serif Myanmar",serif;font-weight:800;font-size:1.05rem}
+      .plan .price{font-size:1.25rem;font-weight:800;color:var(--gold);margin:.3rem 0}
+      .plan .save{font-size:.8rem;color:var(--green);font-weight:700;min-height:1.2rem}
+      .plan .btn{width:100%;margin-top:.7rem}
+      /* ဖုန်းမှာလည်း 3 ကွက် ဘယ်ညာ တစ်တန်းတည်း ပြတယ် (စတုရန်းအကွက် ပုံစံ) —
+         base rule တွေရဲ့ အောက်မှာ ထားရတယ် (မဟုတ်ရင် base က phone rule ကို လွှမ်းသွားမယ်) */
       @media (max-width:560px){
         .plan-grid{gap:.5rem}
         .plan{padding:.8rem .4rem}
@@ -256,13 +264,6 @@
         .plan .save{font-size:.72rem;min-height:1rem}
         .plan .btn{font-size:.85rem;padding:.4rem .1rem;min-height:2.4rem;margin-top:.5rem}
       }
-      .plan{background:var(--surface);border:1px solid var(--line);border-radius:16px;
-        padding:1.2rem 1rem;text-align:center;box-shadow:var(--shadow-sm)}
-      .plan.hot{border-color:var(--gold2);box-shadow:0 0 0 1px var(--gold2),var(--shadow-sm)}
-      .plan .months{font-family:"Noto Serif Myanmar",serif;font-weight:800;font-size:1.05rem}
-      .plan .price{font-size:1.25rem;font-weight:800;color:var(--gold);margin:.3rem 0}
-      .plan .save{font-size:.8rem;color:var(--green);font-weight:700;min-height:1.2rem}
-      .plan .btn{width:100%;margin-top:.7rem}
       .prem-status{display:flex;align-items:center;gap:.7rem;background:var(--goldsoft);
         border:1px solid var(--goldsoft);border-radius:14px;padding:.9rem 1.1rem;margin-bottom:1.2rem}
       .prem-status .crown{font-size:1.5rem}
@@ -300,6 +301,9 @@
       .lang-seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
       .lang-seg button{border:0;background:transparent;color:var(--ink2);font:inherit;font-size:.88rem;font-weight:700;padding:.45rem .95rem;cursor:pointer}
       .lang-seg button.on{background:var(--gold);color:#FFF8E8}
+      /* Reader: စာရေးသူရဲ့ avatar + နာမည် (အခန်းခေါင်းစဉ်အောက်) */
+      .reader-author{display:flex;align-items:center;gap:.6rem;margin:0 0 1.3rem;color:var(--ink2);font-size:.92rem}
+      .reader-author .avatar-sm{width:36px;height:36px;font-size:1rem;flex:none}
       .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin:1.2rem 0}
       .stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:.9rem .5rem;text-align:center}
       .stat b{display:block;font-size:1.15rem}
@@ -417,6 +421,7 @@
       <article class="reader">
         <div class="chap-kicker" id="chapKicker"></div>
         <h1 id="chapTitle"></h1>
+        <div class="reader-author" id="readerAuthor" hidden></div>
         <div class="body" id="chapBody"></div>
         <div class="chapnav">
           <button class="btn btn-ghost" id="prevChap" data-i18n="prevChap">← အခန်း အရင်</button>
@@ -741,8 +746,10 @@
         renderAll();
       }
 
-      /* MCoin logo (M စာလုံး ဒင်္ဂါး) — wallet / plan စျေးနှုန်းတွေမှာ သုံးတယ် */
-      var MCOIN_LOGO = '<span class="mcoin-logo" aria-hidden="true">M</span>';
+      /* MCoin logo (M စာလုံး ဒင်္ဂါး) — wallet / plan စျေးနှုန်းတွေမှာ သုံးတယ်.
+         SVG text (dy=.35em) သုံးထားလို့ M က ဒင်္ဂါးအလယ်မှာ အတိအကျ ကျတယ် —
+         font metric ကြောင့် အပေါ်တက်တဲ့ ပြဿနာ မရှိတော့ဘူး */
+      var MCOIN_LOGO = '<svg class="mcoin-logo" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="mcoinGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7d774"/><stop offset="1" stop-color="#d9a521"/></linearGradient></defs><circle cx="12" cy="12" r="11" fill="url(#mcoinGrad)"/><circle cx="12" cy="12" r="10" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="1"/><text x="12" y="12" dy=".35em" text-anchor="middle" font-size="13" font-weight="800" fill="#5c4a00">M</text></svg>';
       var downloaded = {};        // storyId -> true, for this visit
       var coverCache = {};        // storyId -> data URI
       var currentStory = null, currentChap = 0, fontStep = 0;
@@ -1439,6 +1446,14 @@
         $("#readerTitle").textContent = s.title;
         $("#chapKicker").textContent = s.title + " · " + (idx + 1) + " / " + s.chapters.length;
         $("#chapTitle").textContent = c.title;
+        /* စာရေးသူရဲ့ avatar + နာမည် (အခန်းခေါင်းစဉ်အောက်) */
+        var ra = $("#readerAuthor");
+        if (ra){
+          if (s.author){
+            ra.innerHTML = '<span class="avatar-sm" aria-hidden="true">' + esc(s.author.charAt(0)) + '</span><span>' + esc(s.author) + '</span>';
+            ra.hidden = false;
+          } else { ra.hidden = true; }
+        }
         $("#chapBody").innerHTML = c.paras.map(function(p){ return "<p>" + esc(p) + "</p>"; }).join("");
         $("#prevChap").disabled = idx === 0;
         $("#prevChap").style.opacity = idx === 0 ? ".45" : "1";
