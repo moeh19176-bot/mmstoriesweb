@@ -58,7 +58,7 @@
       .topnav a:hover{background:var(--goldsoft);color:var(--ink)}
       @media (max-width:560px){ .brand .tag{display:none} .topnav a{padding:.45rem .55rem;font-size:.86rem} }
 
-      .wrap{max-width:1180px;margin:0 auto;padding:0 1rem 4rem}
+      .wrap{max-width:1180px;margin:0 auto;padding:0 1rem 6.4rem}
 
       /* ---------- hero ---------- */
       .hero{margin-top:1.4rem;border-radius:22px;overflow:hidden;position:relative;
@@ -202,10 +202,11 @@
       .endnote{text-align:center;color:var(--ink3);margin-top:2.5rem;font-size:.9rem}
 
       /* ---------- toast & footer ---------- */
-      .toast{position:fixed;left:50%;bottom:1.4rem;transform:translate(-50%,140%);z-index:60;max-width:min(92vw,480px);
+      .toast{position:fixed;left:50%;bottom:5.6rem;transform:translate(-50%,140%);z-index:60;max-width:min(92vw,480px);
         background:var(--ink);color:var(--bg);border-radius:14px;padding:.85rem 1.2rem;font-size:.95rem;font-weight:600;
-        box-shadow:var(--shadow);display:flex;gap:.6rem;align-items:center;transition:transform .3s ease}
-      .toast.show{transform:translate(-50%,0)}
+        box-shadow:var(--shadow);display:flex;gap:.6rem;align-items:center;
+        visibility:hidden;transition:transform .3s ease,visibility 0s .3s}
+      .toast.show{transform:translate(-50%,0);visibility:visible;transition:transform .3s ease,visibility 0s 0s}
       .toast .ok{color:var(--green);flex:none}
       .modal-backdrop{position:fixed;inset:0;z-index:80;background:rgba(20,14,4,.55);
         display:flex;align-items:center;justify-content:center;padding:1rem}
@@ -218,9 +219,60 @@
       .btn-danger:hover{background:var(--accent2)}
       @media (prefers-color-scheme: dark){ .toast .ok{color:#4CC07E} }
       footer{border-top:1px solid var(--line);margin-top:3.5rem}
-      .foot-in{max-width:1180px;margin:0 auto;padding:1.6rem 1rem 2.2rem;color:var(--ink3);font-size:.88rem;
+      .foot-in{max-width:1180px;margin:0 auto;padding:1.6rem 1rem 5.4rem;color:var(--ink3);font-size:.88rem;
         display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between}
       .foot-in b{color:var(--ink2)}
+      /* ---------- bottom bar ---------- */
+      .bottombar{position:fixed;left:0;right:0;bottom:0;z-index:50;
+        background:color-mix(in srgb,var(--surface) 93%,transparent);
+        backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+        border-top:1px solid var(--line);
+        padding-bottom:env(safe-area-inset-bottom)}
+      .bottombar-in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+      .bb-item{appearance:none;background:none;border:0;color:var(--ink3);
+        display:flex;flex-direction:column;align-items:center;gap:.15rem;
+        padding:.55rem .2rem .6rem;font-size:.72rem;font-weight:700;font-family:inherit;
+        min-height:3.9rem;position:relative}
+      .bb-item svg{width:22px;height:22px}
+      .bb-item.on{color:var(--gold)}
+      .bb-item .bb-badge{position:absolute;top:.25rem;right:calc(50% - 1.9rem);
+        background:var(--gold);color:#FFF8E8;font-size:.6rem;font-weight:800;
+        border-radius:999px;padding:.12rem .42rem;line-height:1.35;white-space:nowrap}
+      .bb-item .bb-dot{position:absolute;top:.5rem;right:calc(50% - 1.4rem);
+        width:.55rem;height:.55rem;border-radius:50%;background:var(--gold2)}
+
+      /* ---------- premium & profile ---------- */
+      .wallet{background:var(--surface);border:1px solid var(--line);border-radius:18px;
+        box-shadow:var(--shadow-sm);padding:1.4rem;text-align:center;margin-bottom:1.4rem}
+      .wallet .coin-big{font-family:"Noto Serif Myanmar",serif;font-size:2rem;font-weight:800;color:var(--gold)}
+      .wallet .coin-sub{color:var(--ink3);font-size:.88rem;margin-top:.1rem}
+      .plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin:1rem 0}
+      @media (max-width:560px){ .plan-grid{grid-template-columns:1fr} }
+      .plan{background:var(--surface);border:1px solid var(--line);border-radius:16px;
+        padding:1.2rem 1rem;text-align:center;box-shadow:var(--shadow-sm)}
+      .plan.hot{border-color:var(--gold2);box-shadow:0 0 0 1px var(--gold2),var(--shadow-sm)}
+      .plan .months{font-family:"Noto Serif Myanmar",serif;font-weight:800;font-size:1.05rem}
+      .plan .price{font-size:1.25rem;font-weight:800;color:var(--gold);margin:.3rem 0}
+      .plan .save{font-size:.8rem;color:var(--green);font-weight:700;min-height:1.2rem}
+      .plan .btn{width:100%;margin-top:.7rem}
+      .prem-status{display:flex;align-items:center;gap:.7rem;background:var(--goldsoft);
+        border:1px solid var(--goldsoft);border-radius:14px;padding:.9rem 1.1rem;margin-bottom:1.2rem}
+      .prem-status .crown{font-size:1.5rem}
+      .benefits{list-style:none;margin:0 0 1.2rem;padding:0;color:var(--ink2);line-height:2.1}
+      .benefits li::before{content:"✓ ";color:var(--gold);font-weight:800}
+      .avatar{width:84px;height:84px;border-radius:50%;background:var(--goldsoft);color:var(--gold);
+        display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto .8rem;
+        border:1px solid var(--goldsoft)}
+      .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin:1.2rem 0}
+      .stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:.9rem .5rem;text-align:center}
+      .stat b{display:block;font-size:1.15rem}
+      .stat span{font-size:.78rem;color:var(--ink3)}
+      .prem-lock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+        gap:.3rem;background:rgba(20,14,4,.55);color:#FFF7EA;font-weight:700;font-size:.85rem;text-align:center;padding:.5rem}
+      .prem-lock .lk{font-size:1.4rem}
+      .prem-tag{position:absolute;top:.5rem;right:.5rem;background:var(--gold);color:#FFF8E8;font-size:.72rem;
+        font-weight:800;border-radius:999px;padding:.28rem .6rem;display:inline-flex;align-items:center;gap:.3rem;
+        box-shadow:0 4px 10px rgba(0,0,0,.3)}
       [hidden]{display:none !important}
     </style>
   </head>
@@ -265,6 +317,51 @@
       </section>
     </main>
 
+    <!-- ============ DOWNLOAD VIEW ============ -->
+    <main id="downloadView" class="wrap" hidden>
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>Download လုပ်ထားသော ဝတ္ထုများ</h2>
+            <p>Offline ဖတ်လို့ရပြီ — အင်တာနက် မလိုပါ</p>
+          </div>
+        </div>
+        <div class="grid" id="downloadGrid"></div>
+        <div class="empty" id="downloadEmpty" hidden>
+          <span class="empty-ic"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg></span>
+          <h3 class="serif">Download လုပ်ထားတာ မရှိသေးပါ</h3>
+          <p>Library ကနေ ဝတ္ထုတစ်ခုကို Download လုပ်လိုက်ရင် ဒီမှာ ပေါ်လာပါမယ်။</p>
+          <p style="margin-top:1rem"><button type="button" class="btn btn-gold" data-tab="library">စာကြည့်တိုက်သို့ သွားမယ်</button></p>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ PREMIUM VIEW ============ -->
+    <main id="premiumView" class="wrap" hidden>
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>👑 Premium</h2>
+            <p>MCoin နဲ့ Premium ဝယ်ပြီး Premium ဝတ္ထုတွေ ဖတ်ပါ</p>
+          </div>
+        </div>
+        <div id="premiumBody"></div>
+      </section>
+    </main>
+
+    <!-- ============ PROFILE VIEW ============ -->
+    <main id="profileView" class="wrap" hidden>
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>Profile</h2>
+            <p>ကိုယ့်ရဲ့ MCoin နဲ့ Premium အခြေအနေ</p>
+          </div>
+        </div>
+        <div id="profileBody"></div>
+      </section>
+    </main>
+
     <!-- ============ STORY VIEW ============ -->
     <main id="storyView" class="wrap" hidden></main>
 
@@ -299,6 +396,27 @@
         <span>mmstoriesweb.from-mm.dev</span>
       </div>
     </footer>
+
+    <nav class="bottombar" id="bottomBar" aria-label="အောက်ဘား">
+      <div class="bottombar-in">
+        <button type="button" class="bb-item on" data-tab="library" aria-label="Library">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+          <span>Library</span>
+        </button>
+        <button type="button" class="bb-item" data-tab="download" aria-label="Download">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>
+          <span>Download</span>
+        </button>
+        <button type="button" class="bb-item" data-tab="premium" aria-label="Premium">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.2 3.5L12 5l4.8 6.5L21 8l-1.6 9.5H4.6L3 8z"/></svg>
+          <span>Premium</span><span class="bb-dot" id="premDot" hidden></span>
+        </button>
+        <button type="button" class="bb-item" data-tab="profile" aria-label="Profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>
+          <span>Profile</span><span class="bb-badge" id="coinBadge" hidden></span>
+        </button>
+      </div>
+    </nav>
 
     <div class="modal-backdrop" id="confirmDel" hidden>
       <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirmDelTitle">
@@ -374,6 +492,68 @@
         persistOffline();
         renderAll();
         toast("“" + s.title + "” ကို Offline ကနေ ဖျက်လိုက်ပါပြီ");
+      }
+
+      /* ================= MCoin + Premium (localStorage) =================
+         MCoin: Check In (နေ့တိုင်း 1 ခါ) ကနေ 10 MCoin ရတယ်။
+         Premium: 1 လ 1000 / 2 လ 1800 / 3 လ 2800 MCoin နဲ့ ဝယ်လို့ရတယ်။
+         သက်တမ်း (premium_until) ကို localStorage ထဲ သိမ်းတယ် — ဖုန်းတစ်လုံးချင်းစီ
+         အတွက်သာ သက်ရောက်တယ် (အကောင့် မရှိသေးလို့)။ */
+      var MCOIN_KEY = "mmstories_mcoin_v1";
+      var CHECKIN_KEY = "mmstories_checkin_v1";
+      var PREMIUM_KEY = "mmstories_premium_until_v1";
+      var PLANS = [
+        { months: 1, price: 1000 },
+        { months: 2, price: 1800 },
+        { months: 3, price: 2800 }
+      ];
+      function loadNum(key){
+        try { var v = parseInt(localStorage.getItem(key) || "0", 10); return isNaN(v) ? 0 : v; }
+        catch (e) { return 0; }
+      }
+      function mcoin(){ return loadNum(MCOIN_KEY); }
+      function setMcoin(n){
+        try { localStorage.setItem(MCOIN_KEY, String(Math.max(0, Math.round(n)))); } catch (e) {}
+        updateCoinBadge();
+      }
+      function todayStr(){
+        var d = new Date();
+        return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+      }
+      function premiumUntilMs(){ return loadNum(PREMIUM_KEY); }
+      function isPremium(){ return premiumUntilMs() > Date.now(); }
+      function fmtDate(ms){
+        var d = new Date(ms);
+        return d.getDate() + "/" + (d.getMonth() + 1) + "/" + d.getFullYear();
+      }
+      function doCheckIn(){
+        var done = false;
+        try { done = localStorage.getItem(CHECKIN_KEY) === todayStr(); } catch (e) {}
+        if (done){ toast("ဒီနေ့ Check In လုပ်ပြီးပါပြီ — မနက်ဖြန် ပြန်လာပါ 🙏"); return; }
+        try { localStorage.setItem(CHECKIN_KEY, todayStr()); } catch (e) {}
+        setMcoin(mcoin() + 10);
+        toast("Check In အောင်မြင်ပါပြီ — +10 MCoin ရပြီ 🎉");
+        renderPremium(); renderProfile();
+      }
+      function buyPremium(i){
+        var p = PLANS[i]; if (!p) return;
+        if (mcoin() < p.price){
+          toast("MCoin မလုံလောက်ပါ — Check In လုပ်ပြီး စုပါ 🙏 (လိုအပ်တာ " + p.price + " MCoin)");
+          return;
+        }
+        setMcoin(mcoin() - p.price);
+        var base = Math.max(Date.now(), premiumUntilMs());
+        var until = base + p.months * 30 * 24 * 3600 * 1000;
+        try { localStorage.setItem(PREMIUM_KEY, String(until)); } catch (e) {}
+        toast("👑 Premium ရပြီ! " + fmtDate(until) + " အထိ သုံးလို့ရပါတယ်");
+        renderPremium(); renderProfile(); updateCoinBadge(); renderAll();
+      }
+      function updateCoinBadge(){
+        var b = $("#coinBadge"); if (!b) return;
+        var n = mcoin();
+        b.hidden = n <= 0;
+        b.textContent = "🪙 " + n;
+        var d = $("#premDot"); if (d) d.hidden = !isPremium();
       }
 
       var ICON_DL = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>';
@@ -472,6 +652,13 @@
       }
 
       function downloadStory(story, btn){
+        /* Premium ဝတ္ထုကို Premium မဝယ်ရသေးသူ Download လုပ်လို့ မရဘူး —
+           .html ဖိုင်ထဲမှာ စာသား အကုန် ပါလို့ lock ကို ကျော်သွားမှာမို့ */
+        if (story.premium && !isPremium()){
+          toast("ဒီဝတ္ထုက Premium ဖြစ်ပါတယ် 👑 — Premium ဝယ်ပြီးမှ Download လုပ်လို့ရပါတယ်");
+          goTab("premium");
+          return;
+        }
         /* Offline library ထဲ အရင် သိမ်းပြီး UI ကို ချက်ချင်း update လုပ်တယ် —
            cover ပုံ fetch ကို မစောင့်တဲ့အတွက် network နှေးနေရင်တောင်
            ခလုတ်က "Downloaded" ချက်ချင်း ဖြစ်ပြီး Offline section ချက်ချင်း ပေါ်တယ်။
@@ -519,6 +706,7 @@
           genre: raw.genre || "အခြား",
           cover: fixCover(raw.cover || ""),
           desc: raw.desc || "",
+          premium: raw.premium === true || raw.premium === "true" || raw.premium === 1,
           chapters: chapters
         };
       }
@@ -582,14 +770,21 @@
       }
 
       function cardHTML(s){
-        var flag = downloaded[s.id] ? '<span class="saved-flag">' + ICON_CHECK + ' Offline ရပြီ</span>' : '';
-        var btns = downloaded[s.id]
+        /* Premium ဝတ္ထု: Premium မဝယ်ရသေးသူ မြင်ရင် lock ပြတယ် —
+           ဖတ်တာ + Download နှစ်ခုလုံး Premium tab ကို ပို့တယ် */
+        var locked = s.premium && !isPremium();
+        var flag = locked ? '<span class="prem-tag">👑 Premium</span>'
+          : (downloaded[s.id] ? '<span class="saved-flag">' + ICON_CHECK + ' Offline ရပြီ</span>' : '');
+        var lockOver = locked ? '<span class="prem-lock"><span class="lk">🔒</span>Premium ဝတ္ထု</span>' : '';
+        var btns = locked
+          ? '<button type="button" class="dl-mini" data-tab="premium">👑 Premium ဝယ်ပြီး ဖတ်ပါ</button>'
+          : (downloaded[s.id]
           ? '<div class="card-btns"><button type="button" class="dl-mini done" data-dl="' + s.id + '">' + dlLabel(s) + '</button>' +
             '<button type="button" class="del-mini" data-del="' + esc(s.id) + '" aria-label="' + esc(s.title) + ' ကို Offline ကနေ ဖျက်ရန်">✕ ဖျက်မယ်</button></div>'
-          : '<button type="button" class="dl-mini" data-dl="' + s.id + '">' + dlLabel(s) + '</button>';
+          : '<button type="button" class="dl-mini" data-dl="' + s.id + '">' + dlLabel(s) + '</button>');
         return '<article class="card">' +
           '<a href="#" data-open="' + esc(s.id) + '" aria-label="' + esc(s.title) + ' ဖွင့်ရန်"><span class="coverbox" style="background:' + gradFor(s) + '">' +
-          coverInner(s, s.title + " မျက်နှာဖုံး", true) + flag + '</span>' +
+          coverInner(s, s.title + " မျက်နှာဖုံး", true) + flag + lockOver + '</span>' +
           '<h3>' + esc(s.title) + '</h3></a>' +
           '<div class="cmeta">' + metaLine(s) + '</div>' +
           btns +
@@ -664,6 +859,11 @@
           .sort(function(a, b){ return (b.savedAt || 0) - (a.savedAt || 0); });
         $("#savedSection").hidden = list.length === 0;
         $("#savedGrid").innerHTML = list.map(savedCardHTML).join("");
+        /* Download tab (အောက်ဘား) မှာလည်း အတူတူ စာရင်းပဲ ပြတယ် */
+        var dg = $("#downloadGrid");
+        if (dg) dg.innerHTML = list.map(savedCardHTML).join("");
+        var de = $("#downloadEmpty");
+        if (de) de.hidden = list.length > 0;
         var sub = $("#savedSub");
         if (sub) sub.textContent = list.length
           ? "ဝတ္ထု " + list.length + " ပုဒ် သိမ်းထားပြီး — နှိပ်လိုက်တာနဲ့ တန်း ဖတ်နိုင်ပါတယ်၊ အင်တာနက် မလိုပါ"
@@ -672,20 +872,105 @@
         nav.textContent = list.length ? "Offline ရပြီး (" + list.length + ")" : "Offline ရပြီး";
       }
 
-      function renderAll(){ renderHero(); renderGrid(); renderSaved(); }
+      function renderAll(){ renderHero(); renderGrid(); renderSaved(); renderPremium(); renderProfile(); updateCoinBadge(); }
+
+      /* ================= premium & profile views ================= */
+      function renderPremium(){
+        var body = $("#premiumBody"); if (!body) return;
+        var bal = mcoin();
+        var prem = isPremium();
+        var status = prem
+          ? '<div class="prem-status"><span class="crown">👑</span><div><b>Premium အဖွဲ့ဝင်ဖြစ်နေပါပြီ</b><br /><span style="color:var(--ink2);font-size:.88rem">' + fmtDate(premiumUntilMs()) + ' အထိ သုံးလို့ရပါတယ်</span></div></div>'
+          : '<div class="prem-status"><span class="crown">👑</span><div><b>Premium မရှိသေးပါ</b><br /><span style="color:var(--ink2);font-size:.88rem">MCoin နဲ့ ဝယ်ပြီး Premium ဝတ္ထုတွေ ဖတ်လို့ရပါတယ်</span></div></div>';
+        var plans = PLANS.map(function(p, i){
+          var save = p.months === 1 ? "" : "200 MCoin သက်သာတယ်";
+          return '<div class="plan' + (p.months === 2 ? ' hot' : '') + '">' +
+            '<div class="months">' + p.months + ' လ</div>' +
+            '<div class="price">🪙 ' + p.price + ' MCoin</div>' +
+            '<div class="save">' + save + '</div>' +
+            '<button type="button" class="btn ' + (p.months === 2 ? 'btn-gold' : 'btn-primary') + '" data-plan="' + i + '">' + (prem ? 'သက်တမ်း တိုးမယ်' : 'ဝယ်မယ်') + '</button></div>';
+        }).join("");
+        body.innerHTML = status +
+          '<div class="wallet"><div class="coin-big">🪙 ' + bal + ' MCoin</div><div class="coin-sub">လက်ရှိ လက်ကျန်</div>' +
+          '<div style="margin-top:1rem"><button type="button" class="btn btn-gold" data-checkin>📅 Check In (+10 MCoin)</button></div>' +
+          '<p style="color:var(--ink3);font-size:.85rem;margin:.7rem 0 0">နေ့တိုင်း Check In လုပ်ရင် 10 MCoin ရပါတယ်</p></div>' +
+          '<h3 class="serif" style="font-size:1.05rem;margin:0 0 .2rem">Premium ရွေးပါ</h3>' +
+          '<div class="plan-grid">' + plans + '</div>' +
+          '<h3 class="serif" style="font-size:1.05rem;margin:0 0 .4rem">Premium ရရင် ဘာရမလဲ?</h3>' +
+          '<ul class="benefits"><li>Premium ဝတ္ထုတွေ အကုန် ဖတ်လို့ရမယ်</li><li>👑 Premium အမှတ်အသား Profile မှာ ပေါ်မယ်</li></ul>';
+      }
+
+      function renderProfile(){
+        var body = $("#profileBody"); if (!body) return;
+        var bal = mcoin();
+        var prem = isPremium();
+        var checkedToday = false;
+        try { checkedToday = localStorage.getItem(CHECKIN_KEY) === todayStr(); } catch (e) {}
+        var dlCount = Object.keys(offlineMap).length;
+        body.innerHTML =
+          '<div style="text-align:center;margin-bottom:1.2rem"><div class="avatar">👤</div>' +
+          '<h3 class="serif" style="margin:0;font-size:1.15rem">စာဖတ်သူ' + (prem ? ' 👑' : '') + '</h3>' +
+          '<p style="color:var(--ink3);margin:.2rem 0 0;font-size:.9rem">' + (prem ? 'Premium အဖွဲ့ဝင်' : 'အခမဲ့ အဖွဲ့ဝင်') + '</p></div>' +
+          '<div class="wallet"><div class="coin-big">🪙 ' + bal + ' MCoin</div><div class="coin-sub">လက်ရှိ လက်ကျန်</div>' +
+          '<div style="margin-top:1rem"><button type="button" class="btn ' + (checkedToday ? 'btn-ghost' : 'btn-gold') + '" data-checkin' + (checkedToday ? ' disabled' : '') + '>' + (checkedToday ? '✓ ဒီနေ့ Check In လုပ်ပြီးပါပြီ' : '📅 Check In (+10 MCoin)') + '</button></div></div>' +
+          '<div class="prem-status"><span class="crown">👑</span><div><b>' + (prem ? 'Premium — ' + fmtDate(premiumUntilMs()) + ' အထိ' : 'Premium မရှိသေးပါ') + '</b><br /><span style="color:var(--ink2);font-size:.88rem">' + (prem ? 'သက်တမ်းကုန်ခါနီးရင် Premium tab ကနေ တိုးလို့ရပါတယ်' : 'Premium tab ကနေ MCoin နဲ့ ဝယ်လို့ရပါတယ်') + '</span></div></div>' +
+          '<div class="stat-grid">' +
+            '<div class="stat"><b>' + STORIES.length + '</b><span>ဝတ္ထု စုစုပေါင်း</span></div>' +
+            '<div class="stat"><b>' + dlCount + '</b><span>Download လုပ်ထားတာ</span></div>' +
+            '<div class="stat"><b>' + bal + '</b><span>MCoin</span></div>' +
+          '</div>';
+      }
 
       /* ================= views ================= */
+      function goTab(tab){
+        if (tab === "library"){
+          showView("home");
+          setTimeout(function(){ var el = $("#library"); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 60);
+          return;
+        }
+        if (tab === "download"){ renderSaved(); showView("download"); return; }
+        if (tab === "premium"){ renderPremium(); showView("premium"); return; }
+        if (tab === "profile"){ renderProfile(); showView("profile"); return; }
+      }
       function showView(name){
         $("#homeView").hidden = name !== "home";
+        $("#downloadView").hidden = name !== "download";
+        $("#premiumView").hidden = name !== "premium";
+        $("#profileView").hidden = name !== "profile";
         $("#storyView").hidden = name !== "story";
         $("#readerView").hidden = name !== "reader";
         $("#siteFooter").hidden = name === "reader";
+        var bar = $("#bottomBar"); if (bar) bar.hidden = name === "reader";
+        var tab = name === "home" ? "library" : name;
+        document.querySelectorAll(".bb-item").forEach(function(b){
+          b.classList.toggle("on", b.getAttribute("data-tab") === tab);
+        });
         window.scrollTo(0, 0);
       }
 
       function openStory(id){
         var s = byId(id); if (!s) return;
         currentStory = s;
+        /* Premium ဝတ္ထု: Premium မဝယ်ရသေးသူ အခန်းစာရင်း မမြင်ရဘူး —
+           lock စာမျက်နှာပဲ ပြပြီး Premium tab ကို ပို့တယ် */
+        if (s.premium && !isPremium()){
+          $("#storyView").innerHTML =
+            '<a class="backlink" href="#" id="storyBack">← စာကြည့်တိုက်သို့</a>' +
+            '<div class="story-head">' +
+              '<div class="big-cover" style="background:' + gradFor(s) + '">' + coverInner(s, s.title + " မျက်နှာဖုံး", false) + '<span class="prem-lock"><span class="lk">🔒</span>Premium ဝတ္ထု</span></div>' +
+              '<div>' +
+                '<span class="pill genre">👑 Premium · ' + esc(s.genre) + '</span>' +
+                '<h1>' + esc(s.title) + '</h1>' +
+                '<p class="byline" style="color:var(--ink2)">' + bylineOf(s) + '</p>' +
+                '<div class="meta-row">' + metaLine(s) + '</div>' +
+                '<p class="desc">' + esc(s.desc) + '</p>' +
+                '<div class="prem-status"><span class="crown">👑</span><div><b>ဒီဝတ္ထုက Premium ဖြစ်ပါတယ်</b><br /><span style="color:var(--ink2);font-size:.88rem">Premium ဝယ်ပြီးမှ ဖတ်လို့ရပါမယ် — MCoin ' + mcoin() + ' ရှိနေပါတယ်</span></div></div>' +
+                '<div class="actions"><button type="button" class="btn btn-gold" data-tab="premium">👑 Premium ဝယ်မယ်</button></div>' +
+              '</div>' +
+            '</div>';
+          showView("story");
+          return;
+        }
         var badge = downloaded[s.id] ? '<span class="offline-badge">' + ICON_CHECK + ' Offline ဖတ်လို့ရပြီ — ဒီ ဝတ္ထုကို Download လုပ်ထားပြီး ဖြစ်ပါတယ်</span>' : '';
         var chaps = s.chapters.map(function(c, i){
           return '<a href="#" data-chap="' + i + '"><span class="no">' + (i + 1) + '</span><span class="ct">' + esc(c.title) + '</span><span class="cgo">ဖတ်ရန် →</span></a>';
@@ -757,6 +1042,12 @@
 
       /* ================= events (delegated) ================= */
       document.addEventListener("click", function(e){
+        var tb = e.target.closest("[data-tab]");
+        if (tb){ e.preventDefault(); goTab(tb.getAttribute("data-tab")); return; }
+        var pl = e.target.closest("[data-plan]");
+        if (pl){ e.preventDefault(); buyPremium(parseInt(pl.getAttribute("data-plan"), 10)); return; }
+        var ci = e.target.closest("[data-checkin]");
+        if (ci){ e.preventDefault(); doCheckIn(); return; }
         var del = e.target.closest("[data-del]");
         if (del){ e.preventDefault(); askRemoveOffline(del.getAttribute("data-del")); return; }
         var rd = e.target.closest("[data-read]");
@@ -765,7 +1056,13 @@
         if (dl){ e.preventDefault(); var dlId = dl.getAttribute("data-dl");
           /* Download ပြီးသားဆို .html ဖိုင် ထပ်မဆွဲဘူး — သိမ်းထားတဲ့ offline data ကနေ reader ကို တန်း ဖွင့်တယ် */
           if (offlineMap[dlId]){ openSavedReader(dlId); return; }
-          var st = byId(dlId); if (st) downloadStory(st, dl); return; }
+          var st = byId(dlId);
+          if (st && st.premium && !isPremium()){
+            toast("ဒီဝတ္ထုက Premium ဖြစ်ပါတယ် 👑 — Premium ဝယ်ပြီးမှ Download လုပ်လို့ရပါတယ်");
+            goTab("premium");
+            return;
+          }
+          if (st) downloadStory(st, dl); return; }
         var op = e.target.closest("[data-open]");
         if (op){ e.preventDefault(); openStory(op.getAttribute("data-open")); return; }
         var ch = e.target.closest("[data-chap]");
@@ -823,6 +1120,7 @@
       showLoading();
       showView("home");
       renderSaved();   /* Offline section ကို API မစောင့်ဘဲ local data ကနေ ချက်ချင်း ပြတယ် */
+      renderPremium(); renderProfile(); updateCoinBadge();
       loadStories();
 </script>
 </body>
