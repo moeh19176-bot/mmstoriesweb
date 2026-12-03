@@ -616,9 +616,6 @@
           endThanks: "ဖတ်ပေးတာ ကျေးဇူးတင်ပါတယ်။",
           authorBy: "ရေးသူ — {author}",
           loading: "ဝတ္ထုများ ဆွဲနေသည်…",
-          fileNote: "ဤဖိုင်ကို MM Stories မှ Download လုပ်ထားခြင်း ဖြစ်ပြီး အင်တာနက် မလိုဘဲ offline ဖတ်နိုင်ပါသည်။",
-          tocTitle: "အခန်းများ",
-          fileEnd: "— ပြီးပါပြီ · MM Stories (mmstoriesweb.from-mm.dev) —",
           langTitle: "🌐 ဘာသာစကား"
         },
         en: {
@@ -741,9 +738,6 @@
           endThanks: "Thank you for reading.",
           authorBy: "By {author}",
           loading: "Loading novels…",
-          fileNote: "Downloaded from MM Stories — read offline, no internet needed.",
-          tocTitle: "Chapters",
-          fileEnd: "— The end · MM Stories (mmstoriesweb.from-mm.dev) —",
           langTitle: "🌐 Language"
         }
       };
@@ -771,7 +765,6 @@
          font metric ကြောင့် အပေါ်တက်တဲ့ ပြဿနာ မရှိတော့ဘူး */
       var MCOIN_LOGO = '<svg class="mcoin-logo" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="mcoinGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7d774"/><stop offset="1" stop-color="#d9a521"/></linearGradient></defs><circle cx="12" cy="12" r="11" fill="url(#mcoinGrad)"/><circle cx="12" cy="12" r="10" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="1"/><text x="12" y="12" dy=".35em" text-anchor="middle" font-size="13" font-weight="800" fill="#5c4a00">M</text></svg>';
       var downloaded = {};        // storyId -> true, for this visit
-      var coverCache = {};        // storyId -> data URI
       var currentStory = null, currentChap = 0, fontStep = 0;
 
       /* ================= offline library (localStorage) =================
@@ -1006,75 +999,17 @@
         if (t && t.tagName === "IMG" && t.hasAttribute("data-cimg")) t.remove();
       }, true);
 
-      /* ================= offline download ================= */
-      function coverDataURI(story){
-        if (!story.cover) return Promise.resolve("");
-        if (coverCache[story.id]) return Promise.resolve(coverCache[story.id]);
-        /* cover fetch ကြာနေရင် 10 စက္ကန့်မှာ ဖြတ်တယ် — ဖိုင် download ကို မပိတ်စေရ */
-        var ctrl = ("AbortController" in window) ? new AbortController() : null;
-        var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 10000) : null;
-        function done(uri){ if (timer) clearTimeout(timer); return uri; }
-        return fetch(fixCover(story.cover), ctrl ? { signal: ctrl.signal } : undefined).then(function(r){
-          if(!r.ok) throw new Error("cover fetch failed");
-          return r.blob();
-        }).then(function(blob){
-          return new Promise(function(res, rej){
-            var fr = new FileReader();
-            fr.onload = function(){ coverCache[story.id] = fr.result; res(fr.result); };
-            fr.onerror = rej;
-            fr.readAsDataURL(blob);
-          });
-        }).then(done).catch(function(){ return done(""); });
-      }
-
-      function offlineHTML(story, coverURI){
-        var toc = story.chapters.map(function(c, i){
-          return '<li><a href="#ch' + (i+1) + '">' + esc(c.title) + '</a></li>';
-        }).join("");
-        var body = story.chapters.map(function(c, i){
-          var ps = c.paras.map(function(p){ return "<p>" + esc(p) + "</p>"; }).join("\n");
-          return '<section class="chapter" id="ch' + (i+1) + '"><h2>' + esc(c.title) + '</h2>' + ps + '</section>';
-        }).join("\n");
-        var css = [
-          ":root{color-scheme:light dark;--bg:#FBF8F2;--ink:#231C12;--ink2:#5D5342;--gold:#A5760F;--accent:#8E2A1E;--line:rgba(74,56,20,.16)}",
-          "@media (prefers-color-scheme:dark){:root{--bg:#14110B;--ink:#F3EBD8;--ink2:#CDBFA4;--gold:#D9A441;--accent:#D8553C;--line:rgba(243,220,170,.18)}}",
-          "*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Serif Myanmar',Georgia,serif;line-height:2.1}",
-          ".wrap{max-width:720px;margin:0 auto;padding:2rem 1.25rem 4rem}",
-          ".cover{width:min(240px,70vw);aspect-ratio:2/3;object-fit:cover;border-radius:12px;display:block;margin:0 auto;box-shadow:0 14px 34px rgba(0,0,0,.25)}",
-          "h1{text-align:center;font-size:1.4rem;line-height:1.5;margin:1.4rem 0 .3rem}",
-          ".meta{text-align:center;color:var(--ink2);font-family:system-ui,sans-serif;font-size:.86rem;margin:0 0 1rem}",
-          ".desc{color:var(--ink2);font-size:.92rem}",
-          ".note{text-align:center;font-family:system-ui,sans-serif;font-size:.85rem;color:var(--gold);border:1px solid var(--line);border-radius:10px;padding:.55rem .8rem;margin:1.2rem 0}",
-          "nav.toc{border:1px solid var(--line);border-radius:12px;padding:1rem 1.4rem;margin:1.6rem 0;font-family:system-ui,sans-serif}",
-          "nav.toc h3{margin:.1rem 0 .6rem;font-size:1rem}nav.toc ol{margin:0;padding-left:1.3rem}nav.toc a{color:var(--accent);text-decoration:none;line-height:2}",
-          ".chapter{margin-top:3rem}.chapter h2{font-size:1.12rem;line-height:1.6;border-bottom:2px solid var(--gold);padding-bottom:.5rem;margin-bottom:1.4rem}",
-          ".chapter p{font-size:.92rem;margin:0 0 1.4em}.end{text-align:center;color:var(--ink2);margin-top:3rem;font-family:system-ui,sans-serif;font-size:.85rem}"
-        ].join("\n");
-        return "<!doctype html>\n<html lang=\"my\">\n<head>\n<meta charset=\"utf-8\" />\n" +
-          "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n" +
-          "<title>" + esc(story.title) + " — MM Stories</title>\n<style>\n" + css + "\n</style>\n</head>\n<body>\n" +
-          "<main class=\"wrap\">\n" +
-          (coverURI ? "<img class=\"cover\" src=\"" + coverURI + "\" alt=\"" + esc(t("coverAlt", {title: story.title})) + "\" />\n" : "") +
-          "<h1>" + esc(story.title) + "</h1>\n" +
-          "<p class=\"meta\">" + esc(story.author) + " · " + esc(story.genre) + " · " + esc(t("chapters", {n: story.chapters.length})) + "</p>\n" +
-          "<p class=\"desc\">" + esc(story.desc) + "</p>\n" +
-          "<p class=\"note\">" + esc(t("fileNote")) + "</p>\n" +
-          "<nav class=\"toc\"><h3>" + esc(t("tocTitle")) + "</h3><ol>" + toc + "</ol></nav>\n" +
-          body + "\n<p class=\"end\">" + esc(t("fileEnd")) + "</p>\n</main>\n</body>\n</html>";
-      }
-
       function downloadStory(story, btn){
         /* Lite အဖွဲ့ဝင်က Free တအုပ်ပဲ Download လုပ်လို့ရတယ် —
-           .html ဖိုင်ထဲမှာ စာသား အကုန် ပါလို့ lock ကို ကျော်သွားမှာမို့ */
+           Offline library ထဲမှာ စာသား အကုန် ပါလို့ lock ကို ကျော်သွားမှာမို့ */
         if (!canRead(story)){
           toast(t("liteDlBlocked"));
           goTab("premium");
           return;
         }
-        /* Offline library ထဲ အရင် သိမ်းပြီး UI ကို ချက်ချင်း update လုပ်တယ် —
-           cover ပုံ fetch ကို မစောင့်တဲ့အတွက် network နှေးနေရင်တောင်
-           ခလုတ်က "Downloaded" ချက်ချင်း ဖြစ်ပြီး Offline section ချက်ချင်း ပေါ်တယ်။
-           .html ဖိုင်ကတော့ cover ရတာနဲ့ နောက်ကွယ်မှာ ဆွဲပေးတယ် (ပထမအကြိမ် နှိပ်တုန်းပဲ)။ */
+        /* Wattpad လို app ထဲမှာပဲ offline သိမ်းတယ် — ဖုန်းထဲကို .html ဖိုင်
+           သွားမဆွဲတော့ဘူး (File Manager ထဲ ဝင်မလာတော့ဘူး)။ Download tab ထဲကနေ
+           အင်တာနက် မလိုဘဲ ပြန်ဖတ်လို့ရတယ်။ */
         var savedOk = saveOffline(story);
         var claimed = claimFreeBook(story);
         renderAll();
@@ -1084,18 +1019,6 @@
           : (savedOk
             ? t("dlDone", {title: story.title})
             : t("dlNoSpace")));
-        coverDataURI(story).then(function(uri){
-          var html = offlineHTML(story, uri);
-          var blob = new Blob([html], { type: "text/html;charset=utf-8" });
-          var url = URL.createObjectURL(blob);
-          var a = document.createElement("a");
-          a.href = url;
-          a.download = "MM-Stories-" + story.id + ".html";
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
-        }).catch(function(){ /* ဖိုင် မဆွဲရလည်း Offline library ထဲ သိမ်းပြီးသား ဖြစ်တယ် */ });
       }
 
       /* ================= stories data =================
