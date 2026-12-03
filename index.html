@@ -292,6 +292,9 @@
       .prow-redeem input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:.55rem .8rem;font-size:1rem;font-family:inherit;min-height:2.8rem}
       .prow-redeem .btn{flex:none}
       .prow-hint{font-size:.78rem;color:var(--ink3);margin-top:.45rem;line-height:1.45}
+      .prow-backup-code{display:flex;gap:.5rem;align-items:center;margin-top:.55rem}
+      .prow-backup-code b{flex:1;min-width:0;text-align:center;font-size:1.3rem;letter-spacing:.22em;border:1px dashed var(--gold);border-radius:12px;padding:.5rem .4rem}
+      .prow-backup-code .btn{flex:none}
       .prow-status{display:flex;align-items:center;gap:.6rem;font-size:.9rem;line-height:1.45}
       .prow-status .crown{font-size:1.25rem;flex:none}
       .prow-stats{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
@@ -594,6 +597,20 @@
           redeemDesc: "Code တစ်ခုကို ဖုန်းတစ်လုံးမှာ တစ်ခါပဲ သုံးလို့ရပါတယ်",
           redeemPh: "Code ရိုက်ထည့်ပါ…",
           redeemBtn: "ဖြည့်မယ်",
+          backupTitle: "💾 Backup — ဖုန်းပြောင်းရင် ပြန်ယူမယ်",
+          backupDesc: "Code သိမ်းထားရင် ဖုန်းအသစ်မှာ MCoin, Premium, Free စာအုပ် ပြန်ရပါတယ်",
+          backupBtn: "Backup လုပ်မယ်",
+          backupCopy: "ကူးယူမယ်",
+          backupWait: "Backup လုပ်နေပါတယ်…",
+          backupOk: "✅ Backup ရပြီ! Code ကို သေချာ သိမ်းထားပါ",
+          backupCopied: "Code ကူးပြီးပြီ ✅",
+          backupFail: "Backup မရသေးဘူး — အင်တာနက်စစ်ပြီး ပြန်နှိပ်ကြည့်ပါ",
+          restorePh: "Backup code ရိုက်ထည့်ပါ…",
+          restoreBtn: "ပြန်ယူမယ်",
+          restoreWait: "ပြန်ယူနေပါတယ်…",
+          restoreOk: "✅ Backup ပြန်ရပြီ!",
+          restoreBad: "Code မှားနေတယ် 😅 — ပြန်စစ်ကြည့်ပါ",
+          restoreFail: "ပြန်ယူလို့မရသေးဘူး — အင်တာနက်စစ်ပြီး ပြန်နှိပ်ကြည့်ပါ",
           premStatusActive: "Premium — {until} အထိ",
           premStatusNone: "Premium မရှိသေးပါ",
           premStatusActiveSub: "သက်တမ်းကုန်ခါနီးရင် Premium tab ကနေ တိုးလို့ရပါတယ်",
@@ -716,6 +733,20 @@
           redeemDesc: "Each code works once per phone",
           redeemPh: "Enter code…",
           redeemBtn: "Top up",
+          backupTitle: "💾 Backup — restore on a new phone",
+          backupDesc: "Keep the code safe — on a new phone it restores your MCoin, Premium and free book",
+          backupBtn: "Back up now",
+          backupCopy: "Copy",
+          backupWait: "Backing up…",
+          backupOk: "✅ Backed up! Keep the code safe",
+          backupCopied: "Code copied ✅",
+          backupFail: "Backup failed — check your connection and try again",
+          restorePh: "Enter backup code…",
+          restoreBtn: "Restore",
+          restoreWait: "Restoring…",
+          restoreOk: "✅ Backup restored!",
+          restoreBad: "Wrong code 😅 — please check again",
+          restoreFail: "Restore failed — check your connection and try again",
           premStatusActive: "Premium — until {until}",
           premStatusNone: "No Premium yet",
           premStatusActiveSub: "Extend it from the Premium tab before it expires",
@@ -959,6 +990,98 @@
         setMcoin(mcoin() + amount);
         toast(t("codeOk", {amount: amount}));
         renderPremium(); renderProfile();
+      }
+
+      /* ================= Backup Code =================
+         ဖုန်းပြောင်းရင် MCoin / Premium / Free စာအုပ် / သုံးပြီးသား code တွေ
+         ပြန်ရအောင် server (Apps Script Backups tab) မှာ သိမ်းတယ်။
+         Code က ၆ လုံးတို — ဖုန်းအသစ်မှာ code ရိုက်ပြီး ပြန်ယူတယ်။
+         BACKUP_KEY က backup လုပ်တာပဲ ခွင့်ပြုတဲ့ key (site code ထဲမှာ ပါတယ် —
+         editor ရဲ့ EDIT_KEY မဟုတ်ဘူး၊ အဲဒါ server ထဲမှာပဲ ရှိတယ်)။
+         Download လုပ်ထားတဲ့ စာအုပ်တွေကိုတော့ မသိမ်းဘူး (အရမ်းကြီးလို့) —
+         ဖုန်းအသစ်မှာ ပြန် Download လုပ်လို့ရပါတယ်။ */
+      var BACKUP_KEY = "B01CCDECB9D5B25D9D4F913910FF5E3027C01B77819687EB";
+      var BACKUP_CODE_KEY = "mmstories_backup_code_v1";
+      var BACKUP_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+      function genBackupCode(){
+        var s = "";
+        for (var i = 0; i < 6; i++) s += BACKUP_CHARS[Math.floor(Math.random() * BACKUP_CHARS.length)];
+        return s;
+      }
+      function lastBackupCode(){
+        try { return localStorage.getItem(BACKUP_CODE_KEY) || ""; } catch (e) { return ""; }
+      }
+      function collectBackup(){
+        var data = { v: 1, mcoin: mcoin(), premiumUntil: premiumUntilMs() || 0, freeBook: freeBookId(), redeemed: redeemedCodes(), checkin: "", lang: lang() };
+        try { data.checkin = localStorage.getItem(CHECKIN_KEY) || ""; } catch (e) {}
+        return JSON.stringify(data);
+      }
+      function applyBackup(d){
+        if (!d || typeof d !== "object") return false;
+        try { localStorage.setItem(MCOIN_KEY, String(Math.max(0, parseInt(d.mcoin, 10) || 0))); } catch (e) {}
+        try { localStorage.setItem(PREMIUM_KEY, String(Math.max(0, parseInt(d.premiumUntil, 10) || 0))); } catch (e) {}
+        try { if (d.freeBook) localStorage.setItem(FREE_BOOK_KEY, String(d.freeBook)); } catch (e) {}
+        try { if (d.redeemed && typeof d.redeemed === "object") localStorage.setItem(REDEEMED_KEY, JSON.stringify(d.redeemed)); } catch (e) {}
+        try { if (d.checkin) localStorage.setItem(CHECKIN_KEY, String(d.checkin)); } catch (e) {}
+        if (d.lang === "my" || d.lang === "en"){ try { localStorage.setItem(LANG_KEY, d.lang); } catch (e) {} }
+        return true;
+      }
+      function doBackup(){
+        toast(t("backupWait"));
+        var code = genBackupCode();
+        var tries = 0;
+        function attempt(){
+          tries++;
+          fetch(API_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "saveBackup", key: BACKUP_KEY, code: code, data: collectBackup() }) })
+            .then(function(r){ return r.json(); })
+            .then(function(j){
+              if (j && j.ok){
+                if (j.updated && tries <= 2){ code = genBackupCode(); attempt(); return; }
+                try { localStorage.setItem(BACKUP_CODE_KEY, code); } catch (e) {}
+                toast(t("backupOk"));
+                renderProfile();
+                return;
+              }
+              toast(t("backupFail"));
+            })
+            .catch(function(){ toast(t("backupFail")); });
+        }
+        attempt();
+      }
+      function doRestore(raw){
+        var code = String(raw || "").trim().toUpperCase();
+        if (!code){ toast(t("codeEnter")); return; }
+        toast(t("restoreWait"));
+        fetch(API_URL + "?action=getBackup&key=" + encodeURIComponent(BACKUP_KEY) + "&code=" + encodeURIComponent(code))
+          .then(function(r){ return r.json(); })
+          .then(function(j){
+            if (!j || !j.ok){ toast(j && j.error === "not found" ? t("restoreBad") : t("restoreFail")); return; }
+            var d = null;
+            try { d = JSON.parse(j.data); } catch (e) { d = null; }
+            if (!applyBackup(d)){ toast(t("restoreFail")); return; }
+            try { localStorage.setItem(BACKUP_CODE_KEY, code); } catch (e) {}
+            applyStaticI18n();
+            renderAll();
+            toast(t("restoreOk"));
+          })
+          .catch(function(){ toast(t("restoreFail")); });
+      }
+      function copyBackupCode(){
+        var code = lastBackupCode();
+        if (!code) return;
+        function done(){ toast(t("backupCopied")); }
+        if (navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(code).then(done, function(){ fallbackCopy(code); done(); });
+        } else { fallbackCopy(code); done(); }
+      }
+      function fallbackCopy(text){
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        } catch (e) {}
       }
 
       var ICON_DL = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>';
@@ -1279,6 +1402,14 @@
             '<button type="button" class="btn btn-gold" data-redeem>' + t("redeemBtn") + '</button></div>' +
             '<div class="prow-hint">' + t("redeemDesc") + '</div>' +
           '</div>' +
+          '<div class="prow">' +
+            '<div class="prow-title">' + t("backupTitle") + '</div>' +
+            '<div class="prow-hint" style="margin-top:0;margin-bottom:.55rem">' + t("backupDesc") + '</div>' +
+            '<button type="button" class="btn btn-gold" data-backup style="width:100%">' + t("backupBtn") + '</button>' +
+            (lastBackupCode() ? '<div class="prow-backup-code"><b>' + esc(lastBackupCode()) + '</b><button type="button" class="btn" data-copy-backup>' + t("backupCopy") + '</button></div>' : '') +
+            '<div class="prow-redeem" style="margin-top:.55rem"><input id="restoreInput" type="text" placeholder="' + esc(t("restorePh")) + '" autocomplete="off" autocapitalize="characters" />' +
+            '<button type="button" class="btn btn-gold" data-restore>' + t("restoreBtn") + '</button></div>' +
+          '</div>' +
           '<div class="prow prow-status"><span class="crown">👑</span><div><b>' + (prem ? t("premStatusActive", {until: fmtDate(premiumUntilMs())}) : t("premStatusNone")) + '</b><br /><span style="color:var(--ink2);font-size:.85rem">' + (prem ? t("premStatusActiveSub") : t("premStatusNoneSub")) + '</span></div></div>' +
           '<div class="prow prow-stats">' +
             '<div class="stat"><b>' + STORIES.length + '</b><span>' + t("statStories") + '</span></div>' +
@@ -1447,6 +1578,14 @@
         if (ci){ e.preventDefault(); doCheckIn(); return; }
         var rc = e.target.closest("[data-redeem]");
         if (rc){ e.preventDefault(); var inp = $("#redeemInput"); redeemCode(inp ? inp.value : ""); if (inp) inp.value = ""; return; }
+        var rc = e.target.closest("[data-redeem]");
+        if (rc){ e.preventDefault(); var inp = $("#redeemInput"); redeemCode(inp ? inp.value : ""); if (inp) inp.value = ""; return; }
+        var bk = e.target.closest("[data-backup]");
+        if (bk){ e.preventDefault(); doBackup(); return; }
+        var rs = e.target.closest("[data-restore]");
+        if (rs){ e.preventDefault(); var inp2 = $("#restoreInput"); doRestore(inp2 ? inp2.value : ""); if (inp2) inp2.value = ""; return; }
+        var cp = e.target.closest("[data-copy-backup]");
+        if (cp){ e.preventDefault(); copyBackupCode(); return; }
         var lg = e.target.closest("[data-lang]");
         if (lg){ e.preventDefault(); setLang(lg.getAttribute("data-lang")); return; }
         var del = e.target.closest("[data-del]");
@@ -1501,6 +1640,11 @@
         if (e.key === "Enter" && e.target && e.target.id === "redeemInput"){
           e.preventDefault();
           redeemCode(e.target.value);
+          e.target.value = "";
+        }
+        if (e.key === "Enter" && e.target && e.target.id === "restoreInput"){
+          e.preventDefault();
+          doRestore(e.target.value);
           e.target.value = "";
         }
       });
