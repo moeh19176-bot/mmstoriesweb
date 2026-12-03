@@ -244,7 +244,15 @@
       .wallet .coin-big{font-family:"Noto Serif Myanmar",serif;font-size:2rem;font-weight:800;color:var(--gold)}
       .wallet .coin-sub{color:var(--ink3);font-size:.88rem;margin-top:.1rem}
       .plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin:1rem 0}
-      @media (max-width:560px){ .plan-grid{grid-template-columns:1fr} }
+      /* ဖုန်းမှာလည်း 3 ကွက် ဘယ်ညာ တစ်တန်းတည်း ပြတယ် (စတုရန်းအကွက် ပုံစံ) */
+      @media (max-width:560px){
+        .plan-grid{gap:.5rem}
+        .plan{padding:.8rem .4rem}
+        .plan .months{font-size:.9rem}
+        .plan .price{font-size:.95rem;line-height:1.2}
+        .plan .save{font-size:.72rem;min-height:1rem}
+        .plan .btn{font-size:.85rem;padding:.4rem .1rem;min-height:2.4rem;margin-top:.5rem}
+      }
       .plan{background:var(--surface);border:1px solid var(--line);border-radius:16px;
         padding:1.2rem 1rem;text-align:center;box-shadow:var(--shadow-sm)}
       .plan.hot{border-color:var(--gold2);box-shadow:0 0 0 1px var(--gold2),var(--shadow-sm)}
@@ -955,12 +963,12 @@
           ? '<div class="prem-status"><span class="crown">👑</span><div><b>Premium အဖွဲ့ဝင်ဖြစ်နေပါပြီ</b><br /><span style="color:var(--ink2);font-size:.88rem">' + fmtDate(premiumUntilMs()) + ' အထိ သုံးလို့ရပါတယ်</span></div></div>'
           : '<div class="prem-status"><span class="crown">👑</span><div><b>Premium မရှိသေးပါ</b><br /><span style="color:var(--ink2);font-size:.88rem">MCoin နဲ့ ဝယ်ပြီး Premium ဝတ္ထုတွေ ဖတ်လို့ရပါတယ်</span></div></div>';
         var plans = PLANS.map(function(p, i){
-          var save = p.months === 1 ? "" : "200 MCoin သက်သာတယ်";
+          var save = p.months === 1 ? "" : "200 သက်သာ";
           return '<div class="plan' + (p.months === 2 ? ' hot' : '') + '">' +
             '<div class="months">' + p.months + ' လ</div>' +
             '<div class="price">🪙 ' + p.price + ' MCoin</div>' +
             '<div class="save">' + save + '</div>' +
-            '<button type="button" class="btn ' + (p.months === 2 ? 'btn-gold' : 'btn-primary') + '" data-plan="' + i + '">' + (prem ? 'သက်တမ်း တိုးမယ်' : 'ဝယ်မယ်') + '</button></div>';
+            '<button type="button" class="btn ' + (p.months === 2 ? 'btn-gold' : 'btn-primary') + '" data-plan="' + i + '">' + (prem ? 'တိုးမယ်' : 'ဝယ်မယ်') + '</button></div>';
         }).join("");
         body.innerHTML = status +
           '<div class="wallet"><div class="coin-big">🪙 ' + bal + ' MCoin</div><div class="coin-sub">လက်ရှိ လက်ကျန်</div>' +
