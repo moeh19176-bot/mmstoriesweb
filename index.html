@@ -469,6 +469,7 @@
           desc: story.desc,
           cover: cover,
           status: story.status || "",
+          premium: !!story.premium,
           chapters: story.chapters.map(function(c){ return { title: c.title, paras: c.paras.slice() }; }),
           savedAt: Date.now()
         };
@@ -522,6 +523,41 @@
       }
       function premiumUntilMs(){ return loadNum(PREMIUM_KEY); }
       function isPremium(){ return premiumUntilMs() > Date.now(); }
+
+      /* ================= Lite / Premium tiers =================
+         - Premium: isPremium() → ဝတ္ထုအကုန် ဖတ်လို့ရတယ် (ကာလအတွင်း)။
+           ကာလကုန်ရင် Free တအုပ်ကလွဲပြီး ပြန်ပိတ်တယ်။
+         - Lite: Free တအုပ်ပဲ ဖတ်လို့ရတယ်။ ပထမဆုံး ဖွင့်ဖတ်တဲ့ သာမန်
+           ဝတ္ထုက Free တအုပ် ဖြစ်သွားတယ် (ဖုန်းထဲ မှတ်ထားတယ်)။
+           👑 Premium အမှတ်ပါတဲ့ ဝတ္ထုက Free တအုပ် ဖြစ်လို့မရဘူး။ */
+      var FREE_BOOK_KEY = "mmstories_free_book_v1";
+      function freeBookId(){
+        try { return localStorage.getItem(FREE_BOOK_KEY) || ""; } catch (e) { return ""; }
+      }
+      function canRead(s){
+        if (isPremium()) return true;
+        var fb = freeBookId();
+        if (fb && s.id === fb) return true;
+        if (!fb && !s.premium) return true;   /* Free တအုပ် ဖြစ်နိုင်သေးတယ် */
+        return false;
+      }
+      function claimFreeBook(s){
+        if (isPremium() || freeBookId() || s.premium) return false;
+        try { localStorage.setItem(FREE_BOOK_KEY, s.id); } catch (e) {}
+        return true;
+      }
+      function claimFreeBookToast(s){
+        if (claimFreeBook(s)){
+          toast("“" + s.title + "” က သင့်ရဲ့ Free တအုပ်ပါ 📖");
+          renderAll();
+          return true;
+        }
+        return false;
+      }
+      function freeBookTitle(){
+        var fb = freeBookId(); if (!fb) return "";
+        var s = byId(fb); return s ? s.title : "";
+      }
       function fmtDate(ms){
         var d = new Date(ms);
         return d.getDate() + "/" + (d.getMonth() + 1) + "/" + d.getFullYear();
@@ -652,10 +688,10 @@
       }
 
       function downloadStory(story, btn){
-        /* Premium ဝတ္ထုကို Premium မဝယ်ရသေးသူ Download လုပ်လို့ မရဘူး —
+        /* Lite အဖွဲ့ဝင်က Free တအုပ်ပဲ Download လုပ်လို့ရတယ် —
            .html ဖိုင်ထဲမှာ စာသား အကုန် ပါလို့ lock ကို ကျော်သွားမှာမို့ */
-        if (story.premium && !isPremium()){
-          toast("ဒီဝတ္ထုက Premium ဖြစ်ပါတယ် 👑 — Premium ဝယ်ပြီးမှ Download လုပ်လို့ရပါတယ်");
+        if (!canRead(story)){
+          toast("Lite အဖွဲ့ဝင်က Free တအုပ်ပဲ Download လုပ်လို့ရပါတယ် — တခြား ဝတ္ထုတွေ ဖတ်ချင်ရင် Premium ဝယ်ပါ 👑");
           goTab("premium");
           return;
         }
@@ -664,11 +700,14 @@
            ခလုတ်က "Downloaded" ချက်ချင်း ဖြစ်ပြီး Offline section ချက်ချင်း ပေါ်တယ်။
            .html ဖိုင်ကတော့ cover ရတာနဲ့ နောက်ကွယ်မှာ ဆွဲပေးတယ် (ပထမအကြိမ် နှိပ်တုန်းပဲ)။ */
         var savedOk = saveOffline(story);
+        var claimed = claimFreeBook(story);
         renderAll();
         if (!$("#storyView").hidden && currentStory && currentStory.id === story.id) openStory(story.id);
-        toast(savedOk
-          ? "“" + story.title + "” ကို Download လုပ်ပြီးပါပြီ — Offline ဖတ်လို့ရပါပြီ"
-          : "ဒီ session အတွက်တော့ ဖတ်လို့ရပါပြီ — ဒါပေမယ့် Offline သိမ်းဖို့ browser နေရာ မလုံလောက်ပါ");
+        toast(claimed
+          ? "“" + story.title + "” က သင့်ရဲ့ Free တအုပ်ပါ 📖 — Download လုပ်ပြီးပါပြီ"
+          : (savedOk
+            ? "“" + story.title + "” ကို Download လုပ်ပြီးပါပြီ — Offline ဖတ်လို့ရပါပြီ"
+            : "ဒီ session အတွက်တော့ ဖတ်လို့ရပါပြီ — ဒါပေမယ့် Offline သိမ်းဖို့ browser နေရာ မလုံလောက်ပါ"));
         coverDataURI(story).then(function(uri){
           var html = offlineHTML(story, uri);
           var blob = new Blob([html], { type: "text/html;charset=utf-8" });
@@ -770,12 +809,12 @@
       }
 
       function cardHTML(s){
-        /* Premium ဝတ္ထု: Premium မဝယ်ရသေးသူ မြင်ရင် lock ပြတယ် —
-           ဖတ်တာ + Download နှစ်ခုလုံး Premium tab ကို ပို့တယ် */
-        var locked = s.premium && !isPremium();
-        var flag = locked ? '<span class="prem-tag">👑 Premium</span>'
+        /* Lock: Premium မဝယ်ရသေးတဲ့ Lite အဖွဲ့ဝင်အတွက် —
+           Free တအုပ်မဟုတ်တဲ့ ဝတ္ထုတိုင်း lock ပြတယ် */
+        var locked = !canRead(s);
+        var flag = s.premium ? '<span class="prem-tag">👑 Premium</span>'
           : (downloaded[s.id] ? '<span class="saved-flag">' + ICON_CHECK + ' Offline ရပြီ</span>' : '');
-        var lockOver = locked ? '<span class="prem-lock"><span class="lk">🔒</span>Premium ဝတ္ထု</span>' : '';
+        var lockOver = locked ? '<span class="prem-lock"><span class="lk">🔒</span>' + (s.premium ? 'Premium ဝတ္ထု' : 'Premium လိုပါတယ်') + '</span>' : '';
         var btns = locked
           ? '<button type="button" class="dl-mini" data-tab="premium">👑 Premium ဝယ်ပြီး ဖတ်ပါ</button>'
           : (downloaded[s.id]
@@ -844,12 +883,19 @@
       /* Offline section က card — နှိပ်လိုက်တာနဲ့ သိမ်းထားတဲ့ local data ကနေ
          reader ကို တန်း ဖွင့်တယ် (detail စာမျက်နှာ မဖြတ်ဘူး) */
       function savedCardHTML(s){
+        /* Download လုပ်ထားတဲ့ ဝတ္ထုကို Premium ကာလကုန်ရင် (Free တအုပ်ကလွဲပြီး)
+           ပြန် lock တယ် — နှိပ်ရင် lock စာမျက်နှာ ပြတယ် */
+        var locked = !canRead(s);
+        var lockOver = locked ? '<span class="prem-lock"><span class="lk">🔒</span>' + (s.premium ? 'Premium ဝတ္ထု' : 'Premium လိုပါတယ်') + '</span>' : '';
+        var readBtn = locked
+          ? '<button type="button" class="dl-mini" data-tab="premium">👑 Premium ဝယ်ပြီး ဖတ်ပါ</button>'
+          : '<button type="button" class="dl-mini done" data-read="' + esc(s.id) + '">' + ICON_BOOK + ' ဖတ်မယ်</button>';
         return '<article class="card">' +
           '<a href="#" data-read="' + esc(s.id) + '" aria-label="' + esc(s.title) + ' တန်း ဖတ်ရန်"><span class="coverbox" style="background:' + gradFor(s) + '">' +
-          coverInner(s, s.title + " မျက်နှာဖုံး", true) + '<span class="saved-flag">' + ICON_CHECK + ' Offline ရပြီ</span></span>' +
+          coverInner(s, s.title + " မျက်နှာဖုံး", true) + '<span class="saved-flag">' + ICON_CHECK + ' Offline ရပြီ</span>' + lockOver + '</span>' +
           '<h3>' + esc(s.title) + '</h3></a>' +
           '<div class="cmeta">' + metaLine(s) + '</div>' +
-          '<div class="card-btns"><button type="button" class="dl-mini done" data-read="' + esc(s.id) + '">' + ICON_BOOK + ' ဖတ်မယ်</button>' +
+          '<div class="card-btns">' + readBtn +
           '<button type="button" class="del-mini" data-del="' + esc(s.id) + '" aria-label="' + esc(s.title) + ' ကို Offline ကနေ ဖျက်ရန်">✕ ဖျက်မယ်</button></div>' +
           '</article>';
       }
@@ -897,7 +943,7 @@
           '<h3 class="serif" style="font-size:1.05rem;margin:0 0 .2rem">Premium ရွေးပါ</h3>' +
           '<div class="plan-grid">' + plans + '</div>' +
           '<h3 class="serif" style="font-size:1.05rem;margin:0 0 .4rem">Premium ရရင် ဘာရမလဲ?</h3>' +
-          '<ul class="benefits"><li>Premium ဝတ္ထုတွေ အကုန် ဖတ်လို့ရမယ်</li><li>👑 Premium အမှတ်အသား Profile မှာ ပေါ်မယ်</li></ul>';
+          '<ul class="benefits"><li>ဝတ္ထုအကုန် ဖတ်လို့ရမယ် — Download လုပ်ပြီး Premium ကာလအတွင်း အကြိုက်ဖတ်လို့ရမယ်</li><li>👑 Premium အမှတ်အသား Profile မှာ ပေါ်မယ်</li></ul>';
       }
 
       function renderProfile(){
@@ -907,13 +953,19 @@
         var checkedToday = false;
         try { checkedToday = localStorage.getItem(CHECKIN_KEY) === todayStr(); } catch (e) {}
         var dlCount = Object.keys(offlineMap).length;
+        var fbTitle = freeBookTitle();
         body.innerHTML =
           '<div style="text-align:center;margin-bottom:1.2rem"><div class="avatar">👤</div>' +
-          '<h3 class="serif" style="margin:0;font-size:1.15rem">စာဖတ်သူ' + (prem ? ' 👑' : '') + '</h3>' +
-          '<p style="color:var(--ink3);margin:.2rem 0 0;font-size:.9rem">' + (prem ? 'Premium အဖွဲ့ဝင်' : 'အခမဲ့ အဖွဲ့ဝင်') + '</p></div>' +
+          '<h3 class="serif" style="margin:0;font-size:1.15rem">စာဖတ်သူ</h3>' +
+          '<p style="margin:.5rem 0 0">' + (prem ? '<span class="pill genre">👑 Premium</span>' : '<span class="pill">Lite</span>') + '</p>' +
+          '<p style="color:var(--ink3);margin:.5rem 0 0;font-size:.9rem">' + (prem ? 'Premium အဖွဲ့ဝင်' : 'Lite အဖွဲ့ဝင် — Free တအုပ်ပဲ ဖတ်လို့ရတယ်') + '</p>' +
+          (!prem ? (fbTitle
+            ? '<p style="color:var(--ink2);margin:.3rem 0 0;font-size:.9rem">Free တအုပ်: “' + esc(fbTitle) + '”</p>'
+            : '<p style="color:var(--ink3);margin:.3rem 0 0;font-size:.9rem">Free တအုပ် မရွေးရသေးပါ — စာအုပ်တစ်အုပ် ဖွင့်ဖတ်လိုက်ရင် Free တအုပ် ဖြစ်သွားပါမယ်</p>') : '') +
+          '</div>' +
           '<div class="wallet"><div class="coin-big">🪙 ' + bal + ' MCoin</div><div class="coin-sub">လက်ရှိ လက်ကျန်</div>' +
           '<div style="margin-top:1rem"><button type="button" class="btn ' + (checkedToday ? 'btn-ghost' : 'btn-gold') + '" data-checkin' + (checkedToday ? ' disabled' : '') + '>' + (checkedToday ? '✓ ဒီနေ့ Check In လုပ်ပြီးပါပြီ' : '📅 Check In (+10 MCoin)') + '</button></div></div>' +
-          '<div class="prem-status"><span class="crown">👑</span><div><b>' + (prem ? 'Premium — ' + fmtDate(premiumUntilMs()) + ' အထိ' : 'Premium မရှိသေးပါ') + '</b><br /><span style="color:var(--ink2);font-size:.88rem">' + (prem ? 'သက်တမ်းကုန်ခါနီးရင် Premium tab ကနေ တိုးလို့ရပါတယ်' : 'Premium tab ကနေ MCoin နဲ့ ဝယ်လို့ရပါတယ်') + '</span></div></div>' +
+          '<div class="prem-status"><span class="crown">👑</span><div><b>' + (prem ? 'Premium — ' + fmtDate(premiumUntilMs()) + ' အထိ' : 'Premium မရှိသေးပါ') + '</b><br /><span style="color:var(--ink2);font-size:.88rem">' + (prem ? 'သက်တမ်းကုန်ခါနီးရင် Premium tab ကနေ တိုးလို့ရပါတယ်' : 'Lite အဖွဲ့ဝင်ပါ — Free တအုပ်ပဲ ဖတ်လို့ရပါတယ်။ Premium tab ကနေ MCoin နဲ့ ဝယ်လို့ရပါတယ်') + '</span></div></div>' +
           '<div class="stat-grid">' +
             '<div class="stat"><b>' + STORIES.length + '</b><span>ဝတ္ထု စုစုပေါင်း</span></div>' +
             '<div class="stat"><b>' + dlCount + '</b><span>Download လုပ်ထားတာ</span></div>' +
@@ -951,20 +1003,29 @@
       function openStory(id){
         var s = byId(id); if (!s) return;
         currentStory = s;
-        /* Premium ဝတ္ထု: Premium မဝယ်ရသေးသူ အခန်းစာရင်း မမြင်ရဘူး —
+        /* Lock: Lite အဖွဲ့ဝင်က Free တအုပ်ပဲ ဖတ်လို့ရတယ် —
+           Free တအုပ်မဟုတ်တဲ့ ဝတ္ထုဆို အခန်းစာရင်း မမြင်ရဘူး၊
            lock စာမျက်နှာပဲ ပြပြီး Premium tab ကို ပို့တယ် */
-        if (s.premium && !isPremium()){
+        if (!canRead(s)){
+          var fbTitle = freeBookTitle();
+          var lockHead = s.premium ? "ဒီဝတ္ထုက Premium ဖြစ်ပါတယ်"
+            : "Lite အဖွဲ့ဝင်က Free တအုပ်ပဲ ဖတ်လို့ရပါတယ်";
+          var lockSub = s.premium
+            ? "Premium ဝယ်ပြီးမှ ဖတ်လို့ရပါမယ် — MCoin " + mcoin() + " ရှိနေပါတယ်"
+            : (fbTitle
+              ? "သင့်ရဲ့ Free တအုပ်က “" + esc(fbTitle) + "” ပါ — ဒီဝတ္ထု ဖတ်ချင်ရင် Premium ဝယ်ပါ"
+              : "Premium ဝယ်ပြီးမှ တခြား ဝတ္ထုတွေ ဖတ်လို့ရပါမယ်");
           $("#storyView").innerHTML =
             '<a class="backlink" href="#" id="storyBack">← စာကြည့်တိုက်သို့</a>' +
             '<div class="story-head">' +
-              '<div class="big-cover" style="background:' + gradFor(s) + '">' + coverInner(s, s.title + " မျက်နှာဖုံး", false) + '<span class="prem-lock"><span class="lk">🔒</span>Premium ဝတ္ထု</span></div>' +
+              '<div class="big-cover" style="background:' + gradFor(s) + '">' + coverInner(s, s.title + " မျက်နှာဖုံး", false) + '<span class="prem-lock"><span class="lk">🔒</span>' + (s.premium ? 'Premium ဝတ္ထု' : 'Premium လိုပါတယ်') + '</span></div>' +
               '<div>' +
-                '<span class="pill genre">👑 Premium · ' + esc(s.genre) + '</span>' +
+                '<span class="pill genre">' + (s.premium ? '👑 Premium · ' : '') + esc(s.genre) + '</span>' +
                 '<h1>' + esc(s.title) + '</h1>' +
                 '<p class="byline" style="color:var(--ink2)">' + bylineOf(s) + '</p>' +
                 '<div class="meta-row">' + metaLine(s) + '</div>' +
                 '<p class="desc">' + esc(s.desc) + '</p>' +
-                '<div class="prem-status"><span class="crown">👑</span><div><b>ဒီဝတ္ထုက Premium ဖြစ်ပါတယ်</b><br /><span style="color:var(--ink2);font-size:.88rem">Premium ဝယ်ပြီးမှ ဖတ်လို့ရပါမယ် — MCoin ' + mcoin() + ' ရှိနေပါတယ်</span></div></div>' +
+                '<div class="prem-status"><span class="crown">👑</span><div><b>' + lockHead + '</b><br /><span style="color:var(--ink2);font-size:.88rem">' + lockSub + '</span></div></div>' +
                 '<div class="actions"><button type="button" class="btn btn-gold" data-tab="premium">👑 Premium ဝယ်မယ်</button></div>' +
               '</div>' +
             '</div>';
@@ -997,16 +1058,23 @@
         showView("story");
       }
 
-      /* Offline သိမ်းထားတဲ့ ဝတ္ထုကို local data ကနေ reader တန်း ဖွင့်တယ် */
+      /* Offline သိမ်းထားတဲ့ ဝတ္ထုကို local data ကနေ reader တန်း ဖွင့်တယ် —
+         Premium ကာလကုန်ရင် (Free တအုပ်ကလွဲပြီး) lock စာမျက်နှာ ပြတယ် */
       function openSavedReader(id){
         var s = offlineMap[id]; if (!s) return;
+        if (!canRead(s)){ openStory(id); return; }
         currentStory = s;
+        claimFreeBookToast(s);
         openChapter(0);
       }
 
       function openChapter(idx){
         var s = currentStory; if (!s) return;
         if (idx < 0 || idx >= s.chapters.length) return;
+        /* Premium ကာလ အတွင်းမှာ ဖတ်နေရင်း ကုန်သွားရင် lock စာမျက်နှာ ပြတယ် */
+        if (!canRead(s)){ openStory(s.id); return; }
+        /* Free တအုပ်က အခန်း ဖွင့်ဖတ်တဲ့ အချိန်မှ သတ်မှတ်တယ် */
+        claimFreeBookToast(s);
         currentChap = idx;
         var c = s.chapters[idx];
         $("#readerTitle").textContent = s.title;
@@ -1057,8 +1125,8 @@
           /* Download ပြီးသားဆို .html ဖိုင် ထပ်မဆွဲဘူး — သိမ်းထားတဲ့ offline data ကနေ reader ကို တန်း ဖွင့်တယ် */
           if (offlineMap[dlId]){ openSavedReader(dlId); return; }
           var st = byId(dlId);
-          if (st && st.premium && !isPremium()){
-            toast("ဒီဝတ္ထုက Premium ဖြစ်ပါတယ် 👑 — Premium ဝယ်ပြီးမှ Download လုပ်လို့ရပါတယ်");
+          if (st && !canRead(st)){
+            toast("Lite အဖွဲ့ဝင်က Free တအုပ်ပဲ Download လုပ်လို့ရပါတယ် — တခြား ဝတ္ထုတွေ ဖတ်ချင်ရင် Premium ဝယ်ပါ 👑");
             goTab("premium");
             return;
           }
