@@ -296,6 +296,7 @@
       .prow-id-top{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
       .prow-id-top b{font-size:1.08rem}
       .prow-id-sub{font-size:.82rem;color:var(--ink3);margin-top:.3rem;line-height:1.45}
+      .rid-btn{appearance:none;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer}
       .prow-wallet{display:flex;align-items:center;justify-content:space-between;gap:.8rem}
       .prow-coin{font-family:"Noto Serif Myanmar",serif;font-size:1rem;font-weight:800;color:var(--gold);white-space:nowrap}
       .prow-coin-sub{font-size:.8rem;color:var(--ink3);margin-top:.1rem}
@@ -602,6 +603,8 @@
           benefit1: "ဝတ္ထုအကုန် ဖတ်လို့ရမယ် — Download လုပ်ပြီး Premium ကာလအတွင်း အကြိုက်ဖတ်လို့ရမယ်",
           benefit2: "👑 Premium အမှတ်အသား Profile မှာ ပေါ်မယ်",
           readerName: "စာဖတ်သူ",
+          ridCopied: "User ID ကူးယူပြီးပါပြီ ✅",
+          ridCopyHint: "နှိပ်ပြီး User ID ကူးယူပါ",
           liteMember: "Lite အဖွဲ့ဝင် — Free တအုပ်ပဲ ဖတ်လို့ရတယ်",
           premMember: "Premium အဖွဲ့ဝင်",
           freeBookLine: "Free တအုပ်: “{title}”",
@@ -738,6 +741,8 @@
           benefit1: "Read every novel — download and read as much as you like during Premium",
           benefit2: "👑 A Premium badge on your Profile",
           readerName: "Reader",
+          ridCopied: "User ID copied ✅",
+          ridCopyHint: "Tap to copy your User ID",
           liteMember: "Lite member — you can read 1 free book",
           premMember: "Premium member",
           freeBookLine: "Free book: “{title}”",
@@ -895,6 +900,24 @@
          အတွက်သာ သက်ရောက်တယ် (အကောင့် မရှိသေးလို့)။ */
       var MCOIN_KEY = "mmstories_mcoin_v1";
       var CHECKIN_KEY = "mmstories_checkin_v1";
+      var RID_KEY = "mmstories_rid_v1";
+      /* Reader User ID — Random System နဲ့ ထုတ်တယ်: နံပါတ်သီးသန့် 6–8 လုံး၊
+         ဥပမာ RID:123456။ ဖုန်းတစ်လုံးမှာ တစ်ခါပဲ ထုတ်ပြီး သိမ်းထားတယ်
+         (localStorage) — Profile မှာ "စာဖတ်သူ" အစား ဒီ ID ကို ပြတယ်။
+         တခုခု ဖြစ်ရင် စာဖတ်သူက ဒီ ID ပြောပြီး စစ်ဆေးလို့ရတယ်။ */
+      function genRid(){
+        var len = 6 + Math.floor(Math.random() * 3); // 6, 7 or 8 digits
+        var d = String(1 + Math.floor(Math.random() * 9)); // first digit 1–9
+        for (var i = 1; i < len; i++) d += String(Math.floor(Math.random() * 10));
+        return "RID:" + d;
+      }
+      function myRid(){
+        try {
+          var r = localStorage.getItem(RID_KEY) || "";
+          if (!/^RID:[1-9][0-9]{5,7}$/.test(r)){ r = genRid(); localStorage.setItem(RID_KEY, r); }
+          return r;
+        } catch (e) { return genRid(); }
+      }
       var PREMIUM_KEY = "mmstories_premium_until_v1";
       var PLANS = [
         { months: 1, price: 1000 },
@@ -1050,7 +1073,7 @@
         try { return localStorage.getItem(BACKUP_CODE_KEY) || ""; } catch (e) { return ""; }
       }
       function collectBackup(){
-        var data = { v: 1, mcoin: mcoin(), premiumUntil: premiumUntilMs() || 0, freeBook: freeBookId(), redeemed: redeemedCodes(), checkin: "", lang: lang() };
+        var data = { v: 1, mcoin: mcoin(), premiumUntil: premiumUntilMs() || 0, freeBook: freeBookId(), redeemed: redeemedCodes(), checkin: "", lang: lang(), rid: myRid() };
         try { data.checkin = localStorage.getItem(CHECKIN_KEY) || ""; } catch (e) {}
         return JSON.stringify(data);
       }
@@ -1061,6 +1084,7 @@
         try { if (d.freeBook) localStorage.setItem(FREE_BOOK_KEY, String(d.freeBook)); } catch (e) {}
         try { if (d.redeemed && typeof d.redeemed === "object") localStorage.setItem(REDEEMED_KEY, JSON.stringify(d.redeemed)); } catch (e) {}
         try { if (d.checkin) localStorage.setItem(CHECKIN_KEY, String(d.checkin)); } catch (e) {}
+        try { if (d.rid) localStorage.setItem(RID_KEY, String(d.rid)); } catch (e) {}
         if (d.lang === "my" || d.lang === "en"){ try { localStorage.setItem(LANG_KEY, d.lang); } catch (e) {} }
         return true;
       }
@@ -1111,6 +1135,13 @@
         if (navigator.clipboard && navigator.clipboard.writeText){
           navigator.clipboard.writeText(code).then(done, function(){ fallbackCopy(code); done(); });
         } else { fallbackCopy(code); done(); }
+      }
+      function copyRid(){
+        var rid = myRid();
+        function done(){ toast(t("ridCopied")); }
+        if (navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(rid).then(done, function(){ fallbackCopy(rid); done(); });
+        } else { fallbackCopy(rid); done(); }
       }
       function fallbackCopy(text){
         try {
@@ -1419,12 +1450,13 @@
         var dlCount = Object.keys(offlineMap).length;
         var fbTitle = freeBookTitle();
         var L = lang();
+        var rid = myRid();
         body.innerHTML =
           '<div class="profile-card">' +
           '<div class="prow prow-id">' +
-            '<div class="avatar-sm" aria-hidden="true"><svg viewBox="0 0 52 52"><text x="26" y="26" dy=".35em" text-anchor="middle" font-size="32" font-weight="800" fill="#5c4a00" font-family="Noto Serif Myanmar,serif">စ</text></svg></div>' +
+            '<div class="avatar-sm" aria-hidden="true"><svg viewBox="0 0 52 52"><text x="26" y="26" dy=".35em" text-anchor="middle" font-size="32" font-weight="800" fill="#5c4a00" font-family="Noto Serif Myanmar,serif">R</text></svg></div>' +
             '<div class="prow-id-tx">' +
-              '<div class="prow-id-top"><b class="serif">' + t("readerName") + '</b>' + (prem ? '<span class="pill genre">👑 Premium</span>' : '<span class="pill">Lite</span>') + '</div>' +
+              '<div class="prow-id-top"><b class="serif"><button type="button" class="rid-btn" data-copy-rid title="' + esc(t("ridCopyHint")) + '">' + esc(rid) + ' 📋</button></b>' + (prem ? '<span class="pill genre">👑 Premium</span>' : '<span class="pill">Lite</span>') + '</div>' +
               '<div class="prow-id-sub">' + (prem ? t("premMember") : t("liteMember")) + '</div>' +
               (!prem ? (fbTitle
                 ? '<div class="prow-id-sub">' + t("freeBookLine", {title: esc(fbTitle)}) + '</div>'
@@ -1627,6 +1659,8 @@
         if (rs){ e.preventDefault(); var inp2 = $("#restoreInput"); doRestore(inp2 ? inp2.value : ""); if (inp2) inp2.value = ""; return; }
         var cp = e.target.closest("[data-copy-backup]");
         if (cp){ e.preventDefault(); copyBackupCode(); return; }
+        var cr = e.target.closest("[data-copy-rid]");
+        if (cr){ e.preventDefault(); copyRid(); return; }
         var lg = e.target.closest("[data-lang]");
         if (lg){ e.preventDefault(); setLang(lg.getAttribute("data-lang")); return; }
         var del = e.target.closest("[data-del]");
