@@ -279,7 +279,8 @@
       }
       .prem-status{display:flex;align-items:center;gap:.7rem;background:var(--goldsoft);
         border:1px solid var(--goldsoft);border-radius:14px;padding:.9rem 1.1rem;margin-bottom:1.2rem}
-      .prem-status .crown{font-size:1.5rem}
+      .prem-status .crown{color:var(--gold);flex:none}
+      .prem-status .crown svg,.prow-status .crown svg{display:block}
       .benefits{list-style:none;margin:0 0 1.2rem;padding:0;color:var(--ink2);line-height:2.1}
       .benefits li::before{content:"✓ ";color:var(--gold);font-weight:800}
       .avatar{width:84px;height:84px;border-radius:50%;background:var(--goldsoft);color:var(--gold);
@@ -310,7 +311,7 @@
       .prow-backup-code b{flex:1;min-width:0;text-align:center;font-size:1.3rem;letter-spacing:.22em;border:1px dashed var(--gold);border-radius:12px;padding:.5rem .4rem}
       .prow-backup-code .btn{flex:none}
       .prow-status{display:flex;align-items:center;gap:.6rem;font-size:.9rem;line-height:1.45}
-      .prow-status .crown{font-size:1.25rem;flex:none}
+      .prow-status .crown{color:var(--gold);flex:none}
       .prow-stats{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
       .prow-stats .stat{padding:.5rem .4rem}
       .prow-stats .stat b{font-size:1.05rem}
@@ -400,7 +401,7 @@
       <section class="section">
         <div class="section-head">
           <div>
-            <h2>👑 Premium</h2>
+            <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;color:var(--gold)"><path d="M3 8l4.2 3.5L12 5l4.8 6.5L21 8l-1.6 9.5H4.6L3 8z"/></svg> Premium</h2>
             <p data-i18n="premSub">MCoin နဲ့ Premium ဝယ်ပြီး Premium ဝတ္ထုတွေ ဖတ်ပါ</p>
           </div>
         </div>
@@ -550,12 +551,12 @@
           checkinDone: "ဒီနေ့ Check In လုပ်ပြီးပါပြီ — မနက်ဖြန် ပြန်လာပါ 🙏",
           checkinOk: "Check In အောင်မြင်ပါပြီ — +10 MCoin ရပြီ 🎉",
           notEnough: "MCoin မလုံလောက်ပါ — Check In လုပ်ပြီး စုပါ 🙏 (လိုအပ်တာ {price} MCoin)",
-          premBought: "👑 Premium ရပြီ! {until} အထိ သုံးလို့ရပါတယ်",
+          premBought: "Premium ရပြီ! {until} အထိ သုံးလို့ရပါတယ်",
           codeEnter: "Code ရိုက်ထည့်ပါ 🙏",
           codeWrong: "Code မှားနေတယ် 😅 — ပြန်စစ်ကြည့်ပါ",
           codeUsed: "ဒီ Code ကို ဒီဖုန်းမှာ သုံးပြီးပါပြီ 🙏",
           codeOk: "🎉 {amount} MCoin ရပြီ!",
-          liteDlBlocked: "Lite အဖွဲ့ဝင်က Free တအုပ်ပဲ Download လုပ်လို့ရပါတယ် — တခြား ဝတ္ထုတွေ ဖတ်ချင်ရင် Premium ဝယ်ပါ 👑",
+          liteDlBlocked: "Lite အဖွဲ့ဝင်က Free တအုပ်ပဲ Download လုပ်လို့ရပါတယ် — တခြား ဝတ္ထုတွေ ဖတ်ချင်ရင် Premium ဝယ်ပါ",
           dlFreeBook: "“{title}” က သင့်ရဲ့ Free တအုပ်ပါ 📖 — Download လုပ်ပြီးပါပြီ",
           dlDone: "“{title}” ကို Download လုပ်ပြီးပါပြီ — Offline ဖတ်လို့ရပါပြီ",
           dlNoSpace: "ဒီ session အတွက်တော့ ဖတ်လို့ရပါပြီ — ဒါပေမယ့် Offline သိမ်းဖို့ browser နေရာ မလုံလောက်ပါ",
@@ -567,7 +568,7 @@
           reads: "{n} ဖတ်ပြီး",
           lockPremStory: "Premium ဝတ္ထု",
           lockNeedPrem: "Premium လိုပါတယ်",
-          lockBuyBtn: "👑 Premium ဝယ်ပြီး ဖတ်ပါ",
+          lockBuyBtn: "Premium ဝယ်ပြီး ဖတ်ပါ",
           offlineReady: "Offline ရပြီ",
           offlineBadge: "Offline ဖတ်လို့ရပြီ",
           delBtn: "✕ ဖျက်မယ်",
@@ -601,7 +602,7 @@
           choosePlan: "Premium ရွေးပါ",
           premBenefitsTitle: "Premium ရရင် ဘာရမလဲ?",
           benefit1: "ဝတ္ထုအကုန် ဖတ်လို့ရမယ် — Download လုပ်ပြီး Premium ကာလအတွင်း အကြိုက်ဖတ်လို့ရမယ်",
-          benefit2: "👑 Premium အမှတ်အသား Profile မှာ ပေါ်မယ်",
+          benefit2: "Premium အမှတ်အသား Profile မှာ ပေါ်မယ်",
           readerName: "စာဖတ်သူ",
           ridCopied: "User ID ကူးယူပြီးပါပြီ ✅",
           ridCopyHint: "နှိပ်ပြီး User ID ကူးယူပါ",
@@ -638,7 +639,7 @@
           lockBodyPrem: "Premium ဝယ်ပြီးမှ ဖတ်လို့ရပါမယ် — MCoin {bal} ရှိနေပါတယ်",
           lockBodyFree: "သင့်ရဲ့ Free တအုပ်က “{title}” ပါ — ဒီဝတ္ထု ဖတ်ချင်ရင် Premium ဝယ်ပါ",
           lockBodyNone: "Premium ဝယ်ပြီးမှ တခြား ဝတ္ထုတွေ ဖတ်လို့ရပါမယ်",
-          lockBuyBtn2: "👑 Premium ဝယ်မယ်",
+          lockBuyBtn2: "Premium ဝယ်မယ်",
           backLibrary: "← စာကြည့်တိုက်သို့",
           offlineBadgeLong: "Offline ဖတ်လို့ရပြီ — ဒီ ဝတ္ထုကို Download လုပ်ထားပြီး ဖြစ်ပါတယ်",
           readBtn: "ဖတ်ရန် →",
@@ -688,12 +689,12 @@
           checkinDone: "Already checked in today — come back tomorrow 🙏",
           checkinOk: "Check-in done — +10 MCoin 🎉",
           notEnough: "Not enough MCoin — check in and save up 🙏 (need {price} MCoin)",
-          premBought: "👑 Premium unlocked! Valid until {until}",
+          premBought: "Premium unlocked! Valid until {until}",
           codeEnter: "Please enter a code 🙏",
           codeWrong: "Wrong code 😅 — please check again",
           codeUsed: "This code was already used on this phone 🙏",
           codeOk: "🎉 You got {amount} MCoin!",
-          liteDlBlocked: "Lite members can only download their free book — buy Premium to read the rest 👑",
+          liteDlBlocked: "Lite members can only download their free book — buy Premium to read the rest",
           dlFreeBook: "“{title}” is your free book 📖 — downloaded",
           dlDone: "“{title}” downloaded — ready offline",
           dlNoSpace: "You can read it this session — but there's not enough browser space to save it offline",
@@ -705,7 +706,7 @@
           reads: "{n} reads",
           lockPremStory: "Premium novel",
           lockNeedPrem: "Premium required",
-          lockBuyBtn: "👑 Buy Premium to read",
+          lockBuyBtn: "Buy Premium to read",
           offlineReady: "Offline ready",
           offlineBadge: "Ready offline",
           delBtn: "✕ Remove",
@@ -739,7 +740,7 @@
           choosePlan: "Choose Premium",
           premBenefitsTitle: "What do you get with Premium?",
           benefit1: "Read every novel — download and read as much as you like during Premium",
-          benefit2: "👑 A Premium badge on your Profile",
+          benefit2: "A Premium badge on your Profile",
           readerName: "Reader",
           ridCopied: "User ID copied ✅",
           ridCopyHint: "Tap to copy your User ID",
@@ -776,7 +777,7 @@
           lockBodyPrem: "Buy Premium to read it — you have {bal} MCoin",
           lockBodyFree: "Your free book is “{title}” — buy Premium to read this one",
           lockBodyNone: "Buy Premium to read other novels",
-          lockBuyBtn2: "👑 Buy Premium",
+          lockBuyBtn2: "Buy Premium",
           backLibrary: "← Back to Library",
           offlineBadgeLong: "Ready offline — you already downloaded this novel",
           readBtn: "Read →",
@@ -1157,7 +1158,11 @@
       var ICON_CHECK = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
       var ICON_BOOK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>';
       /* အောက်ခြေဘားက Crown ပုံလေး (line-style SVG) — Profile pill မှာ 👑 emoji အစား သုံးတယ် */
-      var ICON_CROWN = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.2 3.5L12 5l4.8 6.5L21 8l-1.6 9.5H4.6L3 8z"/></svg>';
+      /* အောက်ခြေဘားက Crown ပုံလေး (line-style SVG) — 👑 emoji အစား site တစ်လျှောက် သုံးတယ် */
+      function crownIcon(sz, color){
+        return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px' + (color ? ';color:' + color : '') + '"><path d="M3 8l4.2 3.5L12 5l4.8 6.5L21 8l-1.6 9.5H4.6L3 8z"/></svg>';
+      }
+      var ICON_CROWN = crownIcon(13);
 
       function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 
@@ -1305,11 +1310,11 @@
         /* Lock: Premium မဝယ်ရသေးတဲ့ Lite အဖွဲ့ဝင်အတွက် —
            Free တအုပ်မဟုတ်တဲ့ ဝတ္ထုတိုင်း lock ပြတယ် */
         var locked = !canRead(s);
-        var flag = s.premium ? '<span class="prem-tag">👑 Premium</span>'
+        var flag = s.premium ? '<span class="prem-tag">' + ICON_CROWN + ' Premium</span>'
           : (downloaded[s.id] ? '<span class="saved-flag">' + ICON_CHECK + ' ' + t("offlineReady") + '</span>' : '');
         var lockOver = locked ? '<span class="prem-lock"><span class="lk">🔒</span>' + (s.premium ? t("lockPremStory") : t("lockNeedPrem")) + '</span>' : '';
         var btns = locked
-          ? '<button type="button" class="dl-mini" data-tab="premium">' + t("lockBuyBtn") + '</button>'
+          ? '<button type="button" class="dl-mini" data-tab="premium">' + ICON_CROWN + ' ' + t("lockBuyBtn") + '</button>'
           : (downloaded[s.id]
           ? '<div class="card-btns"><button type="button" class="dl-mini done" data-dl="' + s.id + '">' + dlLabel(s) + '</button>' +
             '<button type="button" class="del-mini" data-del="' + esc(s.id) + '" aria-label="' + esc(t("delAria", {title: s.title})) + '">' + t("delBtn") + '</button></div>'
@@ -1381,7 +1386,7 @@
         var locked = !canRead(s);
         var lockOver = locked ? '<span class="prem-lock"><span class="lk">🔒</span>' + (s.premium ? t("lockPremStory") : t("lockNeedPrem")) + '</span>' : '';
         var readBtn = locked
-          ? '<button type="button" class="dl-mini" data-tab="premium">' + t("lockBuyBtn") + '</button>'
+          ? '<button type="button" class="dl-mini" data-tab="premium">' + ICON_CROWN + ' ' + t("lockBuyBtn") + '</button>'
           : '<button type="button" class="dl-mini done" data-read="' + esc(s.id) + '">' + ICON_BOOK + ' ' + t("heroRead") + '</button>';
         return '<article class="card">' +
           '<a href="#" data-read="' + esc(s.id) + '" aria-label="' + esc(t("readAria", {title: s.title})) + '"><span class="coverbox" style="background:' + gradFor(s) + '">' +
@@ -1419,8 +1424,8 @@
         var bal = mcoin();
         var prem = isPremium();
         var status = prem
-          ? '<div class="prem-status"><span class="crown">👑</span><div><b>' + t("premActive") + '</b><br /><span style="color:var(--ink2);font-size:.88rem">' + t("premActiveSub", {until: fmtDate(premiumUntilMs())}) + '</span></div></div>'
-          : '<div class="prem-status"><span class="crown">👑</span><div><b>' + t("premNone") + '</b><br /><span style="color:var(--ink2);font-size:.88rem">' + t("premNoneSub") + '</span></div></div>';
+          ? '<div class="prem-status"><span class="crown">' + crownIcon(24) + '</span><div><b>' + t("premActive") + '</b><br /><span style="color:var(--ink2);font-size:.88rem">' + t("premActiveSub", {until: fmtDate(premiumUntilMs())}) + '</span></div></div>'
+          : '<div class="prem-status"><span class="crown">' + crownIcon(24) + '</span><div><b>' + t("premNone") + '</b><br /><span style="color:var(--ink2);font-size:.88rem">' + t("premNoneSub") + '</span></div></div>';
         var plans = PLANS.map(function(p, i){
           var save = p.months === 1 ? "" : t("saveNote");
           return '<div class="plan p' + (i + 1) + (i === selectedPlan ? ' selected' : '') + '" data-plan-i="' + i + '">' +
@@ -1483,7 +1488,7 @@
             '<div class="prow-redeem" style="margin-top:.55rem"><input id="restoreInput" type="text" placeholder="' + esc(t("restorePh")) + '" autocomplete="off" autocapitalize="characters" />' +
             '<button type="button" class="btn btn-gold" data-restore>' + t("restoreBtn") + '</button></div>' +
           '</div>' +
-          '<div class="prow prow-status"><span class="crown">👑</span><div><b>' + (prem ? t("premStatusActive", {until: fmtDate(premiumUntilMs())}) : t("premStatusNone")) + '</b><br /><span style="color:var(--ink2);font-size:.85rem">' + (prem ? t("premStatusActiveSub") : t("premStatusNoneSub")) + '</span></div></div>' +
+          '<div class="prow prow-status"><span class="crown">' + crownIcon(20) + '</span><div><b>' + (prem ? t("premStatusActive", {until: fmtDate(premiumUntilMs())}) : t("premStatusNone")) + '</b><br /><span style="color:var(--ink2);font-size:.85rem">' + (prem ? t("premStatusActiveSub") : t("premStatusNoneSub")) + '</span></div></div>' +
           '<div class="prow prow-stats">' +
             '<div class="stat"><b>' + STORIES.length + '</b><span>' + t("statStories") + '</span></div>' +
             '<div class="stat"><b>' + dlCount + '</b><span>' + t("statDownloads") + '</span></div>' +
@@ -1545,13 +1550,13 @@
             '<div class="story-head">' +
               '<div class="big-cover" style="background:' + gradFor(s) + '">' + coverInner(s, t("coverAlt", {title: s.title}), false) + '<span class="prem-lock"><span class="lk">🔒</span>' + (s.premium ? t("lockPremStory") : t("lockNeedPrem")) + '</span></div>' +
               '<div>' +
-                '<span class="pill genre">' + (s.premium ? '👑 Premium · ' : '') + esc(s.genre) + '</span>' +
+                '<span class="pill genre">' + (s.premium ? ICON_CROWN + ' Premium · ' : '') + esc(s.genre) + '</span>' +
                 '<h1>' + esc(s.title) + '</h1>' +
                 '<p class="byline" style="color:var(--ink2)">' + bylineOf(s) + '</p>' +
                 '<div class="meta-row">' + metaLine(s) + '</div>' +
                 '<p class="desc">' + esc(s.desc) + '</p>' +
-                '<div class="prem-status"><span class="crown">👑</span><div><b>' + lockHead + '</b><br /><span style="color:var(--ink2);font-size:.88rem">' + lockSub + '</span></div></div>' +
-                '<div class="actions"><button type="button" class="btn btn-gold" data-tab="premium">' + t("lockBuyBtn2") + '</button></div>' +
+                '<div class="prem-status"><span class="crown">' + crownIcon(24) + '</span><div><b>' + lockHead + '</b><br /><span style="color:var(--ink2);font-size:.88rem">' + lockSub + '</span></div></div>' +
+                '<div class="actions"><button type="button" class="btn btn-gold" data-tab="premium">' + ICON_CROWN + ' ' + t("lockBuyBtn2") + '</button></div>' +
               '</div>' +
             '</div>';
           showView("story");
