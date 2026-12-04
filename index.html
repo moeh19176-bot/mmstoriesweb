@@ -1156,6 +1156,8 @@
       var ICON_DL = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>';
       var ICON_CHECK = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
       var ICON_BOOK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>';
+      /* အောက်ခြေဘားက Crown ပုံလေး (line-style SVG) — Profile pill မှာ 👑 emoji အစား သုံးတယ် */
+      var ICON_CROWN = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.2 3.5L12 5l4.8 6.5L21 8l-1.6 9.5H4.6L3 8z"/></svg>';
 
       function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 
@@ -1456,7 +1458,7 @@
           '<div class="prow prow-id">' +
             '<div class="avatar-sm" aria-hidden="true"><svg viewBox="0 0 52 52"><text x="26" y="26" dy=".35em" text-anchor="middle" font-size="32" font-weight="800" fill="#5c4a00" font-family="Noto Serif Myanmar,serif">R</text></svg></div>' +
             '<div class="prow-id-tx">' +
-              '<div class="prow-id-top"><b class="serif"><button type="button" class="rid-btn" data-copy-rid title="' + esc(t("ridCopyHint")) + '">' + esc(rid) + ' 📋</button></b>' + (prem ? '<span class="pill genre">👑 Premium</span>' : '<span class="pill">Lite</span>') + '</div>' +
+              '<div class="prow-id-top"><b class="serif"><button type="button" class="rid-btn" data-copy-rid title="' + esc(t("ridCopyHint")) + '">' + esc(rid) + ' 📋</button></b>' + (prem ? '<span class="pill genre">' + ICON_CROWN + ' Premium</span>' : '<span class="pill">Lite</span>') + '</div>' +
               '<div class="prow-id-sub">' + (prem ? t("premMember") : t("liteMember")) + '</div>' +
               (!prem ? (fbTitle
                 ? '<div class="prow-id-sub">' + t("freeBookLine", {title: esc(fbTitle)}) + '</div>'
