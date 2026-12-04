@@ -290,7 +290,10 @@
       .profile-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm);overflow:hidden}
       .prow{padding:.85rem 1rem;border-bottom:1px solid var(--line)}
       .prow:last-child{border-bottom:0}
-      .prow-id{display:flex;align-items:center;gap:.8rem}
+      .prow-id{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+      .rid-mid{font-size:1.08rem;min-width:0;flex:1}
+      .prow-id .pill{margin-left:auto;align-self:flex-start;flex:none}
+      .prow-id-subrow{padding:.45rem 0 0 4.05rem;font-size:.82rem;color:var(--ink3);line-height:1.45}
       .avatar-sm{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#f7d774,#d9a521);color:#5c4a00;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:800;flex:none;font-family:"Noto Serif Myanmar",serif}
       .avatar-sm svg{width:100%;height:100%;display:block}
       .prow-id-tx{min-width:0;flex:1}
@@ -1460,15 +1463,13 @@
         var rid = myRid();
         body.innerHTML =
           '<div class="profile-card">' +
-          '<div class="prow prow-id">' +
-            '<div class="avatar-sm" aria-hidden="true"><svg viewBox="0 0 52 52"><text x="26" y="26" dy=".35em" text-anchor="middle" font-size="32" font-weight="800" fill="#5c4a00" font-family="Noto Serif Myanmar,serif">R</text></svg></div>' +
-            '<div class="prow-id-tx">' +
-              '<div class="prow-id-top"><b class="serif"><button type="button" class="rid-btn" data-copy-rid title="' + esc(t("ridCopyHint")) + '">' + esc(rid) + ' 📋</button></b>' + (prem ? '<span class="pill genre">' + ICON_CROWN + ' Premium</span>' : '<span class="pill">Lite</span>') + '</div>' +
-              '<div class="prow-id-sub">' + (prem ? t("premMember") : t("liteMember")) + '</div>' +
-              (!prem ? (fbTitle
-                ? '<div class="prow-id-sub">' + t("freeBookLine", {title: esc(fbTitle)}) + '</div>'
-                : '<div class="prow-id-sub">' + t("freeBookNone") + '</div>') : '') +
+          '<div class="prow">' +
+            '<div class="prow-id">' +
+              '<div class="avatar-sm" aria-hidden="true"><svg viewBox="0 0 52 52"><text x="26" y="26" dy=".35em" text-anchor="middle" font-size="32" font-weight="800" fill="#5c4a00" font-family="Noto Serif Myanmar,serif">R</text></svg></div>' +
+              '<b class="serif rid-mid"><button type="button" class="rid-btn" data-copy-rid title="' + esc(t("ridCopyHint")) + '">' + esc(rid) + ' 📋</button></b>' +
+              (prem ? '<span class="pill genre">' + ICON_CROWN + ' Premium</span>' : '<span class="pill">Lite</span>') +
             '</div>' +
+            (!prem ? '<div class="prow-id-subrow">' + t("liteMember") + '<br />' + (fbTitle ? t("freeBookLine", {title: esc(fbTitle)}) : t("freeBookNone")) + '</div>' : '') +
           '</div>' +
           '<div class="prow prow-wallet">' +
             '<div><span class="prow-coin">' + MCOIN_LOGO + ' ' + bal + ' MCoin</span><div class="prow-coin-sub">' + t("walletBal") + '</div></div>' +
