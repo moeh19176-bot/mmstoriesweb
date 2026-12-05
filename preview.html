@@ -1,0 +1,2163 @@
+<!doctype html>
+<html lang="my">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>MM Stories — Preview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;700&family=Padauk:wght@400;700&family=Noto+Serif+Myanmar:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#FBF8F2; --bg2:#F4EEE1; --surface:#FFFFFF; --surface2:#F8F3E8;
+        --ink:#231C12; --ink2:#5D5342; --ink3:#8D7F68;
+        --line:rgba(74,56,20,.14);
+        --gold:#A5760F; --gold2:#D9A441; --goldsoft:rgba(217,164,65,.16);
+        --accent:#8E2A1E; --accent2:#B03A28; --accentink:#FFF7EA;
+        --green:#1C7A45; --greenbg:#E2F2E6; --greenline:rgba(28,122,69,.35);
+        --shadow:0 14px 34px rgba(64,44,8,.14);
+        --shadow-sm:0 4px 14px rgba(64,44,8,.10);
+        --readsize:0.92rem;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#14110B; --bg2:#1B1710; --surface:#221D14; --surface2:#2A2418;
+          --ink:#F3EBD8; --ink2:#CDBFA4; --ink3:#9C8D70;
+          --line:rgba(243,220,170,.15);
+          --gold:#D9A441; --gold2:#E8BC63; --goldsoft:rgba(217,164,65,.14);
+          --accent:#C0452C; --accent2:#D8553C; --accentink:#FFF3E2;
+          --green:#4CC07E; --greenbg:#173325; --greenline:rgba(76,192,126,.4);
+          --shadow:0 14px 34px rgba(0,0,0,.5);
+          --shadow-sm:0 4px 14px rgba(0,0,0,.4);
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{margin:0;background:var(--bg);color:var(--ink);
+        font-family:"Padauk","Noto Sans Myanmar",system-ui,sans-serif;
+        -webkit-font-smoothing:antialiased;line-height:1.65;text-rendering:optimizeLegibility}
+      button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.75rem}
+      button{font-family:inherit;cursor:pointer}
+      :focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+      img{display:block}
+      .serif{font-family:"Noto Serif Myanmar","Noto Sans Myanmar",serif}
+
+      /* ---------- top bar ---------- */
+      .topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);
+        backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+      .topbar-in{max-width:1180px;margin:0 auto;padding:.55rem 1rem;display:flex;align-items:center;gap:.9rem}
+      .brand{display:flex;align-items:baseline;gap:.5rem;text-decoration:none;color:var(--ink);white-space:nowrap}
+      .brand .mark{font-family:"Noto Serif Myanmar",serif;font-weight:800;font-size:1.05rem;letter-spacing:.02em}
+      .brand .mark em{font-style:normal;color:var(--gold)}
+      .brand .tag{font-size:.72rem;color:var(--ink3);letter-spacing:.14em}
+      .topnav{margin-left:auto;display:flex;gap:.25rem}
+      .topnav a{color:var(--ink2);text-decoration:none;font-size:.92rem;font-weight:600;
+        padding:.45rem .8rem;border-radius:999px;display:inline-flex;align-items:center;min-height:2.75rem}
+      .topnav a:hover{background:var(--goldsoft);color:var(--ink)}
+      @media (max-width:560px){ .brand .tag{display:none} .topnav a{padding:.45rem .55rem;font-size:.86rem} }
+
+      .wrap{max-width:1180px;margin:0 auto;padding:0 1rem 6.4rem}
+
+      /* ---------- hero ---------- */
+      .hero{margin-top:1.4rem;border-radius:22px;overflow:hidden;position:relative;
+        background:var(--bg2);border:1px solid var(--line);box-shadow:var(--shadow)}
+      .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28;filter:blur(2px) saturate(1.1)}
+      .hero-shade{position:absolute;inset:0;background:linear-gradient(100deg,var(--bg2) 30%,transparent 90%)}
+      @media (prefers-color-scheme: dark){ .hero-shade{background:linear-gradient(100deg,rgba(20,17,11,.94) 26%,rgba(20,17,11,.35) 90%)} }
+      .hero-in{position:relative;display:grid;grid-template-columns:250px 1fr;gap:2rem;padding:2rem;align-items:center}
+      .hero-cover{width:250px;aspect-ratio:2/3;border-radius:12px;box-shadow:var(--shadow);
+        border:1px solid var(--line);position:relative;overflow:hidden;background:var(--surface2)}
+      .hero-cover img,.big-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+      .cinit{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:1rem;text-align:center;
+        font-family:"Noto Serif Myanmar",serif;font-weight:800;color:#FFF7EA;font-size:1.25rem;line-height:1.7;
+        text-shadow:0 2px 12px rgba(0,0,0,.4)}
+      .card .cinit{font-size:.8rem;padding:.55rem;line-height:1.6}
+      .loadingbox{display:flex;flex-direction:column;align-items:center;gap:1rem;padding:3rem 1rem;color:var(--ink2);text-align:center}
+      .grid .loadingbox{grid-column:1/-1}
+      .loadspin{width:34px;height:34px;border-radius:50%;border:3px solid var(--goldsoft);border-top-color:var(--gold);
+        animation:rot .8s linear infinite;flex:none}
+      @media (prefers-reduced-motion: reduce){ .loadspin{animation:none} }
+      .kicker{display:inline-flex;align-items:center;gap:.45rem;font-size:.78rem;font-weight:700;letter-spacing:.12em;
+        color:var(--gold);text-transform:uppercase;line-height:2;padding-top:.2rem}
+      .kicker::before{content:"";width:26px;height:2px;background:var(--gold2);display:inline-block}
+      .hero h1{font-family:"Noto Serif Myanmar",serif;font-size:clamp(1.25rem,3.3vw,1.9rem);line-height:1.55;margin:.65rem 0 .4rem;font-weight:800}
+      .hero .byline{color:var(--ink2);font-size:.88rem;margin:0 0 .8rem}
+      .hero .desc{color:var(--ink2);max-width:56ch;margin:0 0 1.1rem;font-size:.92rem;line-height:1.9}
+      .meta-row{display:flex;flex-wrap:wrap;gap:.45rem .9rem;align-items:center;color:var(--ink2);font-size:.88rem;margin-bottom:1.2rem}
+      .meta-row .star{color:var(--gold);font-weight:700}
+      .pill{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);border-radius:999px;
+        padding:.18rem .65rem;font-size:.8rem;font-weight:600;color:var(--ink2);background:var(--surface)}
+      .pill.genre{color:var(--gold);border-color:var(--goldsoft);background:var(--goldsoft)}
+      .actions{display:flex;flex-wrap:wrap;gap:.6rem}
+      .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:12px;
+        padding:.6rem 1.25rem;font-size:.9rem;font-weight:700;border:1px solid transparent;text-decoration:none;
+        transition:transform .12s ease, background .15s ease, border-color .15s ease;min-height:3rem}
+      .btn:active{transform:scale(.98)}
+      .btn-primary{background:var(--accent);color:var(--accentink);box-shadow:var(--shadow-sm)}
+      .btn-primary:hover{background:var(--accent2)}
+      .btn-gold{background:var(--gold);color:#FFF8E8}
+      .btn-gold:hover{background:var(--gold2);color:#2A1F05}
+      .btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
+      .btn-ghost:hover{border-color:var(--gold2)}
+      .btn[disabled]{opacity:.65;cursor:wait}
+      .btn .spin{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-top-color:transparent;
+        animation:rot .7s linear infinite;display:inline-block}
+      @keyframes rot{to{transform:rotate(360deg)}}
+      @media (prefers-reduced-motion: reduce){ .btn .spin{animation:none} html{scroll-behavior:auto} }
+      @media (max-width:720px){
+        .hero-in{grid-template-columns:1fr;padding:1.4rem;gap:1.2rem}
+        .hero-cover{width:170px;margin:0 auto}
+        .hero{text-align:left}
+      }
+
+      /* ---------- offline badge ---------- */
+      .offline-badge{display:inline-flex;align-items:center;gap:.4rem;background:var(--greenbg);color:var(--green);
+        border:1px solid var(--greenline);border-radius:999px;padding:.3rem .75rem;font-size:.82rem;font-weight:700}
+      .offline-badge svg{flex:none}
+
+      /* ---------- sections ---------- */
+      .section{margin-top:2.6rem}
+      .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+      .section-head h2{font-family:"Noto Serif Myanmar",serif;font-size:1.12rem;margin:0;font-weight:700;line-height:1.4}
+      .section-head p{margin:.15rem 0 0;color:var(--ink3);font-size:.9rem}
+
+      .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+      .chip{border:1px solid var(--line);background:var(--surface);color:var(--ink2);border-radius:999px;
+        padding:.45rem 1rem;font-size:.9rem;font-weight:600;min-height:2.75rem}
+      .chip:hover{border-color:var(--gold2);color:var(--ink)}
+      .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+      .searchbar{display:flex;gap:.6rem;margin-bottom:1.2rem}
+      .searchbar input{flex:1;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);
+        padding:.6rem 1rem;font-size:1rem;font-family:inherit;min-height:3rem}
+      .searchbar input::placeholder{color:var(--ink3)}
+
+      .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:1.3rem 1.1rem}
+      @media (max-width:480px){ .grid{grid-template-columns:repeat(2,1fr);gap:1.1rem .8rem} }
+      .card{text-decoration:none;color:var(--ink);display:block}
+      .card .coverbox{position:relative;display:block;border-radius:12px;overflow:hidden;box-shadow:var(--shadow-sm);
+        border:1px solid var(--line);aspect-ratio:2/3;background:var(--surface2)}
+      .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+      .cinit.gone{display:none}
+      .card:hover img{transform:scale(1.045)}
+      @media (prefers-reduced-motion: reduce){ .card img{transition:none} .card:hover img{transform:none} }
+      .card .saved-flag{position:absolute;top:.5rem;left:.5rem;background:var(--green);color:#fff;font-size:.72rem;
+        font-weight:700;border-radius:999px;padding:.28rem .6rem;display:inline-flex;align-items:center;gap:.3rem;
+        box-shadow:0 4px 10px rgba(0,0,0,.3)}
+      .card h3{font-family:"Noto Serif Myanmar",serif;font-size:.86rem;line-height:1.5;margin:.6rem 0 .15rem;font-weight:700}
+      .card .cmeta{color:var(--ink3);font-size:.82rem;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+      .card .cmeta .star{color:var(--gold);font-weight:700}
+      .card .dl-mini{margin-top:.5rem;display:inline-flex;align-items:center;gap:.4rem;font-size:.82rem;font-weight:700;
+        color:var(--gold);background:none;border:1px solid var(--line);border-radius:9px;padding:.35rem .7rem;min-height:2.4rem}
+      .card .dl-mini:hover{border-color:var(--gold2);background:var(--goldsoft)}
+      .card .dl-mini.done{color:var(--green);border-color:var(--greenline);background:var(--greenbg)}
+      .card .card-btns{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.5rem}
+      .card .card-btns .dl-mini{margin-top:0}
+      .card .del-mini{display:inline-flex;align-items:center;gap:.35rem;font-size:.82rem;font-weight:700;
+        color:var(--accent);background:none;border:1px solid var(--line);border-radius:9px;padding:.35rem .7rem;min-height:2.4rem}
+      .card .del-mini:hover{border-color:var(--accent);background:var(--surface2)}
+      .empty{border:1px dashed var(--line);border-radius:16px;padding:2.2rem 1.2rem;text-align:center;color:var(--ink2);background:var(--surface)}
+      .empty .empty-ic{display:inline-flex;color:var(--gold);opacity:.85;margin-bottom:.4rem}
+      .empty h3{font-size:1.08rem;margin:.3rem 0 .45rem;font-weight:700}
+      .empty p{margin:0;color:var(--ink3);font-size:.92rem;line-height:1.9}
+
+      /* ---------- story view ---------- */
+      .backlink{display:inline-flex;align-items:center;gap:.4rem;color:var(--ink2);text-decoration:none;font-weight:600;
+        padding:.5rem .2rem;min-height:2.75rem}
+      .backlink:hover{color:var(--gold)}
+      .story-head{display:grid;grid-template-columns:230px 1fr;gap:2rem;margin-top:.6rem;align-items:start}
+      .story-head .big-cover{width:230px;aspect-ratio:2/3;border-radius:14px;box-shadow:var(--shadow);border:1px solid var(--line);
+        position:relative;overflow:hidden;background:var(--surface2)}
+      .story-head h1{font-family:"Noto Serif Myanmar",serif;font-size:clamp(1.2rem,3vw,1.65rem);line-height:1.55;margin:.35rem 0 .4rem;font-weight:800}
+      .story-head .desc{color:var(--ink2);line-height:2;max-width:62ch}
+      @media (max-width:720px){ .story-head{grid-template-columns:1fr} .story-head .big-cover{width:180px;margin:0 auto} }
+      .chaplist{margin-top:1.8rem;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+      .chaplist a{display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;color:var(--ink);text-decoration:none;
+        border-bottom:1px solid var(--line);min-height:3.4rem}
+      .chaplist a:last-child{border-bottom:none}
+      .chaplist a:hover{background:var(--surface2)}
+      .chaplist .no{font-family:"Noto Serif Myanmar",serif;font-weight:800;color:var(--gold);font-size:.95rem;width:2rem;text-align:center;flex:none}
+      .chaplist .ct{font-weight:600}
+      .chaplist .cgo{margin-left:auto;color:var(--ink3);flex:none}
+
+      /* ---------- reader ---------- */
+      .readerbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);
+        backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+      .readerbar-in{max-width:760px;margin:0 auto;padding:.5rem 1rem;display:flex;align-items:center;gap:.5rem}
+      .readerbar .rtitle{font-weight:700;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .readerbar .sp{flex:1}
+      .iconbtn{display:inline-flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;border-radius:10px;
+        border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:800;font-size:1rem;flex:none}
+      .iconbtn:hover{border-color:var(--gold2)}
+      .progress{height:3px;background:var(--line)}
+      .progress i{display:block;height:100%;background:var(--gold2);width:0%}
+      .reader{max-width:760px;margin:0 auto;padding:2rem 1.2rem 3rem}
+      .reader .chap-kicker{color:var(--gold);font-weight:700;font-size:.85rem;letter-spacing:.1em;text-align:center}
+      .reader h1{font-family:"Noto Serif Myanmar",serif;text-align:center;font-size:clamp(1.1rem,3.2vw,1.5rem);
+        line-height:1.5;margin:.6rem 0 2rem;font-weight:800}
+      .reader .body p{font-family:"Noto Serif Myanmar",serif;font-size:var(--readsize);line-height:2.15;margin:0 0 1.6em;font-weight:500}
+      .chapnav{display:flex;gap:.6rem;justify-content:space-between;margin-top:2.5rem;flex-wrap:wrap}
+      .endnote{text-align:center;color:var(--ink3);margin-top:2.5rem;font-size:.9rem}
+
+      /* ---------- toast & footer ---------- */
+      .toast{position:fixed;left:50%;bottom:5.6rem;transform:translate(-50%,140%);z-index:60;max-width:min(92vw,480px);
+        background:var(--ink);color:var(--bg);border-radius:14px;padding:.85rem 1.2rem;font-size:.95rem;font-weight:600;
+        box-shadow:var(--shadow);display:flex;gap:.6rem;align-items:center;
+        visibility:hidden;transition:transform .3s ease,visibility 0s .3s}
+      .toast.show{transform:translate(-50%,0);visibility:visible;transition:transform .3s ease,visibility 0s 0s}
+      .toast .ok{color:var(--green);flex:none}
+      .modal-backdrop{position:fixed;inset:0;z-index:80;background:rgba(20,14,4,.55);
+        display:flex;align-items:center;justify-content:center;padding:1rem}
+      .modal{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+        max-width:420px;width:100%;padding:1.4rem}
+      .modal h3{font-family:"Noto Serif Myanmar",serif;margin:0 0 .5rem;font-size:1.05rem;line-height:1.5}
+      .modal p{color:var(--ink2);margin:0 0 1.2rem;font-size:.92rem;line-height:1.9}
+      .modal-actions{display:flex;gap:.6rem;justify-content:flex-end;flex-wrap:wrap}
+      .btn-danger{background:var(--accent);color:var(--accentink);box-shadow:var(--shadow-sm)}
+      .btn-danger:hover{background:var(--accent2)}
+      @media (prefers-color-scheme: dark){ .toast .ok{color:#4CC07E} }
+      footer{border-top:1px solid var(--line);margin-top:3.5rem}
+      .foot-in{max-width:1180px;margin:0 auto;padding:1.6rem 1rem 5.4rem;color:var(--ink3);font-size:.88rem;
+        display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between}
+      .foot-in b{color:var(--ink2)}
+      /* ---------- bottom bar ---------- */
+      .bottombar{position:fixed;left:0;right:0;bottom:0;z-index:50;
+        background:color-mix(in srgb,var(--surface) 93%,transparent);
+        backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+        border-top:1px solid var(--line);
+        padding-bottom:env(safe-area-inset-bottom)}
+      .bottombar-in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+      .bb-item{appearance:none;background:none;border:0;color:var(--ink3);
+        display:flex;flex-direction:column;align-items:center;gap:.15rem;
+        padding:.55rem .2rem .6rem;font-size:.72rem;font-weight:700;font-family:inherit;
+        min-height:3.9rem;position:relative}
+      .bb-item svg{width:22px;height:22px}
+      .bb-item.on{color:var(--gold)}
+      .bb-item .bb-dot{position:absolute;top:.5rem;right:calc(50% - 1.4rem);
+        width:.55rem;height:.55rem;border-radius:50%;background:var(--gold2)}
+
+      /* ---------- premium & profile ---------- */
+      .wallet{background:var(--surface);border:1px solid var(--line);border-radius:18px;
+        box-shadow:var(--shadow-sm);padding:1.4rem;text-align:center;margin-bottom:1.4rem}
+      .wallet .coin-big{font-family:"Noto Serif Myanmar",serif;font-size:1rem;font-weight:800;color:var(--gold)}
+      .wallet .coin-sub{color:var(--ink3);font-size:.88rem;margin-top:.1rem}
+      /* MCoin logo: နာမည်အတိုင်း "M" ပါတဲ့ ရွှေရောင် ဒင်္ဂါး (🪙 emoji အစား) —
+         em အခြေခံမို့ စာလုံးအရွယ်အလိုက် အလိုအလျောက် ကြီး/သေးတယ် */
+      .mcoin-logo{width:1.1em;height:1.1em;vertical-align:-.15em}
+      .plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin:1rem 0}
+      .plan{background:var(--surface);border:1px solid var(--line);border-radius:16px;
+        padding:1.2rem 1rem;text-align:center;box-shadow:var(--shadow-sm);
+        position:relative;cursor:pointer;transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}
+      /* Plan ၃ ခု အရောင် ၃ မျိုး — ၁ လ အပြာ၊ ၂ လ ရွှေ၊ ၃ လ ခရမ်း */
+      .plan.p1{--pc:#3b82c4;--pct:#fff}
+      .plan.p2{--pc:var(--gold2);--pct:#2A1F05}
+      .plan.p3{--pc:#8b5cf6;--pct:#fff}
+      .plan .months{font-family:"Noto Serif Myanmar",serif;font-weight:800;font-size:1.05rem;color:var(--pc)}
+      .plan .price{font-size:1.25rem;font-weight:800;color:var(--pc);margin:.3rem 0}
+      .plan .save{font-size:.8rem;color:var(--green);font-weight:700;min-height:1.2rem}
+      .plan .btn{width:100%;margin-top:.7rem;background:var(--pc);border-color:var(--pc);color:var(--pct)}
+      .plan .btn:hover{filter:brightness(1.08)}
+      /* ရွေးထားတဲ့ plan ကို ကွက် (✓ အမှတ် + အရောင်ဘောင်) က လိုက်ပြောင်းပြတယ် */
+      .plan.selected{border-color:var(--pc);box-shadow:0 0 0 2px var(--pc),var(--shadow-sm);
+        background:color-mix(in srgb,var(--pc) 7%,var(--surface))}
+      .plan-check{position:absolute;top:-.55rem;right:-.35rem;width:1.5rem;height:1.5rem;border-radius:50%;
+        background:var(--pc);color:var(--pct);display:flex;align-items:center;justify-content:center;
+        font-size:.85rem;font-weight:800;opacity:0;transform:scale(.5);
+        transition:opacity .2s ease,transform .2s ease;box-shadow:var(--shadow-sm);pointer-events:none}
+      .plan.selected .plan-check{opacity:1;transform:scale(1)}
+      /* ဖုန်းမှာလည်း 3 ကွက် ဘယ်ညာ တစ်တန်းတည်း ပြတယ် (စတုရန်းအကွက် ပုံစံ) —
+         base rule တွေရဲ့ အောက်မှာ ထားရတယ် (မဟုတ်ရင် base က phone rule ကို လွှမ်းသွားမယ်) */
+      @media (max-width:560px){
+        .plan-grid{gap:.5rem}
+        .plan{padding:.8rem .4rem}
+        .plan .months{font-size:.9rem}
+        .plan .price{font-size:.95rem;line-height:1.2}
+        .plan .save{font-size:.72rem;min-height:1rem}
+        .plan .btn{font-size:.85rem;padding:.4rem .1rem;min-height:2.4rem;margin-top:.5rem}
+      }
+      .prem-status{display:flex;align-items:center;gap:.7rem;background:var(--goldsoft);
+        border:1px solid var(--goldsoft);border-radius:14px;padding:.9rem 1.1rem;margin-bottom:1.2rem}
+      .prem-status .crown{color:var(--gold);flex:none}
+      .prem-status .crown svg,.prow-status .crown svg{display:block}
+      .benefits{list-style:none;margin:0 0 1.2rem;padding:0;color:var(--ink2);line-height:2.1}
+      /* MCoin Transfer — Premium tab */
+      .xfer{margin-top:1.2rem}
+      .xfer-row{display:flex;gap:.5rem;margin-top:.55rem}
+      .xfer-row input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:.55rem .8rem;font-size:1rem;font-family:inherit;min-height:2.8rem}
+      .xfer-row .btn{flex:none}
+      .xfer-hist{list-style:none;margin:.5rem 0 0;padding:0}
+      .xfer-hist li{display:flex;align-items:center;gap:.6rem;padding:.55rem 0;border-bottom:1px solid var(--line);font-size:.88rem}
+      .xfer-hist li:last-child{border-bottom:0}
+      .xfer-hist .xh-dir{flex:none;width:1.6rem;height:1.6rem;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;background:var(--goldsoft);color:var(--gold)}
+      .xfer-hist .xh-amt{margin-left:auto;font-weight:800;white-space:nowrap}
+      .xfer-hist .xh-amt.in{color:#2e9e5a}
+      .xfer-hist .xh-amt.out{color:var(--ink3)}
+      .xfer-hist .xh-sub{font-size:.78rem;color:var(--ink3)}
+      .qr-box{background:#fff;border-radius:12px;padding:1rem;display:flex;justify-content:center;margin:.8rem 0}
+      .qr-box img{display:block}
+      #scanVideo{width:100%;border-radius:12px;background:#000;aspect-ratio:4/3;object-fit:cover}
+      .benefits li::before{content:"✓ ";color:var(--gold);font-weight:800}
+      .avatar{width:84px;height:84px;border-radius:50%;background:var(--goldsoft);color:var(--gold);
+        display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto .8rem;
+        border:1px solid var(--goldsoft)}
+      /* Profile: ကတ်တစ်ခုတည်းမှာ အကုန်မြင်ရတဲ့ ကျစ်လစ်တဲ့ ပုံစံ */
+      .profile-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm);overflow:hidden}
+      .prow{padding:.85rem 1rem;border-bottom:1px solid var(--line)}
+      .prow:last-child{border-bottom:0}
+      .prow-id{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+      .rid-mid{font-size:1rem;min-width:0;flex:1;white-space:nowrap}
+      .prow-id .pill{margin-left:auto;align-self:flex-start;flex:none;font-size:.75rem;padding:.15rem .55rem}
+      .prow-id-subrow{padding:.45rem 0 0 4.05rem;font-size:.82rem;color:var(--ink3);line-height:1.45}
+      .avatar-sm{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#f7d774,#d9a521);color:#5c4a00;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:800;flex:none;font-family:"Noto Serif Myanmar",serif}
+      .avatar-sm svg{width:100%;height:100%;display:block}
+      .prow-id-tx{min-width:0;flex:1}
+      .prow-id-top{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+      .prow-id-top b{font-size:1.08rem}
+      .prow-id-sub{font-size:.82rem;color:var(--ink3);margin-top:.3rem;line-height:1.45}
+      .rid-btn{appearance:none;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;white-space:nowrap}
+      .prow-wallet{display:flex;align-items:center;justify-content:space-between;gap:.8rem}
+      .prow-coin{font-family:"Noto Serif Myanmar",serif;font-size:1rem;font-weight:800;color:var(--gold);white-space:nowrap}
+      .prow-coin-sub{font-size:.8rem;color:var(--ink3);margin-top:.1rem}
+      .prow-wallet .btn{flex:none;white-space:nowrap;padding:.55rem .9rem;font-size:.9rem}
+      .prow-title{font-weight:700;font-size:.95rem;margin-bottom:.5rem}
+      .prow-redeem{display:flex;gap:.5rem}
+      .prow-redeem input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:.55rem .8rem;font-size:1rem;font-family:inherit;min-height:2.8rem}
+      .prow-redeem .btn{flex:none}
+      .prow-hint{font-size:.78rem;color:var(--ink3);margin-top:.45rem;line-height:1.45}
+      .prow-backup-code{display:flex;gap:.5rem;align-items:center;margin-top:.55rem}
+      .prow-backup-code b{flex:1;min-width:0;text-align:center;font-size:1.3rem;letter-spacing:.22em;border:1px dashed var(--gold);border-radius:12px;padding:.5rem .4rem}
+      .prow-backup-code .btn{flex:none}
+      .prow-status{display:flex;align-items:center;gap:.6rem;font-size:.9rem;line-height:1.45}
+      .prow-status .crown{color:var(--gold);flex:none}
+      .prow-stats{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+      .prow-stats .stat{padding:.5rem .4rem}
+      .prow-stats .stat b{font-size:1.05rem}
+      .prow-lang{display:flex;align-items:center;justify-content:space-between;gap:.8rem}
+      .prow-lang .prow-title{margin-bottom:0}
+      .lang-seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
+      .lang-seg button{border:0;background:transparent;color:var(--ink2);font:inherit;font-size:.88rem;font-weight:700;padding:.45rem .95rem;cursor:pointer}
+      .lang-seg button.on{background:var(--gold);color:#FFF8E8}
+      /* Reader: စာရေးသူရဲ့ avatar + နာမည် (အခန်းခေါင်းစဉ်အောက်) */
+      .reader-author{display:flex;align-items:center;gap:.6rem;margin:0 0 1.3rem;color:var(--ink2);font-size:.92rem}
+      .reader-author .avatar-sm{width:36px;height:36px;font-size:1rem;flex:none}
+      .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin:1.2rem 0}
+      .stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:.9rem .5rem;text-align:center}
+      .stat b{display:block;font-size:1.15rem}
+      .stat span{font-size:.78rem;color:var(--ink3)}
+      .prem-lock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+        gap:.3rem;background:rgba(20,14,4,.55);color:#FFF7EA;font-weight:700;font-size:.85rem;text-align:center;padding:.5rem}
+      .prem-lock .lk{font-size:1.4rem}
+      .prem-tag{position:absolute;top:.5rem;right:.5rem;background:var(--gold);color:#FFF8E8;font-size:.72rem;
+        font-weight:800;border-radius:999px;padding:.28rem .6rem;display:inline-flex;align-items:center;gap:.3rem;
+        box-shadow:0 4px 10px rgba(0,0,0,.3)}
+      [hidden]{display:none !important}
+    </style>
+<style id="qc-preview">
+/* Quill & Chronicle preview — preview only, layout + maroon top bar */
+.qc-badge{position:sticky;top:0;z-index:99;display:block;text-align:center;height:24px;line-height:14px;background:linear-gradient(135deg,#D9A441,#A5760F);color:#2A1F05;font-weight:800;font-size:11px;letter-spacing:.14em;padding:5px 14px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.topbar{top:24px}
+.topbar{background:var(--accent);border-bottom-color:rgba(0,0,0,.22)}
+.topbar .brand{color:#FFF7EA}
+.topbar .brand .mark em{color:#FFD98A}
+.topbar .brand .tag{color:rgba(255,247,234,.72)}
+.topnav a{color:#FFE9D6}
+.topnav a:hover{background:rgba(255,255,255,.16);color:#fff}
+.qc-spot{margin-top:1.4rem;background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:1.6rem}
+.qc-spot-in{display:grid;grid-template-columns:170px 1fr 1fr;gap:1.6rem;align-items:center}
+.qc-author-img{width:170px;aspect-ratio:3/4;object-fit:cover;border-radius:14px;box-shadow:var(--shadow-sm);border:1px solid var(--line)}
+.qc-spot h2{font-family:"Noto Serif Myanmar",serif;font-size:1.5rem;margin:.4rem 0 .3rem;font-weight:800}
+.qc-bio{color:var(--ink2);font-size:.92rem;line-height:1.9;margin:0 0 1rem}
+.qc-books{display:flex;gap:.7rem;overflow-x:auto;padding-bottom:.3rem;scrollbar-width:none}
+.qc-books::-webkit-scrollbar{display:none}
+.qc-book{flex:0 0 104px;text-decoration:none;color:var(--ink)}
+.qc-book img{width:104px;aspect-ratio:2/3;object-fit:cover;border-radius:10px;box-shadow:var(--shadow-sm);border:1px solid var(--line)}
+.qc-book span{display:block;font-size:.8rem;font-weight:700;margin-top:.4rem;line-height:1.5}
+.qc-book small{color:var(--gold);font-size:.75rem;font-weight:700}
+.qc-cats{margin-top:1.6rem}
+.qc-cats h2{font-family:"Noto Serif Myanmar",serif;font-size:1.15rem;margin:0 0 .8rem;font-weight:800}
+.qc-catgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.qc-cat{position:relative;display:block;border-radius:16px;overflow:hidden;text-decoration:none;aspect-ratio:16/10;box-shadow:var(--shadow-sm);border:1px solid var(--line)}
+.qc-cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.qc-cat::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(20,12,4,.82))}
+.qc-cat span{position:absolute;left:.8rem;bottom:1.7rem;z-index:1;color:#FFF7EA;font-weight:800;font-size:.95rem}
+.qc-cat small{position:absolute;left:.8rem;bottom:.6rem;z-index:1;color:#FFD98A;font-size:.75rem;font-weight:700}
+@media(max-width:720px){
+.qc-spot-in{grid-template-columns:1fr;text-align:center}
+.qc-author-img{margin:0 auto;width:150px}
+.qc-spot .kicker{justify-content:center}
+.qc-catgrid{gap:.5rem}
+.qc-cat span{font-size:.8rem;left:.5rem;bottom:1.5rem}
+.qc-cat small{left:.5rem}
+}
+</style>
+  </head>
+  <body>
+    <div class="qc-badge">PREVIEW</div>
+    <header class="topbar">
+      <div class="topbar-in">
+        <a class="brand" href="#" id="brandHome"><span class="mark">MM <em>Stories</em></span><span class="tag" data-i18n="appTag">မြန်မာဝတ္ထုများ</span></a>
+        <nav class="topnav">
+          <a href="#library" data-i18n="navLibrary">စာကြည့်တိုက်</a>
+          <a href="#library" id="navSaved">Offline ရပြီး</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ============ HOME VIEW ============ -->
+    <main id="homeView" class="wrap">
+<section class="qc-spot" id="authorSpot">
+<div class="qc-spot-in">
+<img class="qc-author-img" src="./author.jpg" alt="MOE HTET" />
+<div>
+<span class="kicker">Author Spotlight</span>
+<h2 class="serif">MOE HTET</h2>
+<p class="qc-bio">မြန်မာဝတ္ထုကောင်းများ စုစည်းမျှဝေနေသူ — အချစ်ဝတ္ထုနှင့် BL ဇာတ်လမ်းများ</p>
+<a class="btn btn-primary" href="#library">Read Moe's Stories</a>
+</div>
+<div class="qc-books">
+<a class="qc-book" href="#" data-open="smx8tiquv"><img src="https://drive.google.com/thumbnail?id=1NpglCnWPXZ0eCAG4DuR-Ih9VHHJNYuKM&amp;sz=w400" alt="" /><span>ဆိုင်ကယ် ကယ်ရီ</span><small>Read Now</small></a>
+<a class="qc-book" href="#" data-open="smx1uoxsy"><img src="https://drive.google.com/thumbnail?id=1WjH3jjo-qmJMfE23BWjzHTtYmtjlFaEY&amp;sz=w400" alt="" /><span>Foreigner နှင့် Public Sex</span><small>Read Now</small></a>
+<a class="qc-book" href="#" data-open="smx1nh4a8"><img src="https://drive.google.com/thumbnail?id=10CQetrXpMlMdUSlg9HEDOf0Rh4NJErDA&amp;sz=w400" alt="" /><span>ကုတင်ပေါ်က မျက်ရည်</span><small>Read Now</small></a>
+<a class="qc-book" href="#" data-open="smx1milwd"><img src="https://drive.google.com/thumbnail?id=1yvmwJCP_0njcY-NPVmOi48_IP-A7XX0B&amp;sz=w400" alt="" /><span>ကုတင်ပေါ်က မျက်ရည်</span><small>Read Now</small></a>
+</div>
+</div>
+</section>
+<section class="qc-cats">
+<h2 class="serif">Explore by Category</h2>
+<div class="qc-catgrid">
+<a class="qc-cat" href="#library" data-genre="အားလုံး"><img src="https://drive.google.com/thumbnail?id=1NpglCnWPXZ0eCAG4DuR-Ih9VHHJNYuKM&amp;sz=w400" alt="" /><span>အားလုံး</span><small>4 Stories</small></a>
+<a class="qc-cat" href="#library" data-genre="BL"><img src="https://drive.google.com/thumbnail?id=1WjH3jjo-qmJMfE23BWjzHTtYmtjlFaEY&amp;sz=w400" alt="" /><span>BL</span><small>3 Stories</small></a>
+<a class="qc-cat" href="#library" data-genre="အချစ်ဝတ္ထု"><img src="https://drive.google.com/thumbnail?id=1NpglCnWPXZ0eCAG4DuR-Ih9VHHJNYuKM&amp;sz=w400" alt="" /><span>အချစ်ဝတ္ထု</span><small>1 Story</small></a>
+</div>
+</section>
+
+      <section class="hero" id="heroSlot"></section>
+
+      <section class="section" id="savedSection" hidden>
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="savedTitle">Offline ဖတ်ဖို့ သိမ်းထားသော ဝတ္ထုများ</h2>
+            <p id="savedSub">Download လုပ်ထားပြီး — အင်တာနက် မရှိလည်း ဖွင့်ဖတ်နိုင်ပါပြီ</p>
+          </div>
+        </div>
+        <div class="grid" id="savedGrid"></div>
+      </section>
+
+      <section class="section" id="library">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="libTitle">စာကြည့်တိုက်</h2>
+            <p data-i18n="libSub">အမျိုးအစားအလိုက် ရွေးဖတ်နိုင်ပါတယ် — Download လုပ်ပြီး offline လည်း ဖတ်နိုင်ပါတယ်</p>
+          </div>
+        </div>
+        <div class="searchbar">
+          <input id="searchInput" type="search" data-i18n-ph="searchPh" placeholder="ဝတ္ထု အမည် ရှာရန်…" data-i18n-aria="searchLabel" aria-label="ဝတ္ထု ရှာရန်" />
+        </div>
+        <div class="chips" id="genreChips"></div>
+        <div class="grid" id="storyGrid"></div>
+        <div class="empty" id="emptyState" data-i18n="emptySearch" hidden>ရှာတွေ့တာ မရှိပါ — အခြား အမည် သို့မဟုတ် အမျိုးအစား စမ်းကြည့်ပါ။</div>
+      </section>
+    </main>
+
+    <!-- ============ DOWNLOAD VIEW ============ -->
+    <main id="downloadView" class="wrap" hidden>
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="dlTitle">Download လုပ်ထားသော ဝတ္ထုများ</h2>
+            <p data-i18n="dlSub">Offline ဖတ်လို့ရပြီ — အင်တာနက် မလိုပါ</p>
+          </div>
+        </div>
+        <div class="grid" id="downloadGrid"></div>
+        <div class="empty" id="downloadEmpty" hidden>
+          <span class="empty-ic"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg></span>
+          <h3 class="serif" data-i18n="dlEmptyTitle">Download လုပ်ထားတာ မရှိသေးပါ</h3>
+          <p data-i18n="dlEmptyText">Library ကနေ ဝတ္ထုတစ်ခုကို Download လုပ်လိုက်ရင် ဒီမှာ ပေါ်လာပါမယ်။</p>
+          <p style="margin-top:1rem"><button type="button" class="btn btn-gold" data-tab="library" data-i18n="dlEmptyBtn">စာကြည့်တိုက်သို့ သွားမယ်</button></p>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ PREMIUM VIEW ============ -->
+    <main id="premiumView" class="wrap" hidden>
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;color:var(--gold)"><path d="M3 8l4.2 3.5L12 5l4.8 6.5L21 8l-1.6 9.5H4.6L3 8z"/></svg> Premium</h2>
+            <p data-i18n="premSub">MCoin နဲ့ Premium ဝယ်ပြီး Premium ဝတ္ထုတွေ ဖတ်ပါ</p>
+          </div>
+        </div>
+        <div id="premiumBody"></div>
+      </section>
+    </main>
+
+    <!-- ============ PROFILE VIEW ============ -->
+    <main id="profileView" class="wrap" hidden>
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>Profile</h2>
+            <p data-i18n="profSub">ကိုယ့်ရဲ့ MCoin နဲ့ Premium အခြေအနေ</p>
+          </div>
+        </div>
+        <div id="profileBody"></div>
+      </section>
+    </main>
+
+    <!-- ============ STORY VIEW ============ -->
+    <main id="storyView" class="wrap" hidden></main>
+
+    <!-- ============ READER VIEW ============ -->
+    <div id="readerView" hidden>
+      <div class="readerbar">
+        <div class="readerbar-in">
+          <button class="iconbtn" id="readerBack" data-i18n-aria="backAria" aria-label="နောက်သို့">←</button>
+          <span class="rtitle" id="readerTitle"></span>
+          <span class="sp"></span>
+          <button class="iconbtn" id="fontDown" data-i18n-aria="fontDownAria" aria-label="စာလုံး သေးရန်">A−</button>
+          <button class="iconbtn" id="fontUp" data-i18n-aria="fontUpAria" aria-label="စာလုံး ကြီးရန်">A+</button>
+        </div>
+        <div class="progress"><i id="readProgress"></i></div>
+      </div>
+      <article class="reader">
+        <div class="chap-kicker" id="chapKicker"></div>
+        <h1 id="chapTitle"></h1>
+        <div class="reader-author" id="readerAuthor" hidden></div>
+        <div class="body" id="chapBody"></div>
+        <div class="chapnav">
+          <button class="btn btn-ghost" id="prevChap" data-i18n="prevChap">← အခန်း အရင်</button>
+          <button class="btn btn-ghost" id="chapListBtn" data-i18n="chapList">အခန်းစာရင်း</button>
+          <button class="btn btn-primary" id="nextChap" data-i18n="nextChap">နောက် အခန်း →</button>
+        </div>
+        <p class="endnote" id="endNote"></p>
+      </article>
+    </div>
+
+    <footer id="siteFooter">
+      <div class="foot-in">
+        <span><b>MM Stories</b> — <span data-i18n="footTag">မြန်မာ ဝတ္ထုကောင်းများ စုစည်းရာ</span></span>
+        <span>mmstoriesweb.from-mm.dev</span>
+      </div>
+    </footer>
+
+    <nav class="bottombar" id="bottomBar" data-i18n-aria="bbAria" aria-label="အောက်ဘား">
+      <div class="bottombar-in">
+        <button type="button" class="bb-item on" data-tab="library" aria-label="Library">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+          <span>Library</span>
+        </button>
+        <button type="button" class="bb-item" data-tab="download" aria-label="Download">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>
+          <span>Download</span>
+        </button>
+        <button type="button" class="bb-item" data-tab="premium" aria-label="Premium">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.2 3.5L12 5l4.8 6.5L21 8l-1.6 9.5H4.6L3 8z"/></svg>
+          <span>Premium</span><span class="bb-dot" id="premDot" hidden></span>
+        </button>
+        <button type="button" class="bb-item" data-tab="profile" aria-label="Profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>
+          <span>Profile</span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="modal-backdrop" id="confirmDel" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirmDelTitle">
+        <h3 id="confirmDelTitle" data-i18n="delTitle">Offline ကနေ ဖျက်မလား?</h3>
+        <p id="confirmDelText"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="confirmDelCancel" data-i18n="delCancel">မဖျက်တော့ဘူး</button>
+          <button type="button" class="btn btn-danger" id="confirmDelOk" data-i18n="delOk">✕ ဖျက်မယ်</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="confirmBuy" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirmBuyTitle">
+        <h3 id="confirmBuyTitle" data-i18n="buyTitle">Premium ဝယ်မလား?</h3>
+        <p id="confirmBuyText"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="confirmBuyCancel" data-i18n="buyCancel">မဝယ်သေးဘူး</button>
+          <button type="button" class="btn btn-gold" id="confirmBuyOk" data-i18n="buyOk">ဟုတ်ကဲ့၊ ဝယ်မယ်</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="confirmXfer" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirmXferTitle">
+        <h3 id="confirmXferTitle" data-i18n="xferConfirmTitle">လွှဲမလား?</h3>
+        <p id="confirmXferText"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="confirmXferCancel" data-i18n="xferCancel">မလွှဲသေးဘူး</button>
+          <button type="button" class="btn btn-gold" id="confirmXferOk" data-i18n="xferOkBtn">ဟုတ်ကဲ့၊ လွှဲမယ်</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="qrModal" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+        <h3 id="qrTitle" data-i18n="xferQrTitle">ကိုယ့် RID QR</h3>
+        <div class="qr-box" id="qrBox"></div>
+        <p style="text-align:center"><b class="serif" id="qrRidText"></b></p>
+        <p style="color:var(--ink2);font-size:.88rem;text-align:center" data-i18n="xferQrHint">သူငယ်ချင်းက ဒီ QR ကို Scan ဖတ်ပြီး MCoin လွှဲလို့ရပါတယ်</p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="qrClose" data-i18n="xferClose">ပိတ်မယ်</button>
+          <button type="button" class="btn btn-gold" id="qrCopy" data-i18n="xferCopyRid">RID ကူးယူမယ်</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="scanModal" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="scanTitle">
+        <h3 id="scanTitle" data-i18n="xferScanTitle">QR Scan ဖတ်မယ်</h3>
+        <video id="scanVideo" playsinline muted></video>
+        <p style="color:var(--ink2);font-size:.88rem" data-i18n="xferScanHint">သူငယ်ချင်းရဲ့ RID QR ကို ကင်မရာနဲ့ ချိန်ပါ</p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="scanClose" data-i18n="xferClose">ပိတ်မယ်</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+/**
+ * Minified by jsDelivr using Terser v5.37.0.
+ * Original file: /npm/qrcode-generator@1.4.4/qrcode.js
+ *
+ * Do NOT use SRI with dynamically generated files! More information: https://www.jsdelivr.com/using-sri-with-dynamic-files
+ */
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,(function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1}))},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}((function(){return qrcode}));
+//# sourceMappingURL=/sm/26b4b0d0b1e283d6b3ec9857ac597d7a60c76ac17be1ef4c965f03086de426bb.map
+    </script>
+    <script>
+      "use strict";
+      /* ================= helpers ================= */
+      var $ = function (s, el) { return (el || document).querySelector(s); };
+
+      /* ================= Language (Myanmar / English) =================
+         UI စာသားတွေ (ဝတ္ထု အကြောင်းအရာ မဟုတ်ပါ) ကို မြန်မာ/အင်္ဂလိပ်
+         ပြောင်းလို့ရတယ်။ ရွေးချယ်မှုကို localStorage ထဲ သိမ်းတယ်။
+         Profile ထဲက Language Settings ကနေ ပြောင်းတယ်။ */
+      var LANG_KEY = "mmstories_lang_v1";
+      var I18N = {
+        my: {
+          docTitle: "MM Stories — မြန်မာဝတ္ထုများ",
+          appTag: "မြန်မာဝတ္ထုများ",
+          navLibrary: "စာကြည့်တိုက်",
+          savedTitle: "Offline ဖတ်ဖို့ သိမ်းထားသော ဝတ္ထုများ",
+          savedSubDefault: "Download လုပ်ထားပြီး — အင်တာနက် မရှိလည်း ဖွင့်ဖတ်နိုင်ပါပြီ",
+          savedSubCount: "ဝတ္ထု {n} ပုဒ် သိမ်းထားပြီး — နှိပ်လိုက်တာနဲ့ တန်း ဖတ်နိုင်ပါတယ်၊ အင်တာနက် မလိုပါ",
+          libTitle: "စာကြည့်တိုက်",
+          libSub: "အမျိုးအစားအလိုက် ရွေးဖတ်နိုင်ပါတယ် — Download လုပ်ပြီး offline လည်း ဖတ်နိုင်ပါတယ်",
+          searchPh: "ဝတ္ထု အမည် ရှာရန်…",
+          searchLabel: "ဝတ္ထု ရှာရန်",
+          emptySearch: "ရှာတွေ့တာ မရှိပါ — အခြား အမည် သို့မဟုတ် အမျိုးအစား စမ်းကြည့်ပါ။",
+          dlTitle: "Download လုပ်ထားသော ဝတ္ထုများ",
+          dlSub: "Offline ဖတ်လို့ရပြီ — အင်တာနက် မလိုပါ",
+          dlEmptyTitle: "Download လုပ်ထားတာ မရှိသေးပါ",
+          dlEmptyText: "Library ကနေ ဝတ္ထုတစ်ခုကို Download လုပ်လိုက်ရင် ဒီမှာ ပေါ်လာပါမယ်။",
+          dlEmptyBtn: "စာကြည့်တိုက်သို့ သွားမယ်",
+          premSub: "MCoin နဲ့ Premium ဝယ်ပြီး Premium ဝတ္ထုတွေ ဖတ်ပါ",
+          profSub: "ကိုယ့်ရဲ့ MCoin နဲ့ Premium အခြေအနေ",
+          backAria: "နောက်သို့",
+          fontDownAria: "စာလုံး သေးရန်",
+          fontUpAria: "စာလုံး ကြီးရန်",
+          prevChap: "← အခန်း အရင်",
+          chapList: "အခန်းစာရင်း",
+          nextChap: "နောက် အခန်း →",
+          nextChapDone: "ပြီး — အဆုံးသို့",
+          footTag: "မြန်မာ ဝတ္ထုကောင်းများ စုစည်းရာ",
+          bbAria: "အောက်ဘား",
+          delTitle: "Offline ကနေ ဖျက်မလား?",
+          delCancel: "မဖျက်တော့ဘူး",
+          delOk: "✕ ဖျက်မယ်",
+          delConfirm: "“{title}” ကို Offline သိမ်းထားတာထဲကနေ ဖျက်ပါမယ်။ Site ပေါ်က ဝတ္ထု မပျောက်ပါ — နောက်မှ ပြန် Download လုပ်လို့ ရပါတယ်။",
+          delDone: "“{title}” ကို Offline ကနေ ဖျက်လိုက်ပါပြီ",
+          freeBookToast: "“{title}” က သင့်ရဲ့ Free တအုပ်ပါ 📖",
+          checkinDone: "ဒီနေ့ Check In လုပ်ပြီးပါပြီ — မနက်ဖြန် ပြန်လာပါ 🙏",
+          checkinOk: "Check In အောင်မြင်ပါပြီ — +10 MCoin ရပြီ 🎉",
+          notEnough: "MCoin မလုံလောက်ပါ — Check In လုပ်ပြီး စုပါ 🙏 (လိုအပ်တာ {price} MCoin)",
+          premBought: "Premium ရပြီ! {until} အထိ သုံးလို့ရပါတယ်",
+          codeEnter: "Code ရိုက်ထည့်ပါ 🙏",
+          codeWrong: "Code မှားနေတယ် 😅 — ပြန်စစ်ကြည့်ပါ",
+          codeUsed: "ဒီ Code ကို ဒီဖုန်းမှာ သုံးပြီးပါပြီ 🙏",
+          codeOk: "🎉 {amount} MCoin ရပြီ!",
+          liteDlBlocked: "Lite အဖွဲ့ဝင်က Free တအုပ်ပဲ Download လုပ်လို့ရပါတယ် — တခြား ဝတ္ထုတွေ ဖတ်ချင်ရင် Premium ဝယ်ပါ",
+          dlFreeBook: "“{title}” က သင့်ရဲ့ Free တအုပ်ပါ 📖 — Download လုပ်ပြီးပါပြီ",
+          dlDone: "“{title}” ကို Download လုပ်ပြီးပါပြီ — Offline ဖတ်လို့ရပါပြီ",
+          dlNoSpace: "ဒီ session အတွက်တော့ ဖတ်လို့ရပါပြီ — ဒါပေမယ့် Offline သိမ်းဖို့ browser နေရာ မလုံလောက်ပါ",
+          genreAll: "အားလုံး",
+          untitled: "အမည်မသိ ဝတ္ထု",
+          genreOther: "အခြား",
+          chapters: "{n} ခန်း",
+          chapName: "အခန်း {n}",
+          reads: "{n} ဖတ်ပြီး",
+          lockPremStory: "Premium ဝတ္ထု",
+          lockNeedPrem: "Premium လိုပါတယ်",
+          lockBuyBtn: "Premium ဝယ်ပြီး ဖတ်ပါ",
+          offlineReady: "Offline ရပြီ",
+          offlineBadge: "Offline ဖတ်လို့ရပြီ",
+          delBtn: "✕ ဖျက်မယ်",
+          openAria: "{title} ဖွင့်ရန်",
+          readAria: "{title} တန်း ဖတ်ရန်",
+          delAria: "{title} ကို Offline ကနေ ဖျက်ရန်",
+          coverAlt: "{title} မျက်နှာဖုံး",
+          heroKicker: "အထူး ဝတ္ထု",
+          heroRead: "ဖတ်မယ်",
+          libEmptyTitle: "ဝတ္ထုများ မရှိသေးပါ",
+          libEmptyText: "ဝတ္ထုသစ်များ မကြာမီ တင်ပေးပါမည်။ ခဏလောက် စောင့်ပြီး ပြန်လာကြည့်ပေးပါ။",
+          navSaved: "Offline ရပြီး",
+          navSavedCount: "Offline ရပြီး ({n})",
+          premActive: "Premium အဖွဲ့ဝင်ဖြစ်နေပါပြီ",
+          premActiveSub: "{until} အထိ သုံးလို့ရပါတယ်",
+          premNone: "Premium မရှိသေးပါ",
+          premNoneSub: "MCoin နဲ့ ဝယ်ပြီး Premium ဝတ္ထုတွေ ဖတ်လို့ရပါတယ်",
+          saveNote: "200 သက်သာ",
+          buyBtn: "ဝယ်မယ်",
+          extendBtn: "တိုးမယ်",
+          buyTitle: "Premium ဝယ်မလား?",
+          buyConfirm: "{months} Premium — {price} MCoin။ လက်ကျန် {bal} MCoin ထဲက နှုတ်မယ်၊ ဝယ်ပြီးရင် {after} MCoin ကျန်မယ်။",
+          buyCancel: "မဝယ်သေးဘူး",
+          buyOk: "ဟုတ်ကဲ့၊ ဝယ်မယ်",
+          months: "{n} လ",
+          walletBal: "လက်ရှိ လက်ကျန်",
+          checkinBtn: "📅 Check In",
+          checkinDoneBtn: "✓ Check In ပြီးပြီ",
+          checkinNote: "နေ့တိုင်း Check In လုပ်ရင် 10 MCoin ရပါတယ်",
+          redeemNote: "🎁 Redeem Code ရှိရင် Profile tab မှာ ဖြည့်လို့ရပါတယ်",
+          choosePlan: "Premium ရွေးပါ",
+          premBenefitsTitle: "Premium ရရင် ဘာရမလဲ?",
+          benefit1: "ဝတ္ထုအကုန် ဖတ်လို့ရမယ် — Download လုပ်ပြီး Premium ကာလအတွင်း အကြိုက်ဖတ်လို့ရမယ်",
+          benefit2: "Premium အမှတ်အသား Profile မှာ ပေါ်မယ်",
+          readerName: "စာဖတ်သူ",
+          ridCopied: "User ID ကူးယူပြီးပါပြီ ✅",
+          ridCopyHint: "နှိပ်ပြီး User ID ကူးယူပါ",
+          liteMember: "Lite အဖွဲ့ဝင် — Free တအုပ်ပဲ ဖတ်လို့ရတယ်",
+          premMember: "Premium အဖွဲ့ဝင်",
+          freeBookLine: "Free တအုပ်: “{title}”",
+          freeBookNone: "Free တအုပ် မရွေးရသေးပါ",
+          redeemTitle: "🎁 MCoin ဖြည့်မယ်",
+          redeemDesc: "Code တစ်ခုကို ဖုန်းတစ်လုံးမှာ တစ်ခါပဲ သုံးလို့ရပါတယ်",
+          redeemPh: "Code ရိုက်ထည့်ပါ…",
+          redeemBtn: "ဖြည့်မယ်",
+          backupTitle: "💾 Backup — ဖုန်းပြောင်းရင် ပြန်ယူမယ်",
+          backupDesc: "Code သိမ်းထားရင် ဖုန်းအသစ်မှာ MCoin, Premium, Free စာအုပ် ပြန်ရပါတယ်",
+          backupBtn: "Backup လုပ်မယ်",
+          backupCopy: "ကူးယူမယ်",
+          backupWait: "Backup လုပ်နေပါတယ်…",
+          backupOk: "✅ Backup ရပြီ! Code ကို သေချာ သိမ်းထားပါ",
+          backupCopied: "Code ကူးပြီးပြီ ✅",
+          backupFail: "Backup မရသေးဘူး — အင်တာနက်စစ်ပြီး ပြန်နှိပ်ကြည့်ပါ",
+          restorePh: "Backup code ရိုက်ထည့်ပါ…",
+          restoreBtn: "ပြန်ယူမယ်",
+          restoreWait: "ပြန်ယူနေပါတယ်…",
+          restoreOk: "✅ Backup ပြန်ရပြီ!",
+          restoreBad: "Code မှားနေတယ် 😅 — ပြန်စစ်ကြည့်ပါ",
+          restoreFail: "ပြန်ယူလို့မရသေးဘူး — အင်တာနက်စစ်ပြီး ပြန်နှိပ်ကြည့်ပါ",
+          premStatusActive: "Premium — {until} အထိ",
+          premStatusNone: "Premium မရှိသေးပါ",
+          premStatusActiveSub: "သက်တမ်းကုန်ခါနီးရင် Premium tab ကနေ တိုးလို့ရပါတယ်",
+          premStatusNoneSub: "Lite အဖွဲ့ဝင်ပါ — Free တအုပ်ပဲ ဖတ်လို့ရပါတယ်",
+          statStories: "ဝတ္ထု စုစုပေါင်း",
+          statDownloads: "Download လုပ်ထားတာ",
+          lockHeadPrem: "ဒီဝတ္ထုက Premium ဖြစ်ပါတယ်",
+          lockHeadLite: "Lite အဖွဲ့ဝင်က Free တအုပ်ပဲ ဖတ်လို့ရပါတယ်",
+          lockBodyPrem: "Premium ဝယ်ပြီးမှ ဖတ်လို့ရပါမယ် — MCoin {bal} ရှိနေပါတယ်",
+          lockBodyFree: "သင့်ရဲ့ Free တအုပ်က “{title}” ပါ — ဒီဝတ္ထု ဖတ်ချင်ရင် Premium ဝယ်ပါ",
+          lockBodyNone: "Premium ဝယ်ပြီးမှ တခြား ဝတ္ထုတွေ ဖတ်လို့ရပါမယ်",
+          lockBuyBtn2: "Premium ဝယ်မယ်",
+          backLibrary: "← စာကြည့်တိုက်သို့",
+          offlineBadgeLong: "Offline ဖတ်လို့ရပြီ — ဒီ ဝတ္ထုကို Download လုပ်ထားပြီး ဖြစ်ပါတယ်",
+          readBtn: "ဖတ်ရန် →",
+          startRead: "စဖတ်မယ်",
+          chaptersTitle: "အခန်းများ ({n} ခန်း)",
+          endFinished: "ဤဝတ္ထု ပြီးဆုံးပါပြီ — ဖတ်ပေးတာ ကျေးဇူးတင်ပါတယ်။",
+          endOngoing: "နောက်ထပ် အခန်းသစ်များ မကြာမီ တင်ပေးပါမည်။",
+          endThanks: "ဖတ်ပေးတာ ကျေးဇူးတင်ပါတယ်။",
+          authorBy: "ရေးသူ — {author}",
+          loading: "ဝတ္ထုများ ဆွဲနေသည်…",
+          xferTitle: "💸 MCoin လွှဲမယ်",
+          xferDesc: "User ID (RID) နဲ့ တခြားစာဖတ်သူကို MCoin လွှဲလို့ရပါတယ် — အနည်းဆုံး 500၊ အများဆုံး 10000",
+          xferRidPh: "RID:123456",
+          xferAmtPh: "ပမာဏ",
+          xferSendBtn: "လွှဲမယ်",
+          xferScanBtn: "📷 Scan",
+          xferReceiveBtn: "📥 QR ပြမယ်",
+          xferHistTitle: "လွှဲခဲ့တာ / လက်ခံရရှိတာ",
+          xferHistEmpty: "လွှဲခဲ့တာ မရှိသေးဘူး",
+          xferReceived: "လက်ခံရရှိတယ်",
+          xferPending: "စောင့်နေတယ်",
+          xferClaimed: "ရပြီ",
+          xferConfirmTitle: "လွှဲမလား?",
+          xferConfirm: "{amount} MCoin ကို {rid} ကို လွှဲမယ် — လွှဲပြီးရင် လက်ကျန် {after} ဖြစ်မယ်",
+          xferCancel: "မလွှဲသေးဘူး",
+          xferOkBtn: "ဟုတ်ကဲ့၊ လွှဲမယ်",
+          xferOk: "လွှဲပြီးပါပြီ ✅ {rid} ကို {amount} MCoin",
+          xferReceiveOk: "MCoin {amount} ရပြီ! 🎉 {rid} ဆီက",
+          xferBadRid: "RID မှားနေတယ် — RID:123456 လို ရိုက်ထည့်ပါ",
+          xferSelf: "ကိုယ့်ကိုယ်ကို လွှဲလို့မရဘူး",
+          xferBadAmt: "500 ကနေ 10000 အတွင်း ရိုက်ထည့်ပါ",
+          xferNoBal: "လက်ကျန် မလုံလောက်ဘူး",
+          xferFail: "လွှဲလို့မရဘူး — ထပ်ကြိုးစားကြည့်ပါ",
+          xferScanTitle: "QR Scan ဖတ်မယ်",
+          xferScanHint: "သူငယ်ချင်းရဲ့ RID QR ကို ကင်မရာနဲ့ ချိန်ပါ",
+          xferScanOk: "QR ဖတ်ပြီးပါပြီ ✅",
+          xferNoCam: "ဒီဖုန်းမှာ ကင်မရာ Scan မရဘူး — RID ကို လက်နဲ့ ရိုက်ထည့်ပါ",
+          xferQrTitle: "ကိုယ့် RID QR",
+          xferQrHint: "သူငယ်ချင်းက ဒီ QR ကို Scan ဖတ်ပြီး MCoin လွှဲလို့ရပါတယ်",
+          xferClose: "ပိတ်မယ်",
+          xferCopyRid: "RID ကူးယူမယ်",
+          langTitle: "🌐 ဘာသာစကား"
+        },
+        en: {
+          docTitle: "MM Stories — Myanmar Novels",
+          appTag: "Myanmar Novels",
+          navLibrary: "Library",
+          savedTitle: "Novels saved for offline reading",
+          savedSubDefault: "Downloaded — read anytime, no internet needed",
+          savedSubCount: "{n} novels saved — tap to read right away, no internet needed",
+          libTitle: "Library",
+          libSub: "Pick by genre — download and read offline too",
+          searchPh: "Search novels…",
+          searchLabel: "Search novels",
+          emptySearch: "Nothing found — try another title or genre.",
+          dlTitle: "Downloaded novels",
+          dlSub: "Ready offline — no internet needed",
+          dlEmptyTitle: "Nothing downloaded yet",
+          dlEmptyText: "Download a novel from the Library and it will show up here.",
+          dlEmptyBtn: "Go to Library",
+          premSub: "Buy Premium with MCoin and read Premium novels",
+          profSub: "Your MCoin and Premium status",
+          backAria: "Back",
+          fontDownAria: "Smaller text",
+          fontUpAria: "Larger text",
+          prevChap: "← Previous chapter",
+          chapList: "Chapters",
+          nextChap: "Next chapter →",
+          nextChapDone: "Done — the end",
+          footTag: "A home for great Myanmar novels",
+          bbAria: "Bottom bar",
+          delTitle: "Remove from Offline?",
+          delCancel: "Keep it",
+          delOk: "✕ Remove",
+          delConfirm: "Remove “{title}” from Offline. The novel stays on the site — you can download it again later.",
+          delDone: "Removed “{title}” from Offline",
+          freeBookToast: "“{title}” is your free book 📖",
+          checkinDone: "Already checked in today — come back tomorrow 🙏",
+          checkinOk: "Check-in done — +10 MCoin 🎉",
+          notEnough: "Not enough MCoin — check in and save up 🙏 (need {price} MCoin)",
+          premBought: "Premium unlocked! Valid until {until}",
+          codeEnter: "Please enter a code 🙏",
+          codeWrong: "Wrong code 😅 — please check again",
+          codeUsed: "This code was already used on this phone 🙏",
+          codeOk: "🎉 You got {amount} MCoin!",
+          liteDlBlocked: "Lite members can only download their free book — buy Premium to read the rest",
+          dlFreeBook: "“{title}” is your free book 📖 — downloaded",
+          dlDone: "“{title}” downloaded — ready offline",
+          dlNoSpace: "You can read it this session — but there's not enough browser space to save it offline",
+          genreAll: "All",
+          untitled: "Untitled novel",
+          genreOther: "Other",
+          chapters: "{n} chapters",
+          chapName: "Chapter {n}",
+          reads: "{n} reads",
+          lockPremStory: "Premium novel",
+          lockNeedPrem: "Premium required",
+          lockBuyBtn: "Buy Premium to read",
+          offlineReady: "Offline ready",
+          offlineBadge: "Ready offline",
+          delBtn: "✕ Remove",
+          openAria: "Open {title}",
+          readAria: "Read {title} now",
+          delAria: "Remove {title} from Offline",
+          coverAlt: "{title} cover",
+          heroKicker: "Featured novel",
+          heroRead: "Read",
+          libEmptyTitle: "No novels yet",
+          libEmptyText: "New novels are coming soon. Please check back in a bit.",
+          navSaved: "Offline ready",
+          navSavedCount: "Offline ready ({n})",
+          premActive: "You're a Premium member",
+          premActiveSub: "Valid until {until}",
+          premNone: "No Premium yet",
+          premNoneSub: "Buy with MCoin and read Premium novels",
+          saveNote: "Save 200",
+          buyBtn: "Buy",
+          extendBtn: "Extend",
+          buyTitle: "Buy Premium?",
+          buyConfirm: "{months} Premium — {price} MCoin. {bal} MCoin in your wallet; {after} MCoin will remain after purchase.",
+          buyCancel: "Not yet",
+          buyOk: "Yes, buy it",
+          months: "{n} mo",
+          walletBal: "Current balance",
+          checkinBtn: "📅 Check In",
+          checkinDoneBtn: "✓ Checked in",
+          checkinNote: "Check in every day to get 10 MCoin",
+          redeemNote: "🎁 Got a Redeem Code? Enter it in the Profile tab",
+          choosePlan: "Choose Premium",
+          premBenefitsTitle: "What do you get with Premium?",
+          benefit1: "Read every novel — download and read as much as you like during Premium",
+          benefit2: "A Premium badge on your Profile",
+          readerName: "Reader",
+          ridCopied: "User ID copied ✅",
+          ridCopyHint: "Tap to copy your User ID",
+          liteMember: "Lite member — you can read 1 free book",
+          premMember: "Premium member",
+          freeBookLine: "Free book: “{title}”",
+          freeBookNone: "No free book picked yet",
+          redeemTitle: "🎁 Top up MCoin",
+          redeemDesc: "Each code works once per phone",
+          redeemPh: "Enter code…",
+          redeemBtn: "Top up",
+          backupTitle: "💾 Backup — restore on a new phone",
+          backupDesc: "Keep the code safe — on a new phone it restores your MCoin, Premium and free book",
+          backupBtn: "Back up now",
+          backupCopy: "Copy",
+          backupWait: "Backing up…",
+          backupOk: "✅ Backed up! Keep the code safe",
+          backupCopied: "Code copied ✅",
+          backupFail: "Backup failed — check your connection and try again",
+          restorePh: "Enter backup code…",
+          restoreBtn: "Restore",
+          restoreWait: "Restoring…",
+          restoreOk: "✅ Backup restored!",
+          restoreBad: "Wrong code 😅 — please check again",
+          restoreFail: "Restore failed — check your connection and try again",
+          premStatusActive: "Premium — until {until}",
+          premStatusNone: "No Premium yet",
+          premStatusActiveSub: "Extend it from the Premium tab before it expires",
+          premStatusNoneSub: "You're on Lite — 1 free book only",
+          statStories: "Novels",
+          statDownloads: "Downloaded",
+          lockHeadPrem: "This is a Premium novel",
+          lockHeadLite: "Lite members can read 1 free book only",
+          lockBodyPrem: "Buy Premium to read it — you have {bal} MCoin",
+          lockBodyFree: "Your free book is “{title}” — buy Premium to read this one",
+          lockBodyNone: "Buy Premium to read other novels",
+          lockBuyBtn2: "Buy Premium",
+          backLibrary: "← Back to Library",
+          offlineBadgeLong: "Ready offline — you already downloaded this novel",
+          readBtn: "Read →",
+          startRead: "Start reading",
+          chaptersTitle: "Chapters ({n})",
+          endFinished: "This novel is complete — thank you for reading.",
+          endOngoing: "New chapters are coming soon.",
+          endThanks: "Thank you for reading.",
+          authorBy: "By {author}",
+          loading: "Loading novels…",
+          xferTitle: "💸 Transfer MCoin",
+          xferDesc: "Send MCoin to another reader by User ID (RID) — min 500, max 10000",
+          xferRidPh: "RID:123456",
+          xferAmtPh: "Amount",
+          xferSendBtn: "Send",
+          xferScanBtn: "📷 Scan",
+          xferReceiveBtn: "📥 Show my QR",
+          xferHistTitle: "Sent & received",
+          xferHistEmpty: "No transfers yet",
+          xferReceived: "Received",
+          xferPending: "Pending",
+          xferClaimed: "Claimed",
+          xferConfirmTitle: "Send this?",
+          xferConfirm: "Send {amount} MCoin to {rid}? Your balance after will be {after}.",
+          xferCancel: "Not yet",
+          xferOkBtn: "Yes, send it",
+          xferOk: "Sent ✅ {amount} MCoin to {rid}",
+          xferReceiveOk: "Received {amount} MCoin! 🎉 from {rid}",
+          xferBadRid: "Wrong RID — type it like RID:123456",
+          xferSelf: "You can't send to yourself",
+          xferBadAmt: "Enter an amount from 500 to 10000",
+          xferNoBal: "Not enough balance",
+          xferFail: "Couldn't send — try again",
+          xferScanTitle: "Scan a QR code",
+          xferScanHint: "Point your camera at your friend's RID QR",
+          xferScanOk: "QR scanned ✅",
+          xferNoCam: "Camera scan isn't available on this phone — type the RID by hand",
+          xferQrTitle: "My RID QR",
+          xferQrHint: "Your friend can scan this QR to send you MCoin",
+          xferClose: "Close",
+          xferCopyRid: "Copy RID",
+          langTitle: "🌐 Language"
+        }
+      };
+      function lang(){ try { var v = localStorage.getItem(LANG_KEY); return v === "en" ? "en" : "my"; } catch (e) { return "my"; } }
+      function t(k, vars){
+        var d = I18N[lang()] || I18N.my;
+        var s = (d[k] !== undefined) ? d[k] : (I18N.my[k] !== undefined ? I18N.my[k] : k);
+        if (vars) Object.keys(vars).forEach(function(key){ s = s.split("{" + key + "}").join(String(vars[key])); });
+        return s;
+      }
+      function applyStaticI18n(){
+        document.title = t("docTitle");
+        document.querySelectorAll("[data-i18n]").forEach(function(el){ el.textContent = t(el.getAttribute("data-i18n")); });
+        document.querySelectorAll("[data-i18n-ph]").forEach(function(el){ el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph"))); });
+        document.querySelectorAll("[data-i18n-aria]").forEach(function(el){ el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria"))); });
+      }
+      function setLang(l){
+        try { localStorage.setItem(LANG_KEY, l === "en" ? "en" : "my"); } catch (e) {}
+        applyStaticI18n();
+        renderAll();
+      }
+
+      /* MCoin logo (M စာလုံး ဒင်္ဂါး) — wallet / plan စျေးနှုန်းတွေမှာ သုံးတယ်.
+         SVG text (dy=.35em) သုံးထားလို့ M က ဒင်္ဂါးအလယ်မှာ အတိအကျ ကျတယ် —
+         font metric ကြောင့် အပေါ်တက်တဲ့ ပြဿနာ မရှိတော့ဘူး */
+      var MCOIN_LOGO = '<svg class="mcoin-logo" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="mcoinGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7d774"/><stop offset="1" stop-color="#d9a521"/></linearGradient></defs><circle cx="12" cy="12" r="11" fill="url(#mcoinGrad)"/><circle cx="12" cy="12" r="10" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="1"/><text x="12" y="12" dy=".35em" text-anchor="middle" font-size="13" font-weight="800" fill="#5c4a00">M</text></svg>';
+      var downloaded = {};        // storyId -> true, for this visit
+      var currentStory = null, currentChap = 0, fontStep = 0;
+
+      /* ================= offline library (localStorage) =================
+         Download လုပ်ထားတဲ့ ဝတ္ထုတွေကို browser ထဲ သိမ်းထားတယ် —
+         reload လုပ်လည်း မပျောက်၊ အင်တာနက် မရှိလည်း ဖတ်လို့ရတယ်။
+         data URI cover အကြီးကြီးတွေ မသိမ်းဘူး — http(s) cover URL ပဲ သိမ်းတယ်၊
+         ကျန်တာတွေအတွက် gradient cover သုံးတယ်။ */
+      var OFFLINE_KEY = "mmstories_offline_v1";
+      var offlineMap = {};
+      try {
+        var rawOff = localStorage.getItem(OFFLINE_KEY);
+        if (rawOff){
+          var parsedOff = JSON.parse(rawOff);
+          if (parsedOff && typeof parsedOff === "object") offlineMap = parsedOff;
+        }
+      } catch (e) { offlineMap = {}; }
+      Object.keys(offlineMap).forEach(function(id){ downloaded[id] = true; });
+
+      function persistOffline(){
+        try { localStorage.setItem(OFFLINE_KEY, JSON.stringify(offlineMap)); return true; }
+        catch (e) { return false; }
+      }
+      function saveOffline(story){
+        var cover = (story.cover && /^https?:\/\//i.test(story.cover)) ? story.cover : "";
+        offlineMap[story.id] = {
+          id: story.id,
+          title: story.title,
+          author: story.author,
+          genre: story.genre,
+          desc: story.desc,
+          cover: cover,
+          status: story.status || "",
+          premium: !!story.premium,
+          chapters: story.chapters.map(function(c){ return { title: c.title, paras: c.paras.slice() }; }),
+          savedAt: Date.now()
+        };
+        downloaded[story.id] = true;
+        return persistOffline();
+      }
+
+      /* Offline သိမ်းထားတာကိုပဲ ဖျက်တယ် — site ပေါ်က ဝတ္ထု နဲ့ API data ကို မထိဘူး။
+         ဖျက်ပြီးရင် card က "Download" ပြန်ဖြစ်ပြီး Offline section + counter update ဖြစ်တယ်။ */
+      var pendingDeleteId = null;
+      var pendingBuyPlan = null;
+      /* ရွေးထားတဲ့ plan — အစက ၂ လ plan (လူကြိုက်အများဆုံး) မှာ ကွက် ရှိနေတယ် */
+      var selectedPlan = 1;
+      function selectPlan(i){
+        selectedPlan = i;
+        var cards = document.querySelectorAll(".plan");
+        for (var k = 0; k < cards.length; k++){
+          cards[k].classList.toggle("selected", parseInt(cards[k].getAttribute("data-plan-i"), 10) === i);
+        }
+      }
+      /* ဝယ်မယ် နှိပ်တာနဲ့ ချက်ချင်း ဝယ်မသွားဘူး — Yes/No မေးပြီးမှ ဝယ်တယ် */
+      function askBuyPremium(i){
+        var p = PLANS[i]; if (!p) return;
+        if (mcoin() < p.price){
+          toast(t("notEnough", {price: p.price}));
+          return;
+        }
+        pendingBuyPlan = i;
+        $("#confirmBuyText").textContent = t("buyConfirm", {months: t("months", {n: p.months}), price: p.price, bal: mcoin(), after: mcoin() - p.price});
+        $("#confirmBuy").hidden = false;
+      }
+      function askRemoveOffline(id){
+        var s = offlineMap[id]; if (!s) return;
+        pendingDeleteId = id;
+        $("#confirmDelText").textContent = t("delConfirm", {title: s.title});
+        $("#confirmDel").hidden = false;
+      }
+      function removeOffline(id){
+        var s = offlineMap[id]; if (!s) return;
+        delete offlineMap[id];
+        delete downloaded[id];
+        persistOffline();
+        renderAll();
+        toast(t("delDone", {title: s.title}));
+      }
+
+      /* ================= MCoin + Premium (localStorage) =================
+         MCoin: Check In (နေ့တိုင်း 1 ခါ) ကနေ 10 MCoin ရတယ်။
+         Premium: 1 လ 1000 / 2 လ 1800 / 3 လ 2800 MCoin နဲ့ ဝယ်လို့ရတယ်။
+         သက်တမ်း (premium_until) ကို localStorage ထဲ သိမ်းတယ် — ဖုန်းတစ်လုံးချင်းစီ
+         အတွက်သာ သက်ရောက်တယ် (အကောင့် မရှိသေးလို့)။ */
+      var MCOIN_KEY = "mmstories_mcoin_v1";
+      var CHECKIN_KEY = "mmstories_checkin_v1";
+      var RID_KEY = "mmstories_rid_v1";
+      /* Reader User ID — Random System နဲ့ ထုတ်တယ်: နံပါတ်သီးသန့် 6–8 လုံး၊
+         ဥပမာ RID:123456။ ဖုန်းတစ်လုံးမှာ တစ်ခါပဲ ထုတ်ပြီး သိမ်းထားတယ်
+         (localStorage) — Profile မှာ "စာဖတ်သူ" အစား ဒီ ID ကို ပြတယ်။
+         တခုခု ဖြစ်ရင် စာဖတ်သူက ဒီ ID ပြောပြီး စစ်ဆေးလို့ရတယ်။ */
+      function genRid(){
+        var len = 6 + Math.floor(Math.random() * 3); // 6, 7 or 8 digits
+        var d = String(1 + Math.floor(Math.random() * 9)); // first digit 1–9
+        for (var i = 1; i < len; i++) d += String(Math.floor(Math.random() * 10));
+        return "RID:" + d;
+      }
+      function myRid(){
+        try {
+          var r = localStorage.getItem(RID_KEY) || "";
+          if (!/^RID:[1-9][0-9]{5,7}$/.test(r)){ r = genRid(); localStorage.setItem(RID_KEY, r); }
+          return r;
+        } catch (e) { return genRid(); }
+      }
+      var SECRET_KEY = "mmstories_secret_v1";
+      var XFER_HIST_KEY = "mmstories_xfer_hist_v1";
+      /* Transfer လျှို့ဝှက်ကုဒ် — ဖုန်းတစ်လုံးမှာ တစ်ခါပဲ ထုတ်ပြီး သိမ်းထားတယ်။
+         ကိုယ့် RID ကနေ MCoin လွှဲတိုင်း ဒီကုဒ်နဲ့ server က စစ်တယ် —
+         ကုဒ်မသိတဲ့ တခြားသူက ကိုယ့် RID သုံးပြီး လွှဲလို့မရဘူး။
+         Backup ထဲမှာ ပါသွားတာမို့ ဖုန်းပြောင်းရင်လည်း အတူတူ ဆက်သုံးလို့ရတယ်။ */
+      function mySecret(){
+        try {
+          var s = localStorage.getItem(SECRET_KEY) || "";
+          if (!s){
+            var ch = "ABCDEFGHJKMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789";
+            s = "";
+            if (window.crypto && crypto.getRandomValues){
+              var a = new Uint8Array(24); crypto.getRandomValues(a);
+              for (var i = 0; i < 24; i++) s += ch[a[i] % ch.length];
+            } else {
+              for (var j = 0; j < 24; j++) s += ch[Math.floor(Math.random() * ch.length)];
+            }
+            localStorage.setItem(SECRET_KEY, s);
+          }
+          return s;
+        } catch (e) { return ""; }
+      }
+      function validRid(r){ return /^RID:[1-9][0-9]{5,7}$/.test(String(r || "").trim().toUpperCase()); }
+      function apiPost(body){
+        return fetch(API_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+          .then(function(r){ return r.json(); });
+      }
+      var PREMIUM_KEY = "mmstories_premium_until_v1";
+      var PLANS = [
+        { months: 1, price: 1000 },
+        { months: 2, price: 1800 },
+        { months: 3, price: 2800 }
+      ];
+      function loadNum(key){
+        try { var v = parseInt(localStorage.getItem(key) || "0", 10); return isNaN(v) ? 0 : v; }
+        catch (e) { return 0; }
+      }
+      function mcoin(){ return loadNum(MCOIN_KEY); }
+      function setMcoin(n){
+        try { localStorage.setItem(MCOIN_KEY, String(Math.max(0, Math.round(n)))); } catch (e) {}
+        updateCoinBadge();
+      }
+      function todayStr(){
+        var d = new Date();
+        return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+      }
+      function premiumUntilMs(){ return loadNum(PREMIUM_KEY); }
+      function isPremium(){ return premiumUntilMs() > Date.now(); }
+
+      /* ================= Lite / Premium tiers =================
+         - Premium: isPremium() → ဝတ္ထုအကုန် ဖတ်လို့ရတယ် (ကာလအတွင်း)။
+           ကာလကုန်ရင် Free တအုပ်ကလွဲပြီး ပြန်ပိတ်တယ်။
+         - Lite: Free တအုပ်ပဲ ဖတ်လို့ရတယ်။ ပထမဆုံး ဖွင့်ဖတ်တဲ့ သာမန်
+           ဝတ္ထုက Free တအုပ် ဖြစ်သွားတယ် (ဖုန်းထဲ မှတ်ထားတယ်)။
+           👑 Premium အမှတ်ပါတဲ့ ဝတ္ထုက Free တအုပ် ဖြစ်လို့မရဘူး။ */
+      var FREE_BOOK_KEY = "mmstories_free_book_v1";
+      function freeBookId(){
+        try { return localStorage.getItem(FREE_BOOK_KEY) || ""; } catch (e) { return ""; }
+      }
+      function canRead(s){
+        if (isPremium()) return true;
+        var fb = freeBookId();
+        if (fb && s.id === fb) return true;
+        if (!fb && !s.premium) return true;   /* Free တအုပ် ဖြစ်နိုင်သေးတယ် */
+        return false;
+      }
+      function claimFreeBook(s){
+        if (isPremium() || freeBookId() || s.premium) return false;
+        try { localStorage.setItem(FREE_BOOK_KEY, s.id); } catch (e) {}
+        return true;
+      }
+      function claimFreeBookToast(s){
+        if (claimFreeBook(s)){
+          toast(t("freeBookToast", {title: s.title}));
+          renderAll();
+          return true;
+        }
+        return false;
+      }
+      function freeBookTitle(){
+        var fb = freeBookId(); if (!fb) return "";
+        var s = byId(fb); return s ? s.title : "";
+      }
+      function fmtDate(ms){
+        var d = new Date(ms);
+        return d.getDate() + "/" + (d.getMonth() + 1) + "/" + d.getFullYear();
+      }
+      function doCheckIn(){
+        var done = false;
+        try { done = localStorage.getItem(CHECKIN_KEY) === todayStr(); } catch (e) {}
+        if (done){ toast(t("checkinDone")); return; }
+        try { localStorage.setItem(CHECKIN_KEY, todayStr()); } catch (e) {}
+        setMcoin(mcoin() + 10);
+        toast(t("checkinOk"));
+        renderPremium(); renderProfile();
+      }
+      function buyPremium(i){
+        var p = PLANS[i]; if (!p) return;
+        if (mcoin() < p.price){
+          toast(t("notEnough", {price: p.price}));
+          return;
+        }
+        setMcoin(mcoin() - p.price);
+        var base = Math.max(Date.now(), premiumUntilMs());
+        var until = base + p.months * 30 * 24 * 3600 * 1000;
+        try { localStorage.setItem(PREMIUM_KEY, String(until)); } catch (e) {}
+        toast(t("premBought", {until: fmtDate(until)}));
+        renderPremium(); renderProfile(); updateCoinBadge(); renderAll();
+      }
+      function updateCoinBadge(){
+        /* Profile icon ပေါ်မှာ Coin မပြတော့ဘူး (အသုံးပြုသူ မကြိုက်လို့) —
+           MCoin လက်ကျန်ကို Profile / Premium tab ထဲ နှိပ်မှ ပြတယ် */
+        var d = $("#premDot"); if (d) d.hidden = !isPremium();
+      }
+
+      /* ================= MCoin redeem codes =================
+         Code တစ်ခုကို ဖုန်းတစ်လုံးမှာ တစ်ခါပဲ သုံးလို့ရတယ်
+         (localStorage mmstories_redeemed_v1 ထဲ မှတ်ထားတယ်)။
+         Code တွေက site code ထဲမှာ ရှိတယ် — သိတဲ့သူတိုင်း သုံးလို့ရတယ်။
+         Code အသစ် ထည့်ချင်ရင် ဒီ MCOIN_CODES ထဲ ထည့်ရမယ်။ */
+      var MCOIN_CODES = {
+        /* Code ပမာဏ 1000–10000 အတွင်း (အသုံးပြုသူ သတ်မှတ်ချက်) —
+           Code တွေ Editor မှာ သတ်မှတ်တာက နောက်မှ လုပ်မယ် */
+        "WELCOME1000": 1000,
+        "MMSTORIES2000": 2000,
+        "READER5000": 5000
+      };
+      var REDEEMED_KEY = "mmstories_redeemed_v1";
+      function redeemedCodes(){
+        try { var v = JSON.parse(localStorage.getItem(REDEEMED_KEY) || "{}"); return (v && typeof v === "object") ? v : {}; }
+        catch (e) { return {}; }
+      }
+      function redeemCode(raw){
+        var code = String(raw || "").trim().toUpperCase();
+        if (!code){ toast(t("codeEnter")); return; }
+        var amount = codeAmount(code);
+        if (!amount){ toast(t("codeWrong")); return; }
+        var used = redeemedCodes();
+        if (used[code]){ toast(t("codeUsed")); return; }
+        used[code] = Date.now();
+        try { localStorage.setItem(REDEEMED_KEY, JSON.stringify(used)); } catch (e) {}
+        setMcoin(mcoin() + amount);
+        toast(t("codeOk", {amount: amount}));
+        renderPremium(); renderProfile();
+      }
+
+      /* Editor ကနေ ထည့်တဲ့ MCoin code တွေ — site ဖွင့်တိုင်း server
+         (Codes tab) ကနေ ဆွဲတယ်။ server က ရရင် အဲဒီ code တွေကို သုံးတယ်
+         (အရင် site code ထဲက code တွေထက် ဦးစားပေးတယ်)၊ ဆွဲမရရင်
+         site ထဲက code တွေပဲ သုံးတယ်။ */
+      var serverCodes = null;
+      function codeAmount(code){
+        if (serverCodes && Object.prototype.hasOwnProperty.call(serverCodes, code)) return serverCodes[code];
+        return MCOIN_CODES[code];
+      }
+      function loadServerCodes(){
+        fetch(API_URL + "?action=listCodes")
+          .then(function(r){ return r.json(); })
+          .then(function(j){ if (j && j.ok && j.codes) serverCodes = j.codes; })
+          .catch(function(){ /* မရရင် site ထဲက code တွေပဲ သုံးတယ် */ });
+      }
+
+      /* ================= Backup Code =================
+         ဖုန်းပြောင်းရင် MCoin / Premium / Free စာအုပ် / သုံးပြီးသား code တွေ
+         ပြန်ရအောင် server (Apps Script Backups tab) မှာ သိမ်းတယ်။
+         Code က ၆ လုံးတို — ဖုန်းအသစ်မှာ code ရိုက်ပြီး ပြန်ယူတယ်။
+         BACKUP_KEY က backup လုပ်တာပဲ ခွင့်ပြုတဲ့ key (site code ထဲမှာ ပါတယ် —
+         editor ရဲ့ EDIT_KEY မဟုတ်ဘူး၊ အဲဒါ server ထဲမှာပဲ ရှိတယ်)။
+         Download လုပ်ထားတဲ့ စာအုပ်တွေကိုတော့ မသိမ်းဘူး (အရမ်းကြီးလို့) —
+         ဖုန်းအသစ်မှာ ပြန် Download လုပ်လို့ရပါတယ်။ */
+      var BACKUP_KEY = "B01CCDECB9D5B25D9D4F913910FF5E3027C01B77819687EB";
+      var BACKUP_CODE_KEY = "mmstories_backup_code_v1";
+      var BACKUP_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+      function genBackupCode(){
+        var s = "";
+        for (var i = 0; i < 6; i++) s += BACKUP_CHARS[Math.floor(Math.random() * BACKUP_CHARS.length)];
+        return s;
+      }
+      function lastBackupCode(){
+        try { return localStorage.getItem(BACKUP_CODE_KEY) || ""; } catch (e) { return ""; }
+      }
+      function collectBackup(){
+        var data = { v: 1, mcoin: mcoin(), premiumUntil: premiumUntilMs() || 0, freeBook: freeBookId(), redeemed: redeemedCodes(), checkin: "", lang: lang(), rid: myRid(), secret: mySecret() };
+        try { data.checkin = localStorage.getItem(CHECKIN_KEY) || ""; } catch (e) {}
+        return JSON.stringify(data);
+      }
+      function applyBackup(d){
+        if (!d || typeof d !== "object") return false;
+        try { localStorage.setItem(MCOIN_KEY, String(Math.max(0, parseInt(d.mcoin, 10) || 0))); } catch (e) {}
+        try { localStorage.setItem(PREMIUM_KEY, String(Math.max(0, parseInt(d.premiumUntil, 10) || 0))); } catch (e) {}
+        try { if (d.freeBook) localStorage.setItem(FREE_BOOK_KEY, String(d.freeBook)); } catch (e) {}
+        try { if (d.redeemed && typeof d.redeemed === "object") localStorage.setItem(REDEEMED_KEY, JSON.stringify(d.redeemed)); } catch (e) {}
+        try { if (d.checkin) localStorage.setItem(CHECKIN_KEY, String(d.checkin)); } catch (e) {}
+        try { if (d.rid) localStorage.setItem(RID_KEY, String(d.rid)); } catch (e) {}
+        try { if (d.secret) localStorage.setItem(SECRET_KEY, String(d.secret)); } catch (e) {}
+        if (d.lang === "my" || d.lang === "en"){ try { localStorage.setItem(LANG_KEY, d.lang); } catch (e) {} }
+        return true;
+      }
+      function doBackup(){
+        toast(t("backupWait"));
+        var code = genBackupCode();
+        var tries = 0;
+        function attempt(){
+          tries++;
+          fetch(API_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "saveBackup", key: BACKUP_KEY, code: code, data: collectBackup() }) })
+            .then(function(r){ return r.json(); })
+            .then(function(j){
+              if (j && j.ok){
+                if (j.updated && tries <= 2){ code = genBackupCode(); attempt(); return; }
+                try { localStorage.setItem(BACKUP_CODE_KEY, code); } catch (e) {}
+                toast(t("backupOk"));
+                renderProfile();
+                return;
+              }
+              toast(t("backupFail"));
+            })
+            .catch(function(){ toast(t("backupFail")); });
+        }
+        attempt();
+      }
+      function doRestore(raw){
+        var code = String(raw || "").trim().toUpperCase();
+        if (!code){ toast(t("codeEnter")); return; }
+        toast(t("restoreWait"));
+        fetch(API_URL + "?action=getBackup&key=" + encodeURIComponent(BACKUP_KEY) + "&code=" + encodeURIComponent(code))
+          .then(function(r){ return r.json(); })
+          .then(function(j){
+            if (!j || !j.ok){ toast(j && j.error === "not found" ? t("restoreBad") : t("restoreFail")); return; }
+            var d = null;
+            try { d = JSON.parse(j.data); } catch (e) { d = null; }
+            if (!applyBackup(d)){ toast(t("restoreFail")); return; }
+            try { localStorage.setItem(BACKUP_CODE_KEY, code); } catch (e) {}
+            applyStaticI18n();
+            renderAll();
+            toast(t("restoreOk"));
+          })
+          .catch(function(){ toast(t("restoreFail")); });
+      }
+      function copyBackupCode(){
+        var code = lastBackupCode();
+        if (!code) return;
+        function done(){ toast(t("backupCopied")); }
+        if (navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(code).then(done, function(){ fallbackCopy(code); done(); });
+        } else { fallbackCopy(code); done(); }
+      }
+      function copyRid(){
+        var rid = myRid();
+        function done(){ toast(t("ridCopied")); }
+        if (navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(rid).then(done, function(){ fallbackCopy(rid); done(); });
+        } else { fallbackCopy(rid); done(); }
+      }
+      /* ============ MCoin Transfer (RID) ============ */
+      var pendingXfer = null;
+      var pollBusy = false;
+      var xferHistCache = [];
+      try { xferHistCache = JSON.parse(localStorage.getItem(XFER_HIST_KEY) || "[]"); if (!Array.isArray(xferHistCache)) xferHistCache = []; } catch (e) { xferHistCache = []; }
+      function renderXferHist(){
+        var ul = $("#xferHist"); if (!ul) return;
+        if (!xferHistCache.length){ ul.innerHTML = '<li><span style="color:var(--ink3)">' + esc(t("xferHistEmpty")) + '</span></li>'; return; }
+        ul.innerHTML = xferHistCache.map(function(h){
+          var sent = h.dir === "sent";
+          var other = sent ? h.toRid : h.fromRid;
+          var amt = (sent ? "−" : "+") + (Number(h.amount) || 0) + " MCoin";
+          var st = sent ? (h.status === "claimed" ? t("xferClaimed") : t("xferPending")) : t("xferReceived");
+          return '<li><span class="xh-dir">' + (sent ? "↑" : "↓") + '</span><span>' + esc(other) + '<br /><span class="xh-sub">' + esc(fmtDate(h.ts)) + ' · ' + esc(st) + '</span></span><span class="xh-amt ' + (sent ? "out" : "in") + '">' + esc(amt) + '</span></li>';
+        }).join("");
+      }
+      function loadXferHistory(){
+        fetch(API_URL + "?action=transferHistory&rid=" + encodeURIComponent(myRid()))
+          .then(function(r){ return r.json(); })
+          .then(function(j){
+            if (j && j.ok){
+              xferHistCache = j.items || [];
+              try { localStorage.setItem(XFER_HIST_KEY, JSON.stringify(xferHistCache)); } catch (e) {}
+              renderXferHist();
+            }
+          })
+          .catch(function(){});
+      }
+      function pollIncoming(){
+        if (pollBusy) return; pollBusy = true;
+        fetch(API_URL + "?action=pollTransfers&rid=" + encodeURIComponent(myRid()))
+          .then(function(r){ return r.json(); })
+          .then(function(j){
+            pollBusy = false;
+            var items = (j && j.ok && j.items) || [];
+            if (!items.length) return;
+            var chain = Promise.resolve();
+            items.forEach(function(it){
+              chain = chain.then(function(){
+                return apiPost({ action: "claimTransfer", id: it.id, rid: myRid() })
+                  .then(function(c){
+                    if (c && c.ok){
+                      setMcoin(mcoin() + c.amount);
+                      toast(t("xferReceiveOk", { amount: c.amount, rid: c.fromRid }));
+                      renderPremium(); renderProfile(); updateCoinBadge();
+                      loadXferHistory();
+                    }
+                  })
+                  .catch(function(){});
+              });
+            });
+          })
+          .catch(function(){ pollBusy = false; });
+      }
+      function askSendTransfer(){
+        var ridEl = $("#xferRid"), amtEl = $("#xferAmt");
+        var rid = ridEl ? String(ridEl.value || "").trim().toUpperCase() : "";
+        var amt = amtEl ? Math.round(Number(amtEl.value)) : 0;
+        if (!validRid(rid)){ toast(t("xferBadRid")); return; }
+        if (rid === myRid()){ toast(t("xferSelf")); return; }
+        if (!(amt >= 500 && amt <= 10000)){ toast(t("xferBadAmt")); return; }
+        if (amt > mcoin()){ toast(t("xferNoBal")); return; }
+        pendingXfer = { toRid: rid, amount: amt };
+        $("#confirmXferText").textContent = t("xferConfirm", { amount: amt, rid: rid, after: mcoin() - amt });
+        $("#confirmXfer").hidden = false;
+      }
+      function doSendTransfer(){
+        var p = pendingXfer; pendingXfer = null;
+        $("#confirmXfer").hidden = true;
+        if (!p) return;
+        apiPost({ action: "sendTransfer", fromRid: myRid(), secret: mySecret(), toRid: p.toRid, amount: p.amount })
+          .then(function(j){
+            if (j && j.ok){
+              setMcoin(mcoin() - p.amount);
+              var ridEl = $("#xferRid"), amtEl = $("#xferAmt");
+              if (ridEl) ridEl.value = ""; if (amtEl) amtEl.value = "";
+              toast(t("xferOk", { rid: p.toRid, amount: p.amount }));
+              renderPremium(); renderProfile(); updateCoinBadge();
+              loadXferHistory();
+            } else {
+              toast(t("xferFail"));
+            }
+          })
+          .catch(function(){ toast(t("xferFail")); });
+      }
+      function showQrModal(){
+        var rid = myRid();
+        var box = $("#qrBox");
+        if (box){
+          try {
+            if (typeof qrcode === "function"){
+              var qr = qrcode(0, "M");
+              qr.addData(rid);
+              qr.make();
+              box.innerHTML = qr.createImgTag(5, 8);
+            } else { box.innerHTML = ""; }
+          } catch (e) { box.innerHTML = ""; }
+        }
+        $("#qrRidText").textContent = rid;
+        $("#qrModal").hidden = false;
+      }
+      var scanStream = null, scanRaf = null, scanActive = false;
+      function stopScan(){
+        scanActive = false;
+        if (scanRaf){ cancelAnimationFrame(scanRaf); scanRaf = null; }
+        if (scanStream){ scanStream.getTracks().forEach(function(tr){ try { tr.stop(); } catch (e) {} }); scanStream = null; }
+        var v = $("#scanVideo"); if (v) v.srcObject = null;
+        $("#scanModal").hidden = true;
+      }
+      function startScan(){
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.BarcodeDetector){ toast(t("xferNoCam")); return; }
+        $("#scanModal").hidden = false;
+        navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } }).then(function(stream){
+          scanStream = stream;
+          var v = $("#scanVideo");
+          v.srcObject = stream;
+          return v.play().then(function(){
+            var detector = new BarcodeDetector({ formats: ["qr_code"] });
+            scanActive = true;
+            var last = 0;
+            function loop(ts){
+              if (!scanActive) return;
+              if (ts - last > 300){
+                last = ts;
+                detector.detect(v).then(function(codes){
+                  if (!scanActive) return;
+                  if (codes && codes.length){
+                    var txt = String(codes[0].rawValue || "").trim().toUpperCase();
+                    if (validRid(txt)){
+                      stopScan();
+                      var inp = $("#xferRid"); if (inp) inp.value = txt;
+                      var amt = $("#xferAmt"); if (amt) amt.focus();
+                      toast(t("xferScanOk"));
+                      return;
+                    }
+                  }
+                }).catch(function(){});
+              }
+              scanRaf = requestAnimationFrame(loop);
+            }
+            scanRaf = requestAnimationFrame(loop);
+          });
+        }).catch(function(){ stopScan(); toast(t("xferNoCam")); });
+      }
+      function fallbackCopy(text){
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        } catch (e) {}
+      }
+
+      var ICON_DL = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>';
+      var ICON_CHECK = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+      var ICON_BOOK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>';
+      /* အောက်ခြေဘားက Crown ပုံလေး (line-style SVG) — Profile pill မှာ 👑 emoji အစား သုံးတယ် */
+      /* အောက်ခြေဘားက Crown ပုံလေး (line-style SVG) — 👑 emoji အစား site တစ်လျှောက် သုံးတယ် */
+      function crownIcon(sz, color){
+        return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px' + (color ? ';color:' + color : '') + '"><path d="M3 8l4.2 3.5L12 5l4.8 6.5L21 8l-1.6 9.5H4.6L3 8z"/></svg>';
+      }
+      var ICON_CROWN = crownIcon(13);
+
+      function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+      /* Google Drive ရဲ့ uc?export=view link တွေက <img> မှာ load မရတတ်လို့
+         thumbnail link အဖြစ် ပြောင်းတယ်။ Drive မဟုတ်တဲ့ URL နဲ့
+         thumbnail ဖြစ်ပြီးသား URL တွေကို မထိဘူး။ */
+      function fixCover(url){
+        if (!url) return url;
+        var m = String(url).match(/drive\.google\.com\/uc\?.*[?&]id=([\w-]+)/);
+        if (!m) return url;
+        return "https://drive.google.com/thumbnail?id=" + m[1] + "&sz=w1600";
+      }
+      function toast(msg){
+        var t = $("#toast");
+        t.innerHTML = '<span class="ok">' + ICON_CHECK + '</span><span>' + esc(msg) + '</span>';
+        t.classList.add("show");
+        clearTimeout(toast._h);
+        toast._h = setTimeout(function(){ t.classList.remove("show"); }, 3400);
+      }
+
+      /* ============ cover fallback: hide the .cinit title once the cover image
+         loads; if the image fails, remove it so the gradient + title shows ============ */
+      document.addEventListener("load", function(e){
+        var t = e.target;
+        if (!t || t.tagName !== "IMG" || !t.hasAttribute("data-cimg")) return;
+        var box = t.closest ? t.closest(".coverbox,.hero-cover,.big-cover") : null;
+        if (!box) return;
+        var c = box.querySelector(".cinit");
+        if (c) c.classList.add("gone");
+      }, true);
+      document.addEventListener("error", function(e){
+        var t = e.target;
+        if (t && t.tagName === "IMG" && t.hasAttribute("data-cimg")) t.remove();
+      }, true);
+
+      function downloadStory(story, btn){
+        /* Lite အဖွဲ့ဝင်က Free တအုပ်ပဲ Download လုပ်လို့ရတယ် —
+           Offline library ထဲမှာ စာသား အကုန် ပါလို့ lock ကို ကျော်သွားမှာမို့ */
+        if (!canRead(story)){
+          toast(t("liteDlBlocked"));
+          goTab("premium");
+          return;
+        }
+        /* Wattpad လို app ထဲမှာပဲ offline သိမ်းတယ် — ဖုန်းထဲကို .html ဖိုင်
+           သွားမဆွဲတော့ဘူး (File Manager ထဲ ဝင်မလာတော့ဘူး)။ Download tab ထဲကနေ
+           အင်တာနက် မလိုဘဲ ပြန်ဖတ်လို့ရတယ်။ */
+        var savedOk = saveOffline(story);
+        var claimed = claimFreeBook(story);
+        renderAll();
+        if (!$("#storyView").hidden && currentStory && currentStory.id === story.id) openStory(story.id);
+        toast(claimed
+          ? t("dlFreeBook", {title: story.title})
+          : (savedOk
+            ? t("dlDone", {title: story.title})
+            : t("dlNoSpace")));
+      }
+
+      /* ================= stories data =================
+         ဝတ္ထုတွေကို API ကနေပဲ ယူတယ် — code ထဲမှာ အစမ်း ဝတ္ထု မရှိတော့ပါ။
+         API က ဝတ္ထု တစ်ခုမှ ပြန်မလာရင် STORIES က ဗလာ ဖြစ်နေပြီး
+         စာကြည့်တိုက်မှာ empty state ပဲ ပြတယ်။ */
+      var STORIES = [];
+
+      /* ================= live API ================= */
+      var API_URL = "https://mmstories-proxy.vercel.app";
+
+      function splitParas(text){
+        return String(text == null ? "" : text).split(/\n+/).map(function(p){ return p.trim(); }).filter(function(p){ return p.length > 0; });
+      }
+      function normalizeStory(raw, idx){
+        var chapters = (raw.chapters || []).map(function(c, i){
+          return { title: c.title || t("chapName", {n: (c.no || (i + 1))}), paras: splitParas(c.text) };
+        });
+        return {
+          id: String(raw.id || ("api-" + idx)),
+          title: raw.title || t("untitled"),
+          author: raw.author || "",
+          genre: raw.genre || t("genreOther"),
+          cover: fixCover(raw.cover || ""),
+          desc: raw.desc || "",
+          premium: raw.premium === true || raw.premium === "true" || raw.premium === 1,
+          chapters: chapters
+        };
+      }
+      function loadStories(){
+        var ctrl = ("AbortController" in window) ? new AbortController() : null;
+        var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 15000) : null;
+        function done(){ if (timer) clearTimeout(timer); renderAll(); }
+        fetch(API_URL, ctrl ? { signal: ctrl.signal } : undefined).then(function(r){
+          if (!r.ok) throw new Error("api not ok");
+          return r.json();
+        }).then(function(data){
+          if (data && data.ok && data.stories){
+            STORIES = data.stories.map(normalizeStory);
+            rebuildGenres();
+            activeGenre = "အားလုံး";
+          }
+          done();
+        }).catch(function(){ done(); });
+      }
+
+      /* ================= rendering ================= */
+      var activeGenre = "အားလုံး";
+      var GENRE_ORDER = ["အားလုံး", "အချစ်ဝတ္ထု", "BL"];
+      var GENRES = GENRE_ORDER.slice();
+      function rebuildGenres(){
+        GENRES = GENRE_ORDER.slice();
+        STORIES.forEach(function(s){ if (GENRES.indexOf(s.genre) < 0) GENRES.push(s.genre); });
+      }
+      function getFeatured(){ return STORIES.filter(function(s){ return s.featured; })[0] || STORIES[0]; }
+
+      var GRADS = [
+        "linear-gradient(160deg,#8E2A1E,#571708)",
+        "linear-gradient(160deg,#A5760F,#644606)",
+        "linear-gradient(160deg,#1C5A45,#0E3325)",
+        "linear-gradient(160deg,#274156,#141F29)",
+        "linear-gradient(160deg,#6E2434,#3A121E)",
+        "linear-gradient(160deg,#7A4A21,#42300F)"
+      ];
+      function gradFor(s){
+        var h = 0, str = String(s.id || s.title || "");
+        for (var i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0;
+        return GRADS[h % GRADS.length];
+      }
+      function coverInner(s, alt, lazy){
+        var inner = '<span class="cinit" aria-hidden="true">' + esc(s.title) + '</span>';
+        if (s.cover) inner += '<img data-cimg src="' + esc(fixCover(s.cover)) + '" alt="' + esc(alt) + '"' + (lazy ? ' loading="lazy"' : '') + ' />';
+        return inner;
+      }
+      function bylineOf(s){
+        return t("authorBy", {author: esc(s.author)}) + (s.status ? " · " + esc(s.status) : "");
+      }
+
+      function byId(id){ return STORIES.filter(function(s){ return s.id === id; })[0] || offlineMap[id]; }
+      function dlLabel(s){ return downloaded[s.id] ? ICON_CHECK + " Downloaded" : ICON_DL + " Download"; }
+      function metaLine(s){
+        var parts = [];
+        if (s.rating) parts.push('<span class="star">★ ' + esc(s.rating) + '</span>');
+        if (s.reads) parts.push('<span>👁 ' + esc(t("reads", {n: s.reads})) + '</span>');
+        parts.push('<span>' + esc(t("chapters", {n: s.chapters.length})) + '</span>');
+        return parts.join("");
+      }
+
+      function cardHTML(s){
+        /* Lock: Premium မဝယ်ရသေးတဲ့ Lite အဖွဲ့ဝင်အတွက် —
+           Free တအုပ်မဟုတ်တဲ့ ဝတ္ထုတိုင်း lock ပြတယ် */
+        var locked = !canRead(s);
+        var flag = s.premium ? '<span class="prem-tag">' + ICON_CROWN + ' Premium</span>'
+          : (downloaded[s.id] ? '<span class="saved-flag">' + ICON_CHECK + ' ' + t("offlineReady") + '</span>' : '');
+        var lockOver = locked ? '<span class="prem-lock"><span class="lk">🔒</span>' + (s.premium ? t("lockPremStory") : t("lockNeedPrem")) + '</span>' : '';
+        var btns = locked
+          ? '<button type="button" class="dl-mini" data-tab="premium">' + ICON_CROWN + ' ' + t("lockBuyBtn") + '</button>'
+          : (downloaded[s.id]
+          ? '<div class="card-btns"><button type="button" class="dl-mini done" data-dl="' + s.id + '">' + dlLabel(s) + '</button>' +
+            '<button type="button" class="del-mini" data-del="' + esc(s.id) + '" aria-label="' + esc(t("delAria", {title: s.title})) + '">' + t("delBtn") + '</button></div>'
+          : '<button type="button" class="dl-mini" data-dl="' + s.id + '">' + dlLabel(s) + '</button>');
+        return '<article class="card">' +
+          '<a href="#" data-open="' + esc(s.id) + '" aria-label="' + esc(t("openAria", {title: s.title})) + '"><span class="coverbox" style="background:' + gradFor(s) + '">' +
+          coverInner(s, t("coverAlt", {title: s.title}), true) + flag + lockOver + '</span>' +
+          '<h3>' + esc(s.title) + '</h3></a>' +
+          '<div class="cmeta">' + metaLine(s) + '</div>' +
+          btns +
+          '</article>';
+      }
+
+      function renderHero(){
+        var s = getFeatured();
+        if (!s){ $("#heroSlot").innerHTML = ""; $("#heroSlot").hidden = true; return; }
+        $("#heroSlot").hidden = false;
+        var badge = downloaded[s.id] ? '<span class="offline-badge">' + ICON_CHECK + ' ' + t("offlineBadge") + '</span>' : '';
+        $("#heroSlot").innerHTML =
+          (s.cover ? '<img class="hero-bg" data-cimg src="' + esc(fixCover(s.cover)) + '" alt="" aria-hidden="true" />' : '') +
+          '<div class="hero-shade"></div>' +
+          '<div class="hero-in">' +
+            '<div class="hero-cover" style="background:' + gradFor(s) + '">' + coverInner(s, t("coverAlt", {title: s.title}), false) + '</div>' +
+            '<div>' +
+              '<span class="kicker">' + t("heroKicker") + '</span>' +
+              '<h1>' + esc(s.title) + '</h1>' +
+              '<p class="byline">' + bylineOf(s) + '</p>' +
+              '<p class="desc">' + esc(s.desc) + '</p>' +
+              '<div class="meta-row"><span class="pill genre">' + esc(s.genre) + '</span>' + metaLine(s) + badge + '</div>' +
+              '<div class="actions">' +
+                '<button type="button" class="btn btn-primary" data-open="' + s.id + '">' + ICON_BOOK + ' ' + t("heroRead") + '</button>' +
+                '<button type="button" class="btn ' + (downloaded[s.id] ? 'btn-ghost' : 'btn-gold') + '" data-dl="' + s.id + '">' + dlLabel(s) + '</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+      }
+
+      function renderGrid(){
+        var q = $("#searchInput").value.trim().toLowerCase();
+        var list = STORIES.filter(function(s){
+          var okG = activeGenre === "အားလုံး" || s.genre === activeGenre;
+          var okQ = !q || s.title.toLowerCase().indexOf(q) >= 0 || s.author.toLowerCase().indexOf(q) >= 0;
+          return okG && okQ;
+        });
+        $("#storyGrid").innerHTML = list.map(cardHTML).join("");
+        var es = $("#emptyState");
+        if (STORIES.length === 0){
+          /* API မှာ ဝတ္ထု တစ်ခုမှ မရှိသေးရင် ပြတဲ့ empty state */
+          es.innerHTML =
+            '<span class="empty-ic"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>' +
+            '<h3 class="serif">' + t("libEmptyTitle") + '</h3>' +
+            '<p>' + t("libEmptyText") + '</p>';
+          es.hidden = false;
+        } else {
+          es.textContent = t("emptySearch");
+          es.hidden = list.length > 0;
+        }
+        var chips = GENRES.map(function(g){
+          return '<button type="button" class="chip' + (g === activeGenre ? ' on' : '') + '" data-genre="' + esc(g) + '">' + esc(g === "အားလုံး" ? t("genreAll") : g) + '</button>';
+        }).join("");
+        $("#genreChips").innerHTML = chips;
+      }
+
+      /* Offline section က card — နှိပ်လိုက်တာနဲ့ သိမ်းထားတဲ့ local data ကနေ
+         reader ကို တန်း ဖွင့်တယ် (detail စာမျက်နှာ မဖြတ်ဘူး) */
+      function savedCardHTML(s){
+        /* Download လုပ်ထားတဲ့ ဝတ္ထုကို Premium ကာလကုန်ရင် (Free တအုပ်ကလွဲပြီး)
+           ပြန် lock တယ် — နှိပ်ရင် lock စာမျက်နှာ ပြတယ် */
+        var locked = !canRead(s);
+        var lockOver = locked ? '<span class="prem-lock"><span class="lk">🔒</span>' + (s.premium ? t("lockPremStory") : t("lockNeedPrem")) + '</span>' : '';
+        var readBtn = locked
+          ? '<button type="button" class="dl-mini" data-tab="premium">' + ICON_CROWN + ' ' + t("lockBuyBtn") + '</button>'
+          : '<button type="button" class="dl-mini done" data-read="' + esc(s.id) + '">' + ICON_BOOK + ' ' + t("heroRead") + '</button>';
+        return '<article class="card">' +
+          '<a href="#" data-read="' + esc(s.id) + '" aria-label="' + esc(t("readAria", {title: s.title})) + '"><span class="coverbox" style="background:' + gradFor(s) + '">' +
+          coverInner(s, t("coverAlt", {title: s.title}), true) + '<span class="saved-flag">' + ICON_CHECK + ' ' + t("offlineReady") + '</span>' + lockOver + '</span>' +
+          '<h3>' + esc(s.title) + '</h3></a>' +
+          '<div class="cmeta">' + metaLine(s) + '</div>' +
+          '<div class="card-btns">' + readBtn +
+          '<button type="button" class="del-mini" data-del="' + esc(s.id) + '" aria-label="' + esc(t("delAria", {title: s.title})) + '">' + t("delBtn") + '</button></div>' +
+          '</article>';
+      }
+
+      function renderSaved(){
+        var list = Object.keys(offlineMap).map(function(id){ return offlineMap[id]; })
+          .sort(function(a, b){ return (b.savedAt || 0) - (a.savedAt || 0); });
+        $("#savedSection").hidden = list.length === 0;
+        $("#savedGrid").innerHTML = list.map(savedCardHTML).join("");
+        /* Download tab (အောက်ဘား) မှာလည်း အတူတူ စာရင်းပဲ ပြတယ် */
+        var dg = $("#downloadGrid");
+        if (dg) dg.innerHTML = list.map(savedCardHTML).join("");
+        var de = $("#downloadEmpty");
+        if (de) de.hidden = list.length > 0;
+        var sub = $("#savedSub");
+        if (sub) sub.textContent = list.length
+          ? t("savedSubCount", {n: list.length})
+          : t("savedSubDefault");
+        var nav = $("#navSaved");
+        nav.textContent = list.length ? t("navSavedCount", {n: list.length}) : t("navSaved");
+      }
+
+      function renderAll(){ renderHero(); renderGrid(); renderSaved(); renderPremium(); renderProfile(); updateCoinBadge(); }
+
+      /* ================= premium & profile views ================= */
+      function renderPremium(){
+        var body = $("#premiumBody"); if (!body) return;
+        var _xr = $("#xferRid") ? $("#xferRid").value : "";
+        var _xa = $("#xferAmt") ? $("#xferAmt").value : "";
+        var bal = mcoin();
+        var prem = isPremium();
+        var status = prem
+          ? '<div class="prem-status"><span class="crown">' + crownIcon(24) + '</span><div><b>' + t("premActive") + '</b><br /><span style="color:var(--ink2);font-size:.88rem">' + t("premActiveSub", {until: fmtDate(premiumUntilMs())}) + '</span></div></div>'
+          : '<div class="prem-status"><span class="crown">' + crownIcon(24) + '</span><div><b>' + t("premNone") + '</b><br /><span style="color:var(--ink2);font-size:.88rem">' + t("premNoneSub") + '</span></div></div>';
+        var plans = PLANS.map(function(p, i){
+          var save = p.months === 1 ? "" : t("saveNote");
+          return '<div class="plan p' + (i + 1) + (i === selectedPlan ? ' selected' : '') + '" data-plan-i="' + i + '">' +
+            '<span class="plan-check">✓</span>' +
+            '<div class="months">' + t("months", {n: p.months}) + '</div>' +
+            '<div class="price">' + MCOIN_LOGO + ' ' + p.price + ' MCoin</div>' +
+            '<div class="save">' + save + '</div>' +
+            '<button type="button" class="btn" data-plan="' + i + '">' + (prem ? t("extendBtn") : t("buyBtn")) + '</button></div>';
+        }).join("");
+        body.innerHTML = status +
+          '<div class="wallet"><div class="coin-big">' + MCOIN_LOGO + ' ' + bal + ' MCoin</div><div class="coin-sub">' + t("walletBal") + '</div>' +
+          '<div style="margin-top:1rem"><button type="button" class="btn btn-gold" data-checkin>' + t("checkinBtn") + '</button></div>' +
+          '<p style="color:var(--ink3);font-size:.85rem;margin:.7rem 0 0">' + t("checkinNote") + '</p>' +
+          '<p style="color:var(--ink3);font-size:.85rem;margin:.3rem 0 0">' + t("redeemNote") + '</p></div>' +
+          '<h3 class="serif" style="font-size:1.05rem;margin:0 0 .2rem">' + t("choosePlan") + '</h3>' +
+          '<div class="plan-grid">' + plans + '</div>' +
+          '<h3 class="serif" style="font-size:1.05rem;margin:0 0 .4rem">' + t("premBenefitsTitle") + '</h3>' +
+          '<ul class="benefits"><li>' + t("benefit1") + '</li><li>' + t("benefit2") + '</li></ul>' +
+          '<div class="xfer">' +
+            '<h3 class="serif" style="font-size:1.05rem;margin:0 0 .2rem">' + t("xferTitle") + '</h3>' +
+            '<p style="color:var(--ink2);font-size:.88rem;margin:0">' + t("xferDesc") + '</p>' +
+            '<div class="xfer-row"><input id="xferRid" type="text" placeholder="' + esc(t("xferRidPh")) + '" autocomplete="off" autocapitalize="characters" /><input id="xferAmt" type="number" inputmode="numeric" min="500" max="10000" placeholder="' + esc(t("xferAmtPh")) + '" /></div>' +
+            '<div class="xfer-row"><button type="button" class="btn btn-gold" data-xfer-send style="flex:1">' + t("xferSendBtn") + '</button><button type="button" class="btn" data-xfer-scan>' + t("xferScanBtn") + '</button><button type="button" class="btn" data-xfer-qr>' + t("xferReceiveBtn") + '</button></div>' +
+            '<h3 class="serif" style="font-size:.95rem;margin:1rem 0 0">' + t("xferHistTitle") + '</h3>' +
+            '<ul class="xfer-hist" id="xferHist"></ul>' +
+          '</div>';
+        renderXferHist();
+        var _ri = $("#xferRid"); if (_ri) _ri.value = _xr;
+        var _ai = $("#xferAmt"); if (_ai) _ai.value = _xa;
+      }
+
+      /* Profile: အကုန်လုံးကို ကတ်တစ်ခုတည်းမှာ တစုတစည်းတည်း ပြတယ် —
+         ဝင်တာနဲ့ တစ်မျက်နှာတည်း အကုန် မြင်ရတယ် (scroll မလိုဘူး) */
+      function renderProfile(){
+        var body = $("#profileBody"); if (!body) return;
+        var bal = mcoin();
+        var prem = isPremium();
+        var checkedToday = false;
+        try { checkedToday = localStorage.getItem(CHECKIN_KEY) === todayStr(); } catch (e) {}
+        var dlCount = Object.keys(offlineMap).length;
+        var fbTitle = freeBookTitle();
+        var L = lang();
+        var rid = myRid();
+        body.innerHTML =
+          '<div class="profile-card">' +
+          '<div class="prow">' +
+            '<div class="prow-id">' +
+              '<div class="avatar-sm" aria-hidden="true"><svg viewBox="0 0 52 52"><text x="26" y="26" dy=".35em" text-anchor="middle" font-size="32" font-weight="800" fill="#5c4a00" font-family="Noto Serif Myanmar,serif">R</text></svg></div>' +
+              '<b class="serif rid-mid"><button type="button" class="rid-btn" data-copy-rid title="' + esc(t("ridCopyHint")) + '">' + esc(rid) + ' 📋</button></b>' +
+              (prem ? '<span class="pill genre">' + ICON_CROWN + ' Premium</span>' : '<span class="pill">Lite</span>') +
+            '</div>' +
+            (!prem ? '<div class="prow-id-subrow">' + t("liteMember") + '<br />' + (fbTitle ? t("freeBookLine", {title: esc(fbTitle)}) : t("freeBookNone")) + '</div>' : '') +
+          '</div>' +
+          '<div class="prow prow-wallet">' +
+            '<div><span class="prow-coin">' + MCOIN_LOGO + ' ' + bal + ' MCoin</span><div class="prow-coin-sub">' + t("walletBal") + '</div></div>' +
+            '<button type="button" class="btn ' + (checkedToday ? 'btn-ghost' : 'btn-gold') + '" data-checkin' + (checkedToday ? ' disabled' : '') + '>' + (checkedToday ? t("checkinDoneBtn") : t("checkinBtn")) + '</button>' +
+          '</div>' +
+          '<div class="prow">' +
+            '<div class="prow-title">' + t("redeemTitle") + '</div>' +
+            '<div class="prow-redeem"><input id="redeemInput" type="text" placeholder="' + esc(t("redeemPh")) + '" autocomplete="off" autocapitalize="characters" />' +
+            '<button type="button" class="btn btn-gold" data-redeem>' + t("redeemBtn") + '</button></div>' +
+            '<div class="prow-hint">' + t("redeemDesc") + '</div>' +
+          '</div>' +
+          '<div class="prow">' +
+            '<div class="prow-title">' + t("backupTitle") + '</div>' +
+            '<div class="prow-hint" style="margin-top:0;margin-bottom:.55rem">' + t("backupDesc") + '</div>' +
+            '<button type="button" class="btn btn-gold" data-backup style="width:100%">' + t("backupBtn") + '</button>' +
+            (lastBackupCode() ? '<div class="prow-backup-code"><b>' + esc(lastBackupCode()) + '</b><button type="button" class="btn" data-copy-backup>' + t("backupCopy") + '</button></div>' : '') +
+            '<div class="prow-redeem" style="margin-top:.55rem"><input id="restoreInput" type="text" placeholder="' + esc(t("restorePh")) + '" autocomplete="off" autocapitalize="characters" />' +
+            '<button type="button" class="btn btn-gold" data-restore>' + t("restoreBtn") + '</button></div>' +
+          '</div>' +
+          '<div class="prow prow-status"><span class="crown">' + crownIcon(20) + '</span><div><b>' + (prem ? t("premStatusActive", {until: fmtDate(premiumUntilMs())}) : t("premStatusNone")) + '</b><br /><span style="color:var(--ink2);font-size:.85rem">' + (prem ? t("premStatusActiveSub") : t("premStatusNoneSub")) + '</span></div></div>' +
+          '<div class="prow prow-stats">' +
+            '<div class="stat"><b>' + STORIES.length + '</b><span>' + t("statStories") + '</span></div>' +
+            '<div class="stat"><b>' + dlCount + '</b><span>' + t("statDownloads") + '</span></div>' +
+          '</div>' +
+          '<div class="prow prow-lang">' +
+            '<span class="prow-title">' + t("langTitle") + '</span>' +
+            '<span class="lang-seg">' +
+              '<button type="button" data-lang="my"' + (L === "my" ? ' class="on"' : '') + '>မြန်မာ</button>' +
+              '<button type="button" data-lang="en"' + (L === "en" ? ' class="on"' : '') + '>English</button>' +
+            '</span>' +
+          '</div>' +
+          '</div>';
+      }
+
+      /* ================= views ================= */
+      function goTab(tab){
+        if (tab === "library"){
+          showView("home");
+          setTimeout(function(){ var el = $("#library"); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 60);
+          return;
+        }
+        if (tab === "download"){ renderSaved(); showView("download"); return; }
+        if (tab === "premium"){ renderPremium(); showView("premium"); pollIncoming(); loadXferHistory(); return; }
+        if (tab === "profile"){ renderProfile(); showView("profile"); return; }
+      }
+      function showView(name){
+        $("#homeView").hidden = name !== "home";
+        $("#downloadView").hidden = name !== "download";
+        $("#premiumView").hidden = name !== "premium";
+        $("#profileView").hidden = name !== "profile";
+        $("#storyView").hidden = name !== "story";
+        $("#readerView").hidden = name !== "reader";
+        $("#siteFooter").hidden = name === "reader" || name === "profile";
+        var bar = $("#bottomBar"); if (bar) bar.hidden = name === "reader";
+        var tab = name === "home" ? "library" : name;
+        document.querySelectorAll(".bb-item").forEach(function(b){
+          b.classList.toggle("on", b.getAttribute("data-tab") === tab);
+        });
+        window.scrollTo(0, 0);
+      }
+
+      function openStory(id){
+        var s = byId(id); if (!s) return;
+        currentStory = s;
+        /* Lock: Lite အဖွဲ့ဝင်က Free တအုပ်ပဲ ဖတ်လို့ရတယ် —
+           Free တအုပ်မဟုတ်တဲ့ ဝတ္ထုဆို အခန်းစာရင်း မမြင်ရဘူး၊
+           lock စာမျက်နှာပဲ ပြပြီး Premium tab ကို ပို့တယ် */
+        if (!canRead(s)){
+          var fbTitle = freeBookTitle();
+          var lockHead = s.premium ? t("lockHeadPrem")
+            : t("lockHeadLite");
+          var lockSub = s.premium
+            ? t("lockBodyPrem", {bal: mcoin()})
+            : (fbTitle
+              ? t("lockBodyFree", {title: esc(fbTitle)})
+              : t("lockBodyNone"));
+          $("#storyView").innerHTML =
+            '<a class="backlink" href="#" id="storyBack">' + t("backLibrary") + '</a>' +
+            '<div class="story-head">' +
+              '<div class="big-cover" style="background:' + gradFor(s) + '">' + coverInner(s, t("coverAlt", {title: s.title}), false) + '<span class="prem-lock"><span class="lk">🔒</span>' + (s.premium ? t("lockPremStory") : t("lockNeedPrem")) + '</span></div>' +
+              '<div>' +
+                '<span class="pill genre">' + (s.premium ? ICON_CROWN + ' Premium · ' : '') + esc(s.genre) + '</span>' +
+                '<h1>' + esc(s.title) + '</h1>' +
+                '<p class="byline" style="color:var(--ink2)">' + bylineOf(s) + '</p>' +
+                '<div class="meta-row">' + metaLine(s) + '</div>' +
+                '<p class="desc">' + esc(s.desc) + '</p>' +
+                '<div class="prem-status"><span class="crown">' + crownIcon(24) + '</span><div><b>' + lockHead + '</b><br /><span style="color:var(--ink2);font-size:.88rem">' + lockSub + '</span></div></div>' +
+                '<div class="actions"><button type="button" class="btn btn-gold" data-tab="premium">' + ICON_CROWN + ' ' + t("lockBuyBtn2") + '</button></div>' +
+              '</div>' +
+            '</div>';
+          showView("story");
+          return;
+        }
+        var badge = downloaded[s.id] ? '<span class="offline-badge">' + ICON_CHECK + ' ' + t("offlineBadgeLong") + '</span>' : '';
+        var chaps = s.chapters.map(function(c, i){
+          return '<a href="#" data-chap="' + i + '"><span class="no">' + (i + 1) + '</span><span class="ct">' + esc(c.title) + '</span><span class="cgo">' + t("readBtn") + '</span></a>';
+        }).join("");
+        $("#storyView").innerHTML =
+          '<a class="backlink" href="#" id="storyBack">' + t("backLibrary") + '</a>' +
+          '<div class="story-head">' +
+            '<div class="big-cover" style="background:' + gradFor(s) + '">' + coverInner(s, t("coverAlt", {title: s.title}), false) + '</div>' +
+            '<div>' +
+              '<span class="pill genre">' + esc(s.genre) + '</span>' +
+              '<h1>' + esc(s.title) + '</h1>' +
+              '<p class="byline" style="color:var(--ink2)">' + bylineOf(s) + '</p>' +
+              '<div class="meta-row">' + metaLine(s) + '</div>' +
+              '<p class="desc">' + esc(s.desc) + '</p>' +
+              '<div class="actions">' +
+                '<button type="button" class="btn btn-primary" data-chap="0">' + ICON_BOOK + ' ' + t("startRead") + '</button>' +
+                '<button type="button" class="btn ' + (downloaded[s.id] ? 'btn-ghost' : 'btn-gold') + '" data-dl="' + s.id + '">' + dlLabel(s) + '</button>' +
+              '</div>' +
+              (badge ? '<p style="margin-top:1rem">' + badge + '</p>' : '') +
+            '</div>' +
+          '</div>' +
+          '<h2 class="serif" style="margin:2rem 0 .8rem;font-size:1.12rem">' + t("chaptersTitle", {n: s.chapters.length}) + '</h2>' +
+          '<div class="chaplist">' + chaps + '</div>';
+        showView("story");
+      }
+
+      /* Offline သိမ်းထားတဲ့ ဝတ္ထုကို local data ကနေ reader တန်း ဖွင့်တယ် —
+         Premium ကာလကုန်ရင် (Free တအုပ်ကလွဲပြီး) lock စာမျက်နှာ ပြတယ် */
+      function openSavedReader(id){
+        var s = offlineMap[id]; if (!s) return;
+        if (!canRead(s)){ openStory(id); return; }
+        currentStory = s;
+        claimFreeBookToast(s);
+        openChapter(0);
+      }
+
+      function openChapter(idx){
+        var s = currentStory; if (!s) return;
+        if (idx < 0 || idx >= s.chapters.length) return;
+        /* Premium ကာလ အတွင်းမှာ ဖတ်နေရင်း ကုန်သွားရင် lock စာမျက်နှာ ပြတယ် */
+        if (!canRead(s)){ openStory(s.id); return; }
+        /* Free တအုပ်က အခန်း ဖွင့်ဖတ်တဲ့ အချိန်မှ သတ်မှတ်တယ် */
+        claimFreeBookToast(s);
+        currentChap = idx;
+        var c = s.chapters[idx];
+        $("#readerTitle").textContent = s.title;
+        $("#chapKicker").textContent = s.title + " · " + (idx + 1) + " / " + s.chapters.length;
+        $("#chapTitle").textContent = c.title;
+        /* စာရေးသူရဲ့ avatar + နာမည် (အခန်းခေါင်းစဉ်အောက်) */
+        var ra = $("#readerAuthor");
+        if (ra){
+          if (s.author){
+            ra.innerHTML = '<span class="avatar-sm" aria-hidden="true">' + esc(s.author.charAt(0)) + '</span><span>' + esc(s.author) + '</span>';
+            ra.hidden = false;
+          } else { ra.hidden = true; }
+        }
+        $("#chapBody").innerHTML = c.paras.map(function(p){ return "<p>" + esc(p) + "</p>"; }).join("");
+        $("#prevChap").disabled = idx === 0;
+        $("#prevChap").style.opacity = idx === 0 ? ".45" : "1";
+        var last = idx === s.chapters.length - 1;
+        $("#nextChap").textContent = last ? t("nextChapDone") : t("nextChap");
+        $("#endNote").textContent = last
+          ? (s.status === "ပြီးဆုံး" ? t("endFinished")
+            : s.status === "ဆက်ရေးနေဆဲ" ? t("endOngoing")
+            : t("endThanks"))
+          : "";
+        $("#readProgress").style.width = "0%";
+        showView("reader");
+      }
+
+      function updateProgress(){
+        if ($("#readerView").hidden) return;
+        var h = document.documentElement;
+        var max = h.scrollHeight - h.clientHeight;
+        var pct = max > 0 ? Math.min(100, Math.round((h.scrollTop / max) * 100)) : 0;
+        $("#readProgress").style.width = pct + "%";
+      }
+      window.addEventListener("scroll", updateProgress, { passive: true });
+
+      function applyFont(){
+        var sizes = [0.82, 0.92, 1.03, 1.15];
+        document.documentElement.style.setProperty("--readsize", sizes[fontStep + 1] + "rem");
+      }
+
+      /* ================= events (delegated) ================= */
+      document.addEventListener("click", function(e){
+        var tb = e.target.closest("[data-tab]");
+        if (tb){ e.preventDefault(); goTab(tb.getAttribute("data-tab")); return; }
+        var pl = e.target.closest("[data-plan]");
+        if (pl){ e.preventDefault(); var pi = parseInt(pl.getAttribute("data-plan"), 10); selectPlan(pi); askBuyPremium(pi); return; }
+        var pc = e.target.closest(".plan");
+        if (pc){ e.preventDefault(); selectPlan(parseInt(pc.getAttribute("data-plan-i"), 10)); return; }
+        var ci = e.target.closest("[data-checkin]");
+        if (ci){ e.preventDefault(); doCheckIn(); return; }
+        var rc = e.target.closest("[data-redeem]");
+        if (rc){ e.preventDefault(); var inp = $("#redeemInput"); redeemCode(inp ? inp.value : ""); if (inp) inp.value = ""; return; }
+        var rc = e.target.closest("[data-redeem]");
+        if (rc){ e.preventDefault(); var inp = $("#redeemInput"); redeemCode(inp ? inp.value : ""); if (inp) inp.value = ""; return; }
+        var bk = e.target.closest("[data-backup]");
+        if (bk){ e.preventDefault(); doBackup(); return; }
+        var rs = e.target.closest("[data-restore]");
+        if (rs){ e.preventDefault(); var inp2 = $("#restoreInput"); doRestore(inp2 ? inp2.value : ""); if (inp2) inp2.value = ""; return; }
+        var cp = e.target.closest("[data-copy-backup]");
+        if (cp){ e.preventDefault(); copyBackupCode(); return; }
+        var cr = e.target.closest("[data-copy-rid]");
+        if (cr){ e.preventDefault(); copyRid(); return; }
+        var xs = e.target.closest("[data-xfer-send]");
+        if (xs){ e.preventDefault(); askSendTransfer(); return; }
+        var xc = e.target.closest("[data-xfer-scan]");
+        if (xc){ e.preventDefault(); startScan(); return; }
+        var xq = e.target.closest("[data-xfer-qr]");
+        if (xq){ e.preventDefault(); showQrModal(); return; }
+        var lg = e.target.closest("[data-lang]");
+        if (lg){ e.preventDefault(); setLang(lg.getAttribute("data-lang")); return; }
+        var del = e.target.closest("[data-del]");
+        if (del){ e.preventDefault(); askRemoveOffline(del.getAttribute("data-del")); return; }
+        var rd = e.target.closest("[data-read]");
+        if (rd){ e.preventDefault(); openSavedReader(rd.getAttribute("data-read")); return; }
+        var dl = e.target.closest("[data-dl]");
+        if (dl){ e.preventDefault(); var dlId = dl.getAttribute("data-dl");
+          /* Download ပြီးသားဆို .html ဖိုင် ထပ်မဆွဲဘူး — သိမ်းထားတဲ့ offline data ကနေ reader ကို တန်း ဖွင့်တယ် */
+          if (offlineMap[dlId]){ openSavedReader(dlId); return; }
+          var st = byId(dlId);
+          if (st && !canRead(st)){
+            toast(t("liteDlBlocked"));
+            goTab("premium");
+            return;
+          }
+          if (st) downloadStory(st, dl); return; }
+        var op = e.target.closest("[data-open]");
+        if (op){ e.preventDefault(); openStory(op.getAttribute("data-open")); return; }
+        var ch = e.target.closest("[data-chap]");
+        if (ch){ e.preventDefault(); openChapter(parseInt(ch.getAttribute("data-chap"), 10)); return; }
+        var g = e.target.closest("[data-genre]");
+        if (g){ activeGenre = g.getAttribute("data-genre"); renderGrid(); return; }
+        if (e.target.closest("#storyBack")){ e.preventDefault(); showView("home"); return; }
+        if (e.target.closest("#brandHome")){ e.preventDefault(); showView("home"); return; }
+        if (e.target.closest("#navSaved")){
+          if (Object.keys(offlineMap).length > 0){
+            e.preventDefault();
+            showView("home");
+            setTimeout(function(){ $("#savedSection").scrollIntoView({ behavior: "smooth" }); }, 60);
+          }
+          return;
+        }
+      });
+      $("#confirmDelCancel").addEventListener("click", function(){ pendingDeleteId = null; $("#confirmDel").hidden = true; });
+      $("#confirmDelOk").addEventListener("click", function(){
+        var id = pendingDeleteId;
+        pendingDeleteId = null;
+        $("#confirmDel").hidden = true;
+        if (id) removeOffline(id);
+      });
+      $("#confirmBuyCancel").addEventListener("click", function(){ pendingBuyPlan = null; $("#confirmBuy").hidden = true; });
+      $("#confirmXferCancel").addEventListener("click", function(){ pendingXfer = null; $("#confirmXfer").hidden = true; });
+      $("#confirmXferOk").addEventListener("click", function(){ doSendTransfer(); });
+      $("#qrClose").addEventListener("click", function(){ $("#qrModal").hidden = true; });
+      $("#qrCopy").addEventListener("click", function(){ copyRid(); });
+      $("#scanClose").addEventListener("click", function(){ stopScan(); });
+      $("#confirmBuyOk").addEventListener("click", function(){
+        var i = pendingBuyPlan;
+        pendingBuyPlan = null;
+        $("#confirmBuy").hidden = true;
+        if (i !== null && i !== undefined) buyPremium(i);
+      });
+      $("#searchInput").addEventListener("input", renderGrid);
+      /* Redeem input မှာ Enter နှိပ်ရင်လည်း ဖြည့်တယ် */
+      document.addEventListener("keydown", function(e){
+        if (e.key === "Enter" && e.target && e.target.id === "redeemInput"){
+          e.preventDefault();
+          redeemCode(e.target.value);
+          e.target.value = "";
+        }
+        if (e.key === "Enter" && e.target && e.target.id === "restoreInput"){
+          e.preventDefault();
+          doRestore(e.target.value);
+          e.target.value = "";
+        }
+        if (e.key === "Enter" && e.target && e.target.id === "xferAmt"){
+          e.preventDefault();
+          askSendTransfer();
+        }
+      });
+      $("#readerBack").addEventListener("click", function(){ if (currentStory) openStory(currentStory.id); });
+      $("#chapListBtn").addEventListener("click", function(){ if (currentStory) openStory(currentStory.id); });
+      $("#prevChap").addEventListener("click", function(){ openChapter(currentChap - 1); });
+      $("#nextChap").addEventListener("click", function(){
+        if (currentStory && currentChap < currentStory.chapters.length - 1) openChapter(currentChap + 1);
+        else if (currentStory) openStory(currentStory.id);
+      });
+      $("#fontUp").addEventListener("click", function(){ if (fontStep < 1){ fontStep++; applyFont(); } });
+      $("#fontDown").addEventListener("click", function(){ if (fontStep > -1){ fontStep--; applyFont(); } });
+
+      /* cover ပုံ မပွင့်ရင် gradient cover ပြရန် ပုံကို ဖျောက်သည် */
+      document.addEventListener("error", function(e){
+        var t = e.target;
+        if (t && t.tagName === "IMG" && t.hasAttribute("data-cimg")) t.style.display = "none";
+      }, true);
+
+      function showLoading(){
+        var spin = '<div class="loadingbox"><span class="loadspin"></span><span>' + t("loading") + '</span></div>';
+        $("#heroSlot").innerHTML = spin;
+        $("#storyGrid").innerHTML = spin;
+        $("#emptyState").hidden = true;
+        $("#genreChips").innerHTML = GENRES.map(function(g){
+          return '<button type="button" class="chip' + (g === activeGenre ? ' on' : '') + '" data-genre="' + esc(g) + '">' + esc(g === "အားလုံး" ? t("genreAll") : g) + '</button>';
+        }).join("");
+      }
+
+      /* ================= init ================= */
+      applyFont();
+      applyStaticI18n();
+      rebuildGenres();
+      showLoading();
+      showView("home");
+      renderSaved();   /* Offline section ကို API မစောင့်ဘဲ local data ကနေ ချက်ချင်း ပြတယ် */
+      renderPremium(); renderProfile(); updateCoinBadge();
+      loadStories();
+      loadStories();
+      loadServerCodes();
+      pollIncoming(); loadXferHistory();
+</script>
+</body>
+</html>
