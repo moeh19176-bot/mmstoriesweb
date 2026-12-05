@@ -354,6 +354,43 @@
         box-shadow:0 4px 10px rgba(0,0,0,.3)}
       [hidden]{display:none !important}
     </style>
+<style id="qc-live">
+/* Quill & Chronicle preview — preview only, layout + maroon top bar */
+
+.topbar{background:var(--accent);border-bottom-color:rgba(0,0,0,.22)}
+.topbar .brand{color:#FFF7EA}
+.topbar .brand .mark em{color:#FFD98A}
+.topbar .brand .tag{color:rgba(255,247,234,.72)}
+.topnav a{color:#FFE9D6}
+.topnav a:hover{background:rgba(255,255,255,.16);color:#fff}
+.qc-spot{margin-top:1.4rem;background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:1.6rem}
+.qc-spot-in{display:grid;grid-template-columns:170px 1fr 1fr;gap:1.6rem;align-items:center}
+.qc-author-img{width:170px;aspect-ratio:3/4;object-fit:cover;border-radius:14px;box-shadow:var(--shadow-sm);border:1px solid var(--line)}
+.qc-spot h2{font-family:"Noto Serif Myanmar",serif;font-size:1.5rem;margin:.4rem 0 .3rem;font-weight:800}
+.qc-bio{color:var(--ink2);font-size:.92rem;line-height:1.9;margin:0 0 1rem}
+.qc-books{display:flex;gap:.7rem;overflow-x:auto;padding-bottom:.3rem;scrollbar-width:none}
+.qc-books::-webkit-scrollbar{display:none}
+.qc-book{flex:0 0 104px;text-decoration:none;color:var(--ink)}
+.qc-book img{width:104px;aspect-ratio:2/3;object-fit:cover;border-radius:10px;box-shadow:var(--shadow-sm);border:1px solid var(--line)}
+.qc-book span{display:block;font-size:.8rem;font-weight:700;margin-top:.4rem;line-height:1.5}
+.qc-book small{color:var(--gold);font-size:.75rem;font-weight:700}
+.qc-cats{margin-top:1.6rem}
+.qc-cats h2{font-family:"Noto Serif Myanmar",serif;font-size:1.15rem;margin:0 0 .8rem;font-weight:800}
+.qc-catgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.qc-cat{position:relative;display:block;border-radius:16px;overflow:hidden;text-decoration:none;aspect-ratio:16/10;box-shadow:var(--shadow-sm);border:1px solid var(--line)}
+.qc-cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.qc-cat::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(20,12,4,.82))}
+.qc-cat span{position:absolute;left:.8rem;bottom:1.7rem;z-index:1;color:#FFF7EA;font-weight:800;font-size:.95rem}
+.qc-cat small{position:absolute;left:.8rem;bottom:.6rem;z-index:1;color:#FFD98A;font-size:.75rem;font-weight:700}
+@media(max-width:720px){
+.qc-spot-in{grid-template-columns:1fr;text-align:center}
+.qc-author-img{margin:0 auto;width:150px}
+.qc-spot .kicker{justify-content:center}
+.qc-catgrid{gap:.5rem}
+.qc-cat span{font-size:.8rem;left:.5rem;bottom:1.5rem}
+.qc-cat small{left:.5rem}
+}
+</style>
   </head>
   <body>
     <header class="topbar">
@@ -368,6 +405,32 @@
 
     <!-- ============ HOME VIEW ============ -->
     <main id="homeView" class="wrap">
+<section class="qc-spot" id="authorSpot">
+<div class="qc-spot-in">
+<img class="qc-author-img" src="./author.jpg" alt="MOE HTET" />
+<div>
+<span class="kicker">Author Spotlight</span>
+<h2 class="serif">MOE HTET</h2>
+<p class="qc-bio">မြန်မာဝတ္ထုကောင်းများ စုစည်းမျှဝေနေသူ — အချစ်ဝတ္ထုနှင့် BL ဇာတ်လမ်းများ</p>
+<a class="btn btn-primary" href="#library">Read Moe's Stories</a>
+</div>
+<div class="qc-books">
+<a class="qc-book" href="#" data-open="smx8tiquv"><img src="https://drive.google.com/thumbnail?id=1NpglCnWPXZ0eCAG4DuR-Ih9VHHJNYuKM&amp;sz=w400" alt="" /><span>ဆိုင်ကယ် ကယ်ရီ</span><small>Read Now</small></a>
+<a class="qc-book" href="#" data-open="smx1uoxsy"><img src="https://drive.google.com/thumbnail?id=1WjH3jjo-qmJMfE23BWjzHTtYmtjlFaEY&amp;sz=w400" alt="" /><span>Foreigner နှင့် Public Sex</span><small>Read Now</small></a>
+<a class="qc-book" href="#" data-open="smx1nh4a8"><img src="https://drive.google.com/thumbnail?id=10CQetrXpMlMdUSlg9HEDOf0Rh4NJErDA&amp;sz=w400" alt="" /><span>ကုတင်ပေါ်က မျက်ရည်</span><small>Read Now</small></a>
+<a class="qc-book" href="#" data-open="smx1milwd"><img src="https://drive.google.com/thumbnail?id=1yvmwJCP_0njcY-NPVmOi48_IP-A7XX0B&amp;sz=w400" alt="" /><span>ကုတင်ပေါ်က မျက်ရည်</span><small>Read Now</small></a>
+</div>
+</div>
+</section>
+<section class="qc-cats">
+<h2 class="serif">Explore by Category</h2>
+<div class="qc-catgrid">
+<a class="qc-cat" href="#library" data-genre="အားလုံး"><img src="https://drive.google.com/thumbnail?id=1NpglCnWPXZ0eCAG4DuR-Ih9VHHJNYuKM&amp;sz=w400" alt="" /><span>အားလုံး</span><small>4 Stories</small></a>
+<a class="qc-cat" href="#library" data-genre="BL"><img src="https://drive.google.com/thumbnail?id=1WjH3jjo-qmJMfE23BWjzHTtYmtjlFaEY&amp;sz=w400" alt="" /><span>BL</span><small>3 Stories</small></a>
+<a class="qc-cat" href="#library" data-genre="အချစ်ဝတ္ထု"><img src="https://drive.google.com/thumbnail?id=1NpglCnWPXZ0eCAG4DuR-Ih9VHHJNYuKM&amp;sz=w400" alt="" /><span>အချစ်ဝတ္ထု</span><small>1 Story</small></a>
+</div>
+</section>
+
       <section class="hero" id="heroSlot"></section>
 
       <section class="section" id="savedSection" hidden>
