@@ -228,7 +228,7 @@
         backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
         border-top:1px solid var(--line);
         padding-bottom:env(safe-area-inset-bottom)}
-      .bottombar-in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+      .bottombar-in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
       .bb-item{appearance:none;background:none;border:0;color:var(--ink3);
         display:flex;flex-direction:column;align-items:center;gap:.15rem;
         padding:.55rem .2rem .6rem;font-size:.72rem;font-weight:700;font-family:inherit;
@@ -1876,7 +1876,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       }
       function galIsDl(id){ return !!galDlMap()[id]; }
       function renderGallery(){
-        var grid = $("galleryGrid"); if (!grid) return;
+        var grid = $("#galleryGrid"); if (!grid) return;
         var dl = galDlMap();
         grid.innerHTML = GALLERY.map(function(g){
           var badge = dl[g.id] ? '<span class="gal-dl">⬇ ' + t("offlineReady") + '</span>' : "";
@@ -1886,7 +1886,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             (g.title ? '<span class="gal-cap">' + esc(g.title) + '</span>' : "") +
             '</button>';
         }).join("");
-        var em = $("galleryEmpty"); if (em) em.hidden = GALLERY.length > 0;
+        var em = $("#galleryEmpty"); if (em) em.hidden = GALLERY.length > 0;
         grid.querySelectorAll("[data-gal]").forEach(function(b){
           b.addEventListener("click", function(){ openGallery(b.getAttribute("data-gal")); });
         });
@@ -1896,30 +1896,30 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         for (var i = 0; i < GALLERY.length; i++) if (GALLERY[i].id === id) { g = GALLERY[i]; break; }
         if (!g) return;
         currentGalId = id;
-        var img = $("galLightImg");
+        var img = $("#galLightImg");
         img.src = galSrc(g, true);
         img.alt = g.title || "Gallery";
-        $("galLightTitle").textContent = g.title || "";
+        $("#galLightTitle").textContent = g.title || "";
         updateGalDlBtn();
-        $("galLight").hidden = false;
+        $("#galLight").hidden = false;
         document.body.style.overflow = "hidden";
       }
       function closeGallery(){
-        $("galLight").hidden = true;
+        $("#galLight").hidden = true;
         document.body.style.overflow = "";
         currentGalId = null;
       }
       function updateGalDlBtn(){
         var isDl = currentGalId && galIsDl(currentGalId);
-        $("galDlBtn").hidden = !!isDl;
-        $("galDlRemoveBtn").hidden = !isDl;
+        $("#galDlBtn").hidden = !!isDl;
+        $("#galDlRemoveBtn").hidden = !isDl;
       }
       function downloadGalleryImage(){
         if (!currentGalId) return;
         var g = null;
         for (var i = 0; i < GALLERY.length; i++) if (GALLERY[i].id === currentGalId) { g = GALLERY[i]; break; }
         if (!g) return;
-        var btn = $("galDlBtn");
+        var btn = $("#galDlBtn");
         btn.disabled = true;
         btn.textContent = "⏳";
         var fid = galDriveId(g.url);
@@ -1935,7 +1935,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           toast(t("galDlDone"));
           renderGallery();
           updateGalDlBtn();
-          var img = $("galLightImg");
+          var img = $("#galLightImg");
           if (img) img.src = map[g.id].data;
         }).catch(function(){
           toast(t("galDlFail"));
@@ -1954,7 +1954,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         updateGalDlBtn();
         var g = null;
         for (var i = 0; i < GALLERY.length; i++) if (GALLERY[i].id === currentGalId) { g = GALLERY[i]; break; }
-        if (g) { var img = $("galLightImg"); if (img) img.src = fixCover(g.url); }
+        if (g) { var img = $("#galLightImg"); if (img) img.src = fixCover(g.url); }
       }
 
       function renderAll(){ renderHero(); renderGrid(); renderSaved(); renderGallery(); renderPremium(); renderProfile(); updateCoinBadge(); }
@@ -2063,7 +2063,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           return;
         }
         if (tab === "download"){ renderSaved(); showView("download"); return; }
-        if (tab === "gallery"){ renderGallery(); showView("gallery"); return; }
+        if (tab === "gallery"){ showView("gallery"); renderGallery(); loadStories(); return; }
         if (tab === "premium"){ renderPremium(); showView("premium"); pollIncoming(); loadXferHistory(); return; }
         if (tab === "profile"){ renderProfile(); showView("profile"); return; }
       }
