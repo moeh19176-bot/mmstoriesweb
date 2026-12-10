@@ -461,6 +461,31 @@
         <button type="button" class="btn btn-gold btn-block" id="addCodeBtn">Code ထည့်မယ်</button>
         <div id="codeList" style="margin-top:.9rem;"><div class="empty-note">Code စာရင်း ဆွဲနေတယ်…</div></div>
       </section>
+
+      <!-- Gallery ပုံများ -->
+      <section class="card" aria-labelledby="galHead">
+        <div class="card-head">
+          <div>
+            <h2 id="galHead">🖼️ Gallery ပုံများ</h2>
+            <p class="sub">ပုံ သက်သက် တင်မယ် — Gallery tab မှာ ပေါ်မယ်။ စာဖတ်သူက App ထဲမှာ Download လုပ်ပြီး Offline ကြည့်လို့ရပါတယ်</p>
+          </div>
+        </div>
+        <div class="cover-picker">
+          <img id="galPreview" alt="Gallery ပုံ preview" />
+          <div class="cover-actions">
+            <button type="button" class="btn btn-maroon btn-small" id="galPickBtn">ပုံ ရွေးမယ်</button>
+            <button type="button" class="btn btn-ghost btn-small" id="galRemoveBtn" hidden>ပုံ ဖျက်မယ်</button>
+          </div>
+          <div class="cover-name" id="galName">ပုံ မရွေးရသေးဘူး</div>
+        </div>
+        <input type="file" id="galFile" accept="image/*" hidden />
+        <label class="field">
+          <span>ပုံ ခေါင်းစဉ် (မထည့်လည်း ရတယ်)</span>
+          <input type="text" id="galTitle" placeholder="ဥပမာ — မိုးရွာတဲ့ ည" />
+        </label>
+        <button type="button" class="btn btn-gold btn-block" id="galUploadBtn">Gallery ထဲ တင်မယ်</button>
+        <div id="galList" style="margin-top:.9rem;"><div class="empty-note">Gallery စာရင်း ဆွဲနေတယ်…</div></div>
+      </section>
     </div>
 
     <!-- ================= Delete confirm modal ================= -->
@@ -514,6 +539,7 @@
         refreshFpUI();
         loadStories();
         loadCodes();
+        loadGallery();
       }
       /* If a password was already typed this session, skip the gate. */
       if (editorKey) unlock();
@@ -1126,6 +1152,106 @@
         });
       }
       $("addCodeBtn").addEventListener("click", addCode);
+
+      /* ================= Gallery ပုံများ =================
+         ပုံ သက်သက် တင်မယ် — 'MM Stories Gallery' Drive folder ထဲ
+         သိမ်းတယ်။ Gallery tab မှာ ပေါ်မယ်။ စာဖတ်သူက App ထဲမှာ
+         Download လုပ်ပြီး Offline ကြည့်လို့ရပါတယ် (File Manager
+         ထဲ မဝင်ဘူး)။ */
+      var galFile = null;
+      $("galPickBtn").addEventListener("click", function () { $("galFile").click(); });
+      $("galFile").addEventListener("change", function () {
+        var f = this.files && this.files[0];
+        if (!f) return;
+        galFile = f;
+        var url = URL.createObjectURL(f);
+        var img = $("galPreview");
+        img.src = url;
+        img.classList.add("show");
+        $("galName").textContent = f.name;
+        $("galRemoveBtn").hidden = false;
+      });
+      $("galRemoveBtn").addEventListener("click", function () {
+        galFile = null;
+        $("galFile").value = "";
+        var img = $("galPreview");
+        img.removeAttribute("src");
+        img.classList.remove("show");
+        $("galName").textContent = "ပုံ မရွေးရသေးဘူး";
+        $("galRemoveBtn").hidden = true;
+      });
+      function loadGallery() {
+        var box = $("galList");
+        if (!box) return;
+        box.innerHTML = '<div class="empty-note">Gallery စာရင်း ဆွဲနေတယ်…</div>';
+        apiGet({}).then(function (j) {
+          var items = (j && j.gallery) || [];
+          if (!items.length) {
+            box.innerHTML = '<div class="empty-note">Gallery မှာ ပုံ မရှိသေးဘူး — အပေါ်က form ကနေ ပထမဆုံး ပုံ တင်လိုက်ပါ။</div>';
+            return;
+          }
+          box.innerHTML = "";
+          items.forEach(function (g) {
+            var row = document.createElement("div");
+            row.className = "story-row";
+            var thumb = g.url
+              ? '<img class="story-thumb" src="' + esc(fixCover(g.url)) + '" alt="" loading="lazy" />'
+              : '<div class="story-thumb story-thumb-empty">🖼</div>';
+            row.innerHTML = thumb +
+              '<div class="story-info">' +
+                '<div class="story-title">' + esc(g.title || "(ခေါင်းစဉ်မရှိ)") + "</div>" +
+                '<div class="story-meta">Gallery</div>' +
+              "</div>";
+            var del = document.createElement("button");
+            del.type = "button";
+            del.className = "btn btn-danger-ghost btn-small";
+            del.textContent = "ဖျက်မယ်";
+            del.addEventListener("click", function () { deleteGallery(g.id, del); });
+            row.appendChild(del);
+            box.appendChild(row);
+          });
+        }).catch(function () {
+          box.innerHTML = '<div class="empty-note">Gallery စာရင်း ဆွဲလို့ မရဘူး — ပြန်စမ်းပါ။</div>';
+        });
+      }
+      function uploadGallery() {
+        if (!galFile) { showBanner($("errBanner"), "ပုံ အရင် ရွေးပါ"); return; }
+        var btn = $("galUploadBtn");
+        btn.disabled = true; btn.textContent = "တင်နေတယ်…";
+        var title = $("galTitle").value.trim();
+        compressImage(galFile).then(function (img) {
+          return fetch(API, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain" },
+            body: JSON.stringify({ key: editorKey, data: img.data, name: img.name, mime: img.mime, folder: "MM Stories Gallery" })
+          }).then(function (r) {
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.json();
+          }).then(checkKey);
+        }).then(function (j) {
+          var url = (j && (j.url || j.fileUrl || j.link)) || "";
+          if (!url) throw new Error("img url");
+          return apiPost("addGallery", { title: title, url: url });
+        }).then(function () {
+          showBanner($("okBanner"), "✅ Gallery ထဲ ပုံ တင်ပြီးပြီ");
+          $("galTitle").value = "";
+          $("galRemoveBtn").click();
+          loadGallery();
+        }).catch(function (err) {
+          showBanner($("errBanner"), (err && err.badKey) ? "Password မှားနေတယ်" : "တင်လို့ မရဘူး — internet ပြန်စစ်ပြီး နောက်တစ်ခါ စမ်းကြည့်ပါ။");
+        }).then(function () { btn.disabled = false; btn.textContent = "Gallery ထဲ တင်မယ်"; });
+      }
+      function deleteGallery(id, btn) {
+        btn.disabled = true; btn.textContent = "ဖျက်နေတယ်…";
+        apiPost("deleteGallery", { id: id }).then(function () {
+          showBanner($("okBanner"), "Gallery ပုံ ဖျက်ပြီးပြီ");
+          loadGallery();
+        }).catch(function (err) {
+          showBanner($("errBanner"), (err && err.badKey) ? "Password မှားနေတယ်" : "မရဘူး — ပြန်စမ်းပါ");
+          btn.disabled = false; btn.textContent = "ဖျက်မယ်";
+        });
+      }
+      $("galUploadBtn").addEventListener("click", uploadGallery);
 
       /* ================= Delete ================= */
       var pendingDelete = null;

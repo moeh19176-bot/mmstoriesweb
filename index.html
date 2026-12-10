@@ -352,6 +352,18 @@
       .prem-tag{position:absolute;top:.5rem;right:.5rem;background:var(--gold);color:#FFF8E8;font-size:.72rem;
         font-weight:800;border-radius:999px;padding:.28rem .6rem;display:inline-flex;align-items:center;gap:.3rem;
         box-shadow:0 4px 10px rgba(0,0,0,.3)}
+      /* ---------- Gallery ---------- */
+      .gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+      .gal-item{position:relative;border:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;box-shadow:var(--shadow-sm);text-align:left}
+      .gal-item img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+      .gal-item .gal-cap{position:absolute;left:0;right:0;bottom:0;padding:1.4rem .55rem .45rem;background:linear-gradient(180deg,transparent,rgba(20,12,4,.85));color:#FFF7EA;font-size:.8rem;font-weight:700;line-height:1.4}
+      .gal-item .gal-dl{position:absolute;top:.45rem;right:.45rem;background:rgba(20,14,4,.65);color:#FFD98A;font-size:.68rem;font-weight:800;border-radius:999px;padding:.22rem .5rem}
+      .gal-light{position:fixed;inset:0;z-index:90;background:rgba(12,8,2,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1rem}
+      .gal-light img{max-width:100%;max-height:72vh;object-fit:contain;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+      .gal-light .gal-ltitle{color:#FFF7EA;font-weight:700;margin-top:.8rem;text-align:center}
+      .gal-light .gal-lactions{display:flex;gap:.6rem;margin-top:.9rem;flex-wrap:wrap;justify-content:center}
+      .gal-light .gal-close{position:absolute;top:.8rem;right:.8rem;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:1.2rem;cursor:pointer}
+      @media(max-width:720px){ .gal-grid{gap:.5rem} }
       [hidden]{display:none !important}
     </style>
 <style id="qc-live">
@@ -478,6 +490,24 @@
       </section>
     </main>
 
+    <!-- ============ GALLERY VIEW ============ -->
+    <main id="galleryView" class="wrap" hidden>
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="galTitle">Gallery</h2>
+            <p data-i18n="galSub">ပုံများ — နှိပ်ပြီး အကြီးကြီး ကြည့်နိုင်ပါတယ်၊ App ထဲမှာ Download လုပ်ပြီး Offline လည်း ကြည့်နိုင်ပါတယ်</p>
+          </div>
+        </div>
+        <div class="gal-grid" id="galleryGrid"></div>
+        <div class="empty" id="galleryEmpty" hidden>
+          <span class="empty-ic">🖼️</span>
+          <h3 class="serif" data-i18n="galEmptyTitle">ပုံ မရှိသေးပါ</h3>
+          <p data-i18n="galEmptyText">ပုံများ မကြာမီ တင်ပေးပါမည်။</p>
+        </div>
+      </section>
+    </main>
+
     <!-- ============ PREMIUM VIEW ============ -->
     <main id="premiumView" class="wrap" hidden>
       <section class="section">
@@ -550,6 +580,10 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>
           <span>Download</span>
         </button>
+        <button type="button" class="bb-item" data-tab="gallery" aria-label="Gallery">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.5-3.5L6 23"/></svg>
+          <span>Gallery</span>
+        </button>
         <button type="button" class="bb-item" data-tab="premium" aria-label="Premium">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.2 3.5L12 5l4.8 6.5L21 8l-1.6 9.5H4.6L3 8z"/></svg>
           <span>Premium</span><span class="bb-dot" id="premDot" hidden></span>
@@ -618,6 +652,16 @@
       </div>
     </div>
 
+    <div class="gal-light" id="galLight" hidden>
+      <button type="button" class="gal-close" id="galClose" aria-label="Close">✕</button>
+      <img id="galLightImg" alt="" />
+      <div class="gal-ltitle" id="galLightTitle"></div>
+      <div class="gal-lactions">
+        <button type="button" class="btn btn-gold" id="galDlBtn" data-i18n="galDlBtn">⬇ Download လုပ်မယ်</button>
+        <button type="button" class="btn btn-ghost" id="galDlRemoveBtn" hidden data-i18n="galDlRemove">Download ဖျက်မယ်</button>
+      </div>
+    </div>
+
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script>
@@ -658,6 +702,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           dlEmptyTitle: "Download လုပ်ထားတာ မရှိသေးပါ",
           dlEmptyText: "Library ကနေ ဝတ္ထုတစ်ခုကို Download လုပ်လိုက်ရင် ဒီမှာ ပေါ်လာပါမယ်။",
           dlEmptyBtn: "စာကြည့်တိုက်သို့ သွားမယ်",
+          galTitle: "Gallery",
+          galSub: "ပုံများ — နှိပ်ပြီး အကြီးကြီး ကြည့်နိုင်ပါတယ်၊ App ထဲမှာ Download လုပ်ပြီး Offline လည်း ကြည့်နိုင်ပါတယ်",
+          galEmptyTitle: "ပုံ မရှိသေးပါ",
+          galEmptyText: "ပုံများ မကြာမီ တင်ပေးပါမည်။",
+          galDlBtn: "⬇ Download လုပ်မယ်",
+          galDlRemove: "Download ဖျက်မယ်",
+          galDlDone: "Download လုပ်ပြီးပါပြီ — Offline ကြည့်လို့ရပါပြီ",
+          galDlRemoved: "Download ဖျက်လိုက်ပါပြီ",
+          galDlFail: "Download လုပ်လို့ မရဘူး — internet ပြန်စစ်ပြီး နောက်တစ်ခါ စမ်းကြည့်ပါ",
+          galDlNoSpace: "Download လုပ်လို့ မရဘူး — ဖုန်း နေရာ မလုံလောက်ပါ",
           premSub: "MCoin နဲ့ Premium ဝယ်ပြီး Premium ဝတ္ထုတွေ ဖတ်ပါ",
           profSub: "ကိုယ့်ရဲ့ MCoin နဲ့ Premium အခြေအနေ",
           backAria: "နောက်သို့",
@@ -827,6 +881,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           dlEmptyTitle: "Nothing downloaded yet",
           dlEmptyText: "Download a novel from the Library and it will show up here.",
           dlEmptyBtn: "Go to Library",
+          galTitle: "Gallery",
+          galSub: "Photos — tap to view full size, download inside the app to view offline",
+          galEmptyTitle: "No photos yet",
+          galEmptyText: "Photos will be added soon.",
+          galDlBtn: "⬇ Download",
+          galDlRemove: "Remove download",
+          galDlDone: "Downloaded — you can view it offline now",
+          galDlRemoved: "Download removed",
+          galDlFail: "Couldn't download — check your internet and try again",
+          galDlNoSpace: "Couldn't download — not enough phone storage",
           premSub: "Buy Premium with MCoin and read Premium novels",
           profSub: "Your MCoin and Premium status",
           backAria: "Back",
@@ -1587,6 +1651,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
          API က ဝတ္ထု တစ်ခုမှ ပြန်မလာရင် STORIES က ဗလာ ဖြစ်နေပြီး
          စာကြည့်တိုက်မှာ empty state ပဲ ပြတယ်။ */
       var STORIES = [];
+      var GALLERY = [];
+      var GAL_DL_KEY = "mmstories_gallery_dl_v1";
+      var currentGalId = null;
 
       /* ================= live API ================= */
       var API_URL = "https://mmstories-proxy.vercel.app";
@@ -1621,6 +1688,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             STORIES = data.stories.map(normalizeStory);
             rebuildGenres();
             activeGenre = "အားလုံး";
+          }
+          if (data && data.ok && data.gallery){
+            GALLERY = data.gallery.map(function(g){
+              return { id: String(g.id || ""), title: g.title || "", url: g.url || "", ts: g.ts || "" };
+            }).filter(function(g){ return g.id && g.url; });
           }
           done();
         }).catch(function(){ done(); });
@@ -1778,7 +1850,114 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         nav.textContent = list.length ? t("navSavedCount", {n: list.length}) : t("navSaved");
       }
 
-      function renderAll(){ renderHero(); renderGrid(); renderSaved(); renderPremium(); renderProfile(); updateCoinBadge(); }
+      /* ================= Gallery (App ထဲမှာ Download) ================= */
+      function galDlMap(){
+        try { return JSON.parse(localStorage.getItem(GAL_DL_KEY) || "{}") || {}; }
+        catch (e) { return {}; }
+      }
+      function galSaveDl(map){
+        try { localStorage.setItem(GAL_DL_KEY, JSON.stringify(map)); return true; }
+        catch (e) { return false; }
+      }
+      function galThumb(url){
+        if (!url) return url;
+        var m = String(url).match(/drive\.google\.com\/uc\?.*[?&]id=([\w-]+)/);
+        if (!m) return url;
+        return "https://drive.google.com/thumbnail?id=" + m[1] + "&sz=w400";
+      }
+      function galDriveId(url){
+        var m = String(url || "").match(/[?&]id=([\w-]+)/);
+        return m ? m[1] : "";
+      }
+      function galSrc(item, full){
+        var dl = galDlMap()[item.id];
+        if (dl && dl.data) return dl.data;
+        return full ? fixCover(item.url) : galThumb(item.url);
+      }
+      function galIsDl(id){ return !!galDlMap()[id]; }
+      function renderGallery(){
+        var grid = $("galleryGrid"); if (!grid) return;
+        var dl = galDlMap();
+        grid.innerHTML = GALLERY.map(function(g){
+          var badge = dl[g.id] ? '<span class="gal-dl">⬇ ' + t("offlineReady") + '</span>' : "";
+          return '<button type="button" class="gal-item" data-gal="' + esc(g.id) + '">' +
+            '<img src="' + esc(galSrc(g, false)) + '" alt="' + esc(g.title || "Gallery") + '" loading="lazy" />' +
+            badge +
+            (g.title ? '<span class="gal-cap">' + esc(g.title) + '</span>' : "") +
+            '</button>';
+        }).join("");
+        var em = $("galleryEmpty"); if (em) em.hidden = GALLERY.length > 0;
+        grid.querySelectorAll("[data-gal]").forEach(function(b){
+          b.addEventListener("click", function(){ openGallery(b.getAttribute("data-gal")); });
+        });
+      }
+      function openGallery(id){
+        var g = null;
+        for (var i = 0; i < GALLERY.length; i++) if (GALLERY[i].id === id) { g = GALLERY[i]; break; }
+        if (!g) return;
+        currentGalId = id;
+        var img = $("galLightImg");
+        img.src = galSrc(g, true);
+        img.alt = g.title || "Gallery";
+        $("galLightTitle").textContent = g.title || "";
+        updateGalDlBtn();
+        $("galLight").hidden = false;
+        document.body.style.overflow = "hidden";
+      }
+      function closeGallery(){
+        $("galLight").hidden = true;
+        document.body.style.overflow = "";
+        currentGalId = null;
+      }
+      function updateGalDlBtn(){
+        var isDl = currentGalId && galIsDl(currentGalId);
+        $("galDlBtn").hidden = !!isDl;
+        $("galDlRemoveBtn").hidden = !isDl;
+      }
+      function downloadGalleryImage(){
+        if (!currentGalId) return;
+        var g = null;
+        for (var i = 0; i < GALLERY.length; i++) if (GALLERY[i].id === currentGalId) { g = GALLERY[i]; break; }
+        if (!g) return;
+        var btn = $("galDlBtn");
+        btn.disabled = true;
+        btn.textContent = "⏳";
+        var fid = galDriveId(g.url);
+        if (!fid) { btn.disabled = false; updateGalDlBtn(); toast(t("galDlFail")); return; }
+        fetch(API_URL + "?action=getImage&id=" + encodeURIComponent(fid)).then(function(r){
+          if (!r.ok) throw new Error("http");
+          return r.json();
+        }).then(function(d){
+          if (!d || !d.ok || !d.data) throw new Error("no data");
+          var map = galDlMap();
+          map[g.id] = { title: g.title || "", data: "data:" + (d.mime || "image/jpeg") + ";base64," + d.data, ts: Date.now() };
+          if (!galSaveDl(map)) { toast(t("galDlNoSpace")); return; }
+          toast(t("galDlDone"));
+          renderGallery();
+          updateGalDlBtn();
+          var img = $("galLightImg");
+          if (img) img.src = map[g.id].data;
+        }).catch(function(){
+          toast(t("galDlFail"));
+        }).finally(function(){
+          btn.disabled = false;
+          btn.textContent = t("galDlBtn");
+        });
+      }
+      function removeGalleryDownload(){
+        if (!currentGalId) return;
+        var map = galDlMap();
+        delete map[currentGalId];
+        galSaveDl(map);
+        toast(t("galDlRemoved"));
+        renderGallery();
+        updateGalDlBtn();
+        var g = null;
+        for (var i = 0; i < GALLERY.length; i++) if (GALLERY[i].id === currentGalId) { g = GALLERY[i]; break; }
+        if (g) { var img = $("galLightImg"); if (img) img.src = fixCover(g.url); }
+      }
+
+      function renderAll(){ renderHero(); renderGrid(); renderSaved(); renderGallery(); renderPremium(); renderProfile(); updateCoinBadge(); }
 
       /* ================= premium & profile views ================= */
       function renderPremium(){
@@ -1884,12 +2063,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           return;
         }
         if (tab === "download"){ renderSaved(); showView("download"); return; }
+        if (tab === "gallery"){ renderGallery(); showView("gallery"); return; }
         if (tab === "premium"){ renderPremium(); showView("premium"); pollIncoming(); loadXferHistory(); return; }
         if (tab === "profile"){ renderProfile(); showView("profile"); return; }
       }
       function showView(name){
         $("#homeView").hidden = name !== "home";
         $("#downloadView").hidden = name !== "download";
+        $("#galleryView").hidden = name !== "gallery";
         $("#premiumView").hidden = name !== "premium";
         $("#profileView").hidden = name !== "profile";
         $("#storyView").hidden = name !== "story";
@@ -2094,6 +2275,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       $("#qrClose").addEventListener("click", function(){ $("#qrModal").hidden = true; });
       $("#qrCopy").addEventListener("click", function(){ copyRid(); });
       $("#scanClose").addEventListener("click", function(){ stopScan(); });
+      $("#galClose").addEventListener("click", function(){ closeGallery(); });
+      $("#galLight").addEventListener("click", function(e){ if (e.target === this) closeGallery(); });
+      $("#galDlBtn").addEventListener("click", function(){ downloadGalleryImage(); });
+      $("#galDlRemoveBtn").addEventListener("click", function(){ removeGalleryDownload(); });
       $("#confirmBuyOk").addEventListener("click", function(){
         var i = pendingBuyPlan;
         pendingBuyPlan = null;
