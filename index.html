@@ -4,7 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href="data:," />
+    <link rel="icon" type="image/png" href="icon-192.png" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#8E2A1E" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
     <title>MM Stories — မြန်မာဝတ္ထုများ</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -402,6 +405,13 @@
 .qc-cat span{font-size:.8rem;left:.5rem;bottom:1.5rem}
 .qc-cat small{left:.5rem}
 }
+
+/* ---------- App Download button ---------- */
+.appdl-wrap{margin:1.1rem 0 .2rem;text-align:center}
+.appdl-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.6rem;border-radius:999px;
+  background:linear-gradient(135deg,#E8BC63,#D9A441 55%,#A5760F);color:#2A1C05;font-weight:700;
+  font-size:1rem;text-decoration:none;box-shadow:0 8px 22px rgba(165,118,15,.35)}
+.appdl-btn:active{transform:scale(.98)}
 </style>
   </head>
   <body>
@@ -434,6 +444,7 @@
 </div>
 </div>
 </section>
+<div class="appdl-wrap" id="appDlWrap"><a class="appdl-btn" href="mmstories.apk" download><span data-i18n="appDlBtn">📲 App ဒေါင်းလုဒ်</span></a></div>
 <section class="qc-cats">
 <h2 class="serif">Explore by Category</h2>
 <div class="qc-catgrid">
@@ -689,6 +700,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           docTitle: "MM Stories — မြန်မာဝတ္ထုများ",
           appTag: "မြန်မာဝတ္ထုများ",
           navLibrary: "စာကြည့်တိုက်",
+          appDlBtn: "📲 App ဒေါင်းလုဒ်",
           savedTitle: "Offline ဖတ်ဖို့ သိမ်းထားသော ဝတ္ထုများ",
           savedSubDefault: "Download လုပ်ထားပြီး — အင်တာနက် မရှိလည်း ဖွင့်ဖတ်နိုင်ပါပြီ",
           savedSubCount: "ဝတ္ထု {n} ပုဒ် သိမ်းထားပြီး — နှိပ်လိုက်တာနဲ့ တန်း ဖတ်နိုင်ပါတယ်၊ အင်တာနက် မလိုပါ",
@@ -868,6 +880,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           docTitle: "MM Stories — Myanmar Novels",
           appTag: "Myanmar Novels",
           navLibrary: "Library",
+          appDlBtn: "📲 Download the App",
           savedTitle: "Novels saved for offline reading",
           savedSubDefault: "Downloaded — read anytime, no internet needed",
           savedSubCount: "{n} novels saved — tap to read right away, no internet needed",
@@ -2342,5 +2355,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       loadServerCodes();
       pollIncoming(); loadXferHistory();
 </script>
+<script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("sw.js").catch(function () {});
+        });
+      }
+      /* Already inside the installed app: no need for a download button. */
+      if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) {
+        var w = document.getElementById("appDlWrap");
+        if (w) w.style.display = "none";
+      }
+    </script>
 </body>
 </html>
